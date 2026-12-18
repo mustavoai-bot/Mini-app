@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
+<meta name="description" content="FINORA: daromad va xarajatlaringizni oson hisoblang.">
+<title>FINORA</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f3f5f2; --card:#ffffff; --ink:#14211f; --muted:#64706d; --line:#e2e7e4;
+  --brand:#0f3d3e; --brand-2:#14595a; --accent:#e9b44c;
+  --inc:#1f8a5b; --inc-bg:#e4f4ec; --exp:#c2473a; --exp-bg:#fbe9e6;
+  --radius:16px; --shadow:0 1px 2px rgba(16,40,38,.06),0 4px 16px rgba(16,40,38,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1514; --card:#162220; --ink:#e8efed; --muted:#93a3a0; --line:#26332f;
+    --brand:#5fb3a9; --brand-2:#7cc6bc; --inc:#58c48f; --inc-bg:#173328; --exp:#ef7d70; --exp-bg:#3a1f1b;
+    --shadow:none; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding:0 16px calc(88px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:18px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#0f3d3e,#1b6b63);color:#fff;border:0}
+.hero .label{opacity:.8;font-size:13px}
+.hero .big{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.hero .row{display:flex;gap:10px}
+.hero .pill{flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.hero .pill small{display:block;opacity:.8;font-size:12px}
+.hero .pill b{font-size:16px;font-variant-numeric:tabular-nums}
+h2{font-size:16px;margin:20px 2px 6px}
+h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border-bottom:0}
+.tx .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.tx .ic.income{background:var(--inc-bg)} .tx .ic.expense{background:var(--exp-bg)}
+.tx .mid{flex:1;min-width:0}
+.tx .mid b{display:block;font-weight:600}
+.tx .mid small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.income{color:var(--inc)} .amt.expense{color:var(--exp)}
+.del{border:0;background:none;color:var(--muted);font-size:18px;padding:4px 6px;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:22px 8px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;width:100%}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.btn.danger{background:var(--exp)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px}
+.btn:disabled{opacity:.6}
+.field{margin:0 0 12px}
+.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 5px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.seg button.on.inc{color:var(--inc)} .seg button.on.exp{color:var(--exp)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.bar.warn>span{background:var(--accent)} .bar.over>span{background:var(--exp)}
+.catrow{margin:0 0 12px}
+.catrow .h{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.catrow .h b{font-variant-numeric:tabular-nums}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs .in{display:flex;max-width:560px;width:100%}
+nav.tabs button{flex:1;border:0;background:none;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);cursor:pointer}
+nav.tabs button span{font-size:20px;line-height:1}
+nav.tabs button.on{color:var(--brand);font-weight:700}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;background:var(--accent);color:#14211f;font-size:28px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;z-index:6}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:10;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 14px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+.ann{background:#fff7e3;border:1px solid #f1dca3;color:#5a4614;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
+@media (prefers-color-scheme: dark){.ann{background:#2b2514;border-color:#4d4320;color:#f1dca3}}
+.rate{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rate:last-child{border-bottom:0}
+.rate b{font-variant-numeric:tabular-nums}
+.up{color:var(--exp);font-size:12px} .down{color:var(--inc);font-size:12px}
+.monthnav{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.monthnav button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:18px}
+.monthnav b{font-size:16px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg text{fill:var(--muted);font-size:10px}
+.stat{background:var(--bg);border-radius:12px;padding:12px}
+.stat small{color:var(--muted);display:block;font-size:12px}
+.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--exp-bg);color:var(--exp)}
+.hidden{display:none!important}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo"><i>F</i>FINORA</div>
+    <span class="chip" id="modeChip">Mehmon</span>
+  </header>
+  <main id="view"></main>
+</div>
+
+<button class="fab" id="fab" aria-label="Yangi yozuv">+</button>
+
+<nav class="tabs" id="tabs"><div class="in">
+  <button data-tab="home" class="on"><span>🏠</span>Asosiy</button>
+  <button data-tab="list"><span>📋</span>Amallar</button>
+  <button data-tab="report"><span>📊</span>Hisobot</button>
+  <button data-tab="rates"><span>💱</span>Valyuta</button>
+  <button data-tab="profile"><span>👤</span>Profil</button>
+</div></nav>
+
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- yordamchilar ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n < 0 ? '−' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const som = n => fmt(n) + " so'm";
+const pad = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
+const ym = d => d.slice(0, 7);
+const MONTHS = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+const MSHORT = ['Yan','Fev','Mar','Apr','May','Iyn','Iyl','Avg','Sen','Okt','Noy','Dek'];
+const ymLabel = k => MONTHS[+k.slice(5,7)-1] + ' ' + k.slice(0,4);
+const shiftYm = (k, n) => { const d = new Date(+k.slice(0,4), +k.slice(5,7)-1+n, 1); return d.getFullYear() + '-' + pad(d.getMonth()+1); };
+const dayLabel = d => { const t = todayStr(); if (d === t) return 'Bugun'; const y = new Date(); y.setDate(y.getDate()-1);
+  if (d === y.getFullYear()+'-'+pad(y.getMonth()+1)+'-'+pad(y.getDate())) return 'Kecha';
+  return +d.slice(8,10) + ' ' + MONTHS[+d.slice(5,7)-1].toLowerCase(); };
+
+const store = {
+  get(k, def){ try { const v = localStorage.getItem('finora.' + k); return v == null ? def : JSON.parse(v); } catch { return def; } },
+  set(k, v){ try { localStorage.setItem('finora.' + k, JSON.stringify(v)); } catch {} },
+  del(k){ try { localStorage.removeItem('finora.' + k); } catch {} }
+};
+
+let toastTimer;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
+
+async function api(path, opts = {}){
+  const headers = { 'Content-Type': 'application/json' };
+  const tk = opts.admin ? state.adminToken : state.token;
+  if (tk) headers.Authorization = 'Bearer ' + tk;
+  let r;
+  try {
+    r = await fetch(path, { method: opts.method || (opts.body ? 'POST' : 'GET'), headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  } catch (e) {
+    const err = new Error("Internet aloqasi yo'q."); err.status = 0; throw err;
+  }
+  let d = {};
+  try { d = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error(d.error || ('Xatolik: ' + r.status)); e.status = r.status; throw e; }
+  return d;
+}
+
+/* ---------- kategoriyalar ---------- */
+const CATS = {
+  expense: [['Oziq-ovqat','🛒'],['Transport','🚕'],['Uy-joy','🏠'],['Kommunal','💡'],['Aloqa','📱'],["Sog'liq",'💊'],["Ta'lim",'📚'],['Kiyim','👕'],["Ko'ngilochar",'🎬'],['Kafe','☕'],["Sovg'a",'🎁'],['Boshqa','📦']],
+  income:  [['Maosh','💼'],['Biznes','📈'],['Qo\'shimcha ish','🛠️'],["Sovg'a",'🎁'],['Qarz qaytdi','🤝'],['Boshqa','💰']]
+};
+const icon = (type, cat) => ((CATS[type] || []).find(c => c[0] === cat) || [0, type === 'income' ? '💰' : '📦'])[1];
+
+/* ---------- holat ---------- */
+const state = {
+  tab: 'home',
+  token: store.get('token', ''),
+  user: store.get('user', null),
+  txs: [],
+  budget: 0,
+  announcements: [],
+  month: ym(todayStr()),
+  rates: null,
+  adminToken: sessionStorage.getItem('finora.admin') || ''
+};
+const isCloud = () => !!(state.token && state.user);
+
+const Data = {
+  async load(){
+    if (isCloud()) {
+      try {
+        const me = await api('/api/auth?action=me');
+        state.user = me.user; store.set('user', me.user);
+        state.budget = me.user.budget || 0;
+        state.announcements = me.announcements || [];
+        const r = await api('/api/tx');
+        state.txs = r.items;
+        store.set('cache', { txs: state.txs, budget: state.budget });
+      } catch (e) {
+        if (e.status === 401 || e.status === 403) { toast(e.message); logout(true); return Data.load(); }
+        const c = store.get('cache', { txs: [], budget: 0 });
+        state.txs = c.txs; state.budget = c.budget;
+        toast(e.message + ' Saqlangan nusxa ko\'rsatilmoqda.');
+      }
+    } else {
+      state.txs = store.get('txs', []);
+      state.budget = store.get('budget', 0);
+      state.announcements = [];
+    }
+    sortTx();
+  },
+  async add(t){
+    if (isCloud()) { const r = await api('/api/tx', { body: t }); state.txs.push(r.item); }
+    else { t.id = 'l' + Date.now() + Math.random().toString(36).slice(2, 6); state.txs.push(t); store.set('txs', state.txs); }
+    sortTx();
+  },
+  async remove(id){
+    if (isCloud()) await api('/api/tx?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    state.txs = state.txs.filter(t => t.id !== id);
+    if (!isCloud()) store.set('txs', state.txs);
+  },
+  async setBudget(v){
+    if (isCloud()) await api('/api/auth', { body: { action: 'budget', budget: v } });
+    else store.set('budget', v);
+    state.budget = v;
+  }
+};
+function sortTx(){ state.txs.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : String(b.id).localeCompare(String(a.id), undefined, {numeric:true}))); }
+
+function monthTotals(k){
+  let inc = 0, exp = 0;
+  for (const t of state.txs) if (ym(t.date) === k) { if (t.type === 'income') inc += t.amount; else exp += t.amount; }
+  return { inc, exp };
+}
+function balance(){ return state.txs.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0); }
+
+/* ---------- ko'rinishlar ---------- */
+function txItem(t, withDel){
+  return `<li class="tx">
+    <div class="ic ${t.type}">${icon(t.type, t.category)}</div>
+    <div class="mid"><b>${esc(t.category)}</b><small>${esc(dayLabel(t.date))}${t.note ? ' · ' + esc(t.note) : ''}</small></div>
+    <div class="amt ${t.type}">${t.type === 'income' ? '+' : '−'}${fmt(t.amount)}</div>
+    ${withDel ? `<button class="del" data-del="${esc(t.id)}" aria-label="O'chirish">×</button>` : ''}
+  </li>`;
+}
+
+function budgetCard(exp){
+  if (!state.budget) return `<div class="card"><h3>Oylik byudjet</h3><p class="muted" style="margin:0 0 10px">Har oy qancha sarflashni rejalashtirasiz? Chegara qo'ysangiz, oshib ketishdan oldin ogohlantiramiz.</p><button class="btn ghost" data-act="budget">Byudjet belgilash</button></div>`;
+  const pct = Math.min(100, Math.round(exp / state.budget * 100));
+  const cls = exp > state.budget ? 'over' : pct >= 80 ? 'warn' : '';
+  const left = state.budget - exp;
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Oylik byudjet</h3><button class="btn ghost sm" data-act="budget">O'zgartirish</button></div>
+    <div style="margin:12px 0 6px;display:flex;justify-content:space-between"><b>${som(exp)}</b><span class="muted">${som(state.budget)} dan</span></div>
+    <div class="bar ${cls}"><span style="width:${pct}%"></span></div>
+    <p style="margin:8px 0 0" class="${left < 0 ? 'amt expense' : 'muted'}">${left < 0 ? 'Byudjetdan ' + som(-left) + ' oshib ketdi' : 'Qoldi: ' + som(left)}</p></div>`;
+}
+
+const Views = {
+  home(){
+    const k = ym(todayStr());
+    const { inc, exp } = monthTotals(k);
+    const recent = state.txs.slice(0, 6);
+    const ann = state.announcements.map(a => `<div class="ann">📢 ${esc(a.text)}</div>`).join('');
+    return `${ann}
+      <div class="card hero">
+        <div class="label">Umumiy balans</div>
+        <div class="big">${som(balance())}</div>
+        <div class="row">
+          <div class="pill"><small>${MONTHS[+k.slice(5,7)-1]} · daromad</small><b>+${fmt(inc)}</b></div>
+          <div class="pill"><small>${MONTHS[+k.slice(5,7)-1]} · xarajat</small><b>−${fmt(exp)}</b></div>
+        </div>
+      </div>
+      ${budgetCard(exp)}
+      <h2>So'nggi amallar</h2>
+      <div class="card">${recent.length ? `<ul class="list">${recent.map(t => txItem(t)).join('')}</ul>` : `<div class="empty">Hali yozuv yo'q.<br>Pastdagi <b>+</b> tugmasi orqali birinchi daromad yoki xarajatingizni qo'shing.</div>`}</div>`;
+  },
+
+  list(){
+    const k = state.month;
+    const items = state.txs.filter(t => ym(t.date) === k);
+    const { inc, exp } = monthTotals(k);
+    let html = '', last = '';
+    for (const t of items) {
+      if (t.date !== last) { if (last) html += '</ul></div>'; html += `<h2>${esc(dayLabel(t.date))}</h2><div class="card" style="padding:4px 16px"><ul class="list">`; last = t.date; }
+      html += txItem(t, true);
+    }
+    if (last) html += '</ul></div>';
+    return `<div class="monthnav"><button data-m="-1" aria-label="Oldingi oy">‹</button><b>${ymLabel(k)}</b><button data-m="1" aria-label="Keyingi oy">›</button></div>
+      <div class="grid2"><div class="stat"><small>Daromad</small><b class="amt income">+${fmt(inc)}</b></div><div class="stat"><small>Xarajat</small><b class="amt expense">−${fmt(exp)}</b></div></div>
+      ${html || `<div class="card empty">Bu oyda yozuv yo'q.</div>`}`;
+  },
+
+  report(){
+    const k = state.month;
+    const { inc, exp } = monthTotals(k);
+    const by = {};
+    for (const t of state.txs) if (t.type === 'expense' && ym(t.date) === k) by[t.category] = (by[t.category] || 0) + t.amount;
+    const cats = Object.entries(by).sort((a, b) => b[1] - a[1]);
+    const max = cats.length ? cats[0][1] : 1;
+    const catHtml = cats.map(([c, v]) => `<div class="catrow"><div class="h"><span>${icon('expense', c)} ${esc(c)}</span><b>${fmt(v)} <span class="muted" style="font-weight:400">· ${Math.round(v / exp * 100)}%</span></b></div><div class="bar"><span style="width:${Math.max(3, v / max * 100)}%"></span></div></div>`).join('');
+
+    // 6 oylik grafik
+    const months = []; for (let i = 5; i >= 0; i--) months.push(shiftYm(k, -i));
+    const data = months.map(m => monthTotals(m));
+    const top = Math.max(1, ...data.map(d => Math.max(d.inc, d.exp)));
+    const W = 320, H = 150, bw = 14, gap = W / 6;
+    let bars = '';
+    data.forEach((d, i) => {
+      const x = i * gap + gap / 2;
+      const hi = d.inc / top * (H - 24), he = d.exp / top * (H - 24);
+      bars += `<rect x="${x - bw - 1}" y="${H - 18 - hi}" width="${bw}" height="${hi}" rx="3" fill="var(--inc)"><title>${MSHORT[+months[i].slice(5,7)-1]}: daromad ${fmt(d.inc)}</title></rect>`;
+      bars += `<rect x="${x + 1}" y="${H - 18 - he}" width="${bw}" height="${he}" rx="3" fill="var(--exp)"><title>${MSHORT[+months[i].slice(5,7)-1]}: xarajat ${fmt(d.exp)}</title></rect>`;
+      bars += `<text x="${x}" y="${H - 4}" text-anchor="middle"${months[i] === k ? ' style="font-weight:700;fill:var(--ink)"' : ''}>${MSHORT[+months[i].slice(5,7)-1]}</text>`;
+    });
+    const saved = inc - exp;
+    return `<div class="monthnav"><button data-m="-1" aria-label="Oldingi oy">‹</button><b>${ymLabel(k)}</b><button data-m="1" aria-label="Keyingi oy">›</button></div>
+      <div class="card"><div class="grid2">
+        <div class="stat"><small>Daromad</small><b class="amt income">+${fmt(inc)}</b></div>
+        <div class="stat"><small>Xarajat</small><b class="amt expense">−${fmt(exp)}</b></div>
+      </div>
+      <p style="margin:12px 0 0">${inc || exp ? (saved >= 0 ? `Bu oy <b class="amt income">${som(saved)}</b> tejaldi${inc ? ' (daromadning ' + Math.round(saved / inc * 100) + '%)' : ''}.` : `Bu oy xarajat daromaddan <b class="amt expense">${som(-saved)}</b> ko'p.`) : '<span class="muted">Bu oyda ma\'lumot yo\'q.</span>'}</p></div>
+      <div class="card"><h3>So'nggi 6 oy</h3>
+        <div class="legend"><span><i style="background:var(--inc)"></i>Daromad</span><span><i style="background:var(--exp)"></i>Xarajat</span></div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Oylar bo'yicha daromad va xarajat">${bars}</svg></div>
+      <div class="card"><h3>Xarajatlar toifalar bo'yicha</h3>${catHtml || '<div class="empty">Bu oyda xarajat yo\'q.</div>'}</div>`;
+  },
+
+  rates(){
+    if (!state.rates) { loadRates(); return `<div class="card empty">Kurslar yuklanmoqda…</div>`; }
+    if (state.rates.error) return `<div class="card empty">${esc(state.rates.error)}<br><br><button class="btn ghost sm" data-act="rates-retry">Qayta urinish</button></div>`;
+    const list = state.rates.items;
+    const opts = '<option value="UZS">UZS · so\'m</option>' + list.map(r => `<option value="${r.code}">${r.code} · ${esc(r.name)}</option>`).join('');
+    return `<div class="card"><h3>Kalkulyator</h3>
+        <div class="field"><label>Summa</label><input id="cvAmt" inputmode="decimal" value="100"></div>
+        <div class="grid2"><div class="field"><label>Qaysi valyutadan</label><select id="cvFrom">${opts}</select></div><div class="field"><label>Qaysi valyutaga</label><select id="cvTo">${opts}</select></div></div>
+        <div style="font-size:22px;font-weight:800" id="cvOut"></div></div>
+      <div class="card"><h3>Markaziy bank kursi · ${esc(list[0] ? list[0].date : '')}</h3>
+        ${list.map(r => `<div class="rate"><span>${r.code} <span class="muted">${r.nominal > 1 ? r.nominal + ' ' : ''}${esc(r.name)}</span></span><span><b>${fmt(r.rate)}</b> ${r.diff ? `<span class="${r.diff > 0 ? 'up' : 'down'}">${r.diff > 0 ? '▲' : '▼'}${Math.abs(r.diff).toFixed(2)}</span>` : ''}</span></div>`).join('')}
+        <p class="muted" style="font-size:12px;margin:10px 0 0">Manba: cbu.uz</p></div>`;
+  },
+
+  profile(){
+    const local = !isCloud();
+    const acc = local
+      ? `<div class="card"><h3>Hisob</h3><p style="margin:0 0 12px" class="muted">Siz mehmon rejimidasiz: yozuvlar faqat shu qurilmada saqlanadi. Hisob ochsangiz, ma'lumotlaringiz serverda saqlanadi va boshqa telefondan ham ko'rinadi.</p>
+          <div class="grid2"><button class="btn" data-act="login">Kirish</button><button class="btn ghost" data-act="register">Ro'yxatdan o'tish</button></div></div>`
+      : `<div class="card"><h3>Hisob</h3><p style="margin:0 0 4px"><b>${esc(state.user.name)}</b></p><p class="muted" style="margin:0 0 12px">@${esc(state.user.login)}</p>
+          <div class="grid2"><button class="btn ghost" data-act="password">Parolni almashtirish</button><button class="btn ghost" data-act="logout">Chiqish</button></div></div>`;
+    return `${acc}
+      <div class="card"><h3>Byudjet</h3><p class="muted" style="margin:0 0 10px">${state.budget ? 'Oylik chegara: ' + som(state.budget) : 'Belgilanmagan'}</p><button class="btn ghost" data-act="budget">Byudjetni sozlash</button></div>
+      <div class="card"><h3>Ma'lumotlar</h3>
+        <div class="grid2"><button class="btn ghost" data-act="export">Nusxa olish (JSON)</button><button class="btn ghost" data-act="import">Nusxadan tiklash</button></div>
+        <p class="muted" style="font-size:13px;margin:10px 0 0">Jami yozuvlar: ${state.txs.length}</p>
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden"></div>
+      <p class="muted" style="text-align:center;font-size:12px;margin:24px 0">FINORA 1.1 · <a href="#admin">Admin</a></p>`;
+  }
+};
+
+/* ---------- valyuta ---------- */
+async function loadRates(){
+  if (state._ratesLoading) return; state._ratesLoading = true;
+  try { const d = await api('/api/rates'); state.rates = { items: d.rates }; store.set('rates', d.rates); }
+  catch (e) { const c = store.get('rates', null); state.rates = c ? { items: c } : { error: e.message }; }
+  state._ratesLoading = false;
+  if (state.tab === 'rates') render();
+}
+function convert(){
+  const amt = parseFloat(String($('#cvAmt').value).replace(/\s/g, '').replace(',', '.')) || 0;
+  const rate = c => { if (c === 'UZS') return 1; const r = state.rates.items.find(x => x.code === c); return r ? r.rate / r.nominal : 1; };
+  const from = $('#cvFrom').value, to = $('#cvTo').value;
+  const v = amt * rate(from) / rate(to);
+  $('#cvOut').textContent = '= ' + (v >= 100 ? fmt(v) : v.toFixed(2)) + ' ' + to;
+}
+
+/* ---------- oynalar ---------- */
+function openSheet(html){ $('#sheet').innerHTML = html; $('#sheetBg').classList.add('open'); const f = $('#sheet input, #sheet select'); if (f && f.type !== 'date') setTimeout(() => f.focus(), 50); }
+function closeSheet(){ $('#sheetBg').classList.remove('open'); }
+$('#sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') closeSheet(); });
+
+function addSheet(type){
+  type = type || 'expense';
+  const cats = CATS[type].map(c => `<option>${esc(c[0])}</option>`).join('');
+  openSheet(`<h2>Yangi yozuv</h2>
+    <div class="seg"><button data-type="expense" class="${type === 'expense' ? 'on exp' : ''}">Xarajat</button><button data-type="income" class="${type === 'income' ? 'on inc' : ''}">Daromad</button></div>
+    <form id="addForm">
+      <div class="field"><label>Summa (so'm)</label><input name="amount" inputmode="numeric" placeholder="0" autocomplete="off" required></div>
+      <div class="grid2"><div class="field"><label>Toifa</label><select name="category">${cats}</select></div>
+      <div class="field"><label>Sana</label><input name="date" type="date" value="${todayStr()}" max="${todayStr()}" required></div></div>
+      <div class="field"><label>Izoh (ixtiyoriy)</label><input name="note" maxlength="200" placeholder="Masalan: Korzinka"></div>
+      <button class="btn" type="submit">Saqlash</button>
+    </form>`);
+  $('#sheet').dataset.type = type;
+  const amt = $('#addForm [name=amount]');
+  amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, ''); amt.value = d ? fmt(+d) : ''; });
+  $('#sheet .seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const keep = amt.value; addSheet(b.dataset.type); $('#addForm [name=amount]').value = keep; } });
+  $('#addForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button[type=submit]');
+    const amount = +f.amount.value.replace(/\D/g, '');
+    if (!amount) { toast('Summani kiriting.'); return; }
+    btn.disabled = true;
+    try {
+      await Data.add({ type: $('#sheet').dataset.type, amount, category: f.category.value, date: f.date.value || todayStr(), note: f.note.value.trim() });
+      closeSheet(); render(); toast('Saqlandi');
+    } catch (err) { toast(err.message); btn.disabled = false; }
+  });
+}
+
+function budgetSheet(){
+  openSheet(`<h2>Oylik byudjet</h2><form id="bForm">
+    <div class="field"><label>Bir oyda sarflash chegarasi (so'm). 0 kiritsangiz, byudjet o'chadi.</label><input name="b" inputmode="numeric" value="${state.budget ? fmt(state.budget) : ''}" placeholder="Masalan: 5 000 000"></div>
+    <button class="btn">Saqlash</button></form>`);
+  const i = $('#bForm [name=b]'); i.addEventListener('input', () => { const d = i.value.replace(/\D/g, ''); i.value = d ? fmt(+d) : ''; });
+  $('#bForm').addEventListener('submit', async e => { e.preventDefault();
+    try { await Data.setBudget(+i.value.replace(/\D/g, '') || 0); closeSheet(); render(); toast('Byudjet saqlandi'); } catch (err) { toast(err.message); } });
+}
+
+function authSheet(mode){
+  const reg = mode === 'register';
+  openSheet(`<h2>${reg ? "Ro'yxatdan o'tish" : 'Kirish'}</h2><form id="aForm">
+    ${reg ? `<div class="field"><label>Ismingiz</label><input name="name" maxlength="60" autocomplete="name" required></div>` : ''}
+    <div class="field"><label>Login</label><input name="login" autocapitalize="none" autocomplete="username" placeholder="masalan: ali_2000" required></div>
+    <div class="field"><label>Parol${reg ? ' (kamida 6 belgi)' : ''}</label><input name="password" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required></div>
+    <button class="btn">${reg ? 'Hisob ochish' : 'Kirish'}</button>
+    <p style="text-align:center;margin:14px 0 0"><a href="#" data-switch>${reg ? 'Hisobim bor, kirish' : "Hisob ochish"}</a></p></form>`);
+  $('[data-switch]').addEventListener('click', e => { e.preventDefault(); authSheet(reg ? 'login' : 'register'); });
+  $('#aForm').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target, btn = f.querySelector('button'); btn.disabled = true;
+    try {
+      const localTx = store.get('txs', []);
+      const r = await api('/api/auth', { body: { action: reg ? 'register' : 'login', login: f.login.value, password: f.password.value, name: f.name ? f.name.value : '' } });
+      state.token = r.token; state.user = r.user; store.set('token', r.token); store.set('user', r.user);
+      if (localTx.length && confirmMove(localTx.length)) {
+        await api('/api/tx', { body: { action: 'import', items: localTx } });
+        store.del('txs'); toast(localTx.length + " ta yozuv hisobingizga ko'chirildi");
+      } else toast('Xush kelibsiz, ' + r.user.name + '!');
+      closeSheet(); await Data.load(); render();
+    } catch (err) {
+      toast(err.status === 503 ? "Server hisoblari hali yoqilmagan. Hozircha mehmon rejimida foydalaning." : err.message);
+      btn.disabled = false;
+    }
+  });
+}
+function confirmMove(n){ return window.confirm('Bu qurilmada ' + n + " ta yozuv bor. Ularni hisobingizga ko'chiraymi?"); }
+
+function passwordSheet(){
+  openSheet(`<h2>Parolni almashtirish</h2><form id="pForm">
+    <div class="field"><label>Eski parol</label><input name="old" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label>Yangi parol</label><input name="password" type="password" autocomplete="new-password" required></div>
+    <button class="btn">Saqlash</button></form>`);
+  $('#pForm').addEventListener('submit', async e => { e.preventDefault(); const f = e.target;
+    try { await api('/api/auth', { body: { action: 'password', old: f.old.value, password: f.password.value } }); closeSheet(); toast('Parol almashtirildi'); } catch (err) { toast(err.message); } });
+}
+
+function logout(silent){
+  state.token = ''; state.user = null; store.del('token'); store.del('user'); store.del('cache');
+  if (!silent) toast('Hisobdan chiqdingiz');
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify({ app: 'FINORA', version: 1, exported: new Date().toISOString(), budget: state.budget, items: state.txs }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'finora-' + todayStr() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function importData(file){
+  try {
+    const d = JSON.parse(await file.text());
+    const items = (Array.isArray(d) ? d : d.items || []).filter(t => t && (t.type === 'income' || t.type === 'expense') && +t.amount > 0 && /^\d{4}-\d{2}-\d{2}$/.test(t.date))
+      .map(t => ({ type: t.type, amount: Math.round(+t.amount), category: String(t.category || 'Boshqa'), date: t.date, note: String(t.note || '') }));
+    if (!items.length) { toast('Faylda yozuv topilmadi.'); return; }
+    if (!window.confirm(items.length + " ta yozuv qo'shilsinmi?")) return;
+    if (isCloud()) await api('/api/tx', { body: { action: 'import', items } });
+    else { items.forEach((t, i) => t.id = 'l' + Date.now() + i); state.txs = state.txs.concat(items); store.set('txs', state.txs); }
+    await Data.load(); render(); toast(items.length + " ta yozuv qo'shildi");
+  } catch (e) { toast("Faylni o'qib bo'lmadi."); }
+}
+
+/* ---------- chizish ---------- */
+function render(){
+  if (location.hash === '#admin') { Admin.render(); return; }
+  document.body.classList.remove('admin');
+  $('#tabs').classList.remove('hidden');
+  $('#fab').classList.toggle('hidden', state.tab === 'rates' || state.tab === 'profile');
+  $('#modeChip').textContent = isCloud() ? '@' + state.user.login : 'Mehmon';
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === state.tab));
+  $('#view').innerHTML = Views[state.tab]();
+  if (state.tab === 'rates' && $('#cvAmt')) {
+    $('#cvFrom').value = 'USD'; $('#cvTo').value = 'UZS';
+    convert();
+  }
+}
+
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.tab = b.dataset.tab; if (location.hash) history.replaceState(null, '', location.pathname); render(); window.scrollTo(0, 0); });
+$('#fab').addEventListener('click', () => addSheet('expense'));
+['input', 'change'].forEach(ev => $('#view').addEventListener(ev, e => { if (e.target.closest && e.target.closest('#cvAmt,#cvFrom,#cvTo')) convert(); }));
+$('#view').addEventListener('click', async e => {
+  const m = e.target.closest('[data-m]'); if (m) { state.month = shiftYm(state.month, +m.dataset.m); render(); return; }
+  const d = e.target.closest('[data-del]');
+  if (d) { if (!window.confirm("Bu yozuv o'chirilsinmi?")) return; try { await Data.remove(isNaN(+d.dataset.del) ? d.dataset.del : +d.dataset.del); render(); toast("O'chirildi"); } catch (err) { toast(err.message); } return; }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'budget') budgetSheet();
+  else if (act === 'login' || act === 'register') authSheet(act);
+  else if (act === 'logout') { logout(); await Data.load(); render(); }
+  else if (act === 'password') passwordSheet();
+  else if (act === 'export') exportData();
+  else if (act === 'import') { const f = $('#importFile'); f.onchange = () => f.files[0] && importData(f.files[0]); f.click(); }
+  else if (act === 'rates-retry') { state.rates = null; render(); }
+});
+
+/* ---------- super admin ---------- */
+const Admin = {
+  data: null, users: [], anns: [], q: '',
+  async render(){
+    document.body.classList.add('admin');
+    $('#tabs').classList.add('hidden'); $('#fab').classList.add('hidden');
+    $('#modeChip').textContent = 'Super admin';
+    if (!state.adminToken) { $('#view').innerHTML = this.loginView(); this.bindLogin(); return; }
+    $('#view').innerHTML = '<div class="card empty">Yuklanmoqda…</div>';
+    try {
+      const [s, u, a] = await Promise.all([
+        api('/api/admin?action=stats', { admin: true }),
+        api('/api/admin?action=users&q=' + encodeURIComponent(this.q), { admin: true }),
+        api('/api/admin?action=announcements', { admin: true })
+      ]);
+      this.data = s; this.users = u.items; this.anns = a.items;
+      $('#view').innerHTML = this.panelView(); this.bindPanel();
+    } catch (e) {
+      if (e.status === 401) { state.adminToken = ''; sessionStorage.removeItem('finora.admin'); return this.render(); }
+      $('#view').innerHTML = `<div class="card empty">${esc(e.message)}<br><br><button class="btn ghost sm" id="admRetry">Qayta urinish</button></div>`;
+      $('#admRetry').onclick = () => this.render();
+    }
+  },
+  loginView(){
+    return `<div class="card" style="margin-top:28px"><h2 style="margin-top:0">Super admin</h2>
+      <form id="admForm"><div class="field"><label>Login</label><input name="login" autocapitalize="none" autocomplete="username" required></div>
+      <div class="field"><label>Parol</label><input name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn">Kirish</button></form></div><p style="text-align:center"><a href="#" id="admBack">← Ilovaga qaytish</a></p>`;
+  },
+  bindLogin(){
+    $('#admBack').onclick = e => { e.preventDefault(); history.replaceState(null, '', location.pathname); render(); };
+    $('#admForm').onsubmit = async e => { e.preventDefault(); const f = e.target, b = f.querySelector('button'); b.disabled = true;
+      try { const r = await api('/api/admin', { body: { action: 'login', login: f.login.value, password: f.password.value } });
+        state.adminToken = r.token; sessionStorage.setItem('finora.admin', r.token); this.render(); }
+      catch (err) { toast(err.message); b.disabled = false; } };
+  },
+  panelView(){
+    const s = this.data, u = s.users;
+    const max = Math.max(1, ...s.daily.map(d => d.users));
+    const W = 320, H = 90, bw = W / s.daily.length;
+    const chart = s.daily.map((d, i) => { const h = d.users / max * (H - 20); return `<rect x="${i * bw + 3}" y="${H - 14 - h}" width="${bw - 6}" height="${h}" rx="2" fill="var(--brand)"><title>${d.day}: ${d.users}</title></rect>` + (i % 3 === 0 ? `<text x="${i * bw + bw / 2}" y="${H - 2}" text-anchor="middle">${+d.day.slice(8)}.${d.day.slice(5,7)}</text>` : ''); }).join('');
+    const rows = this.users.map(x => `<tr><td><b>${esc(x.name)}</b><br><span class="muted">@${esc(x.login)}</span>${x.blocked ? ' <span class="tag">bloklangan</span>' : ''}</td>
+      <td>${x.tx_count}</td><td class="muted">${new Date(x.last_seen).toLocaleDateString('uz-UZ')}</td>
+      <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost sm" data-block="${x.id}" data-v="${x.blocked ? 0 : 1}">${x.blocked ? 'Ochish' : 'Bloklash'}</button>
+      <button class="btn danger sm" data-udel="${x.id}" data-name="${esc(x.login)}">O'chirish</button></div></td></tr>`).join('');
+    return `<div style="display:flex;justify-content:space-between;align-items:center"><h2>Statistika</h2><button class="btn ghost sm" id="admOut">Chiqish</button></div>
+      <div class="grid2">
+        <div class="stat"><small>Foydalanuvchilar</small><b>${fmt(u.users)}</b></div>
+        <div class="stat"><small>Bugun faol</small><b>${fmt(u.active_today)}</b></div>
+        <div class="stat"><small>Yangi: bugun / 7 kun</small><b>${u.new_today} / ${u.new_week}</b></div>
+        <div class="stat"><small>Bloklangan</small><b>${u.blocked}</b></div>
+        <div class="stat"><small>Jami yozuvlar</small><b>${fmt(s.tx.count)}</b></div>
+        <div class="stat"><small>Yozilgan xarajat</small><b>${fmt(s.tx.expense)}</b></div>
+      </div>
+      <div class="card"><h3>So'nggi 14 kunda ro'yxatdan o'tganlar</h3><svg viewBox="0 0 ${W} ${H}" width="100%">${chart}</svg></div>
+      <h2>E'lonlar</h2>
+      <div class="card"><form id="annForm"><div class="field"><label>Hamma foydalanuvchilar bosh sahifasida ko'rinadi</label><textarea name="text" rows="2" maxlength="500" required></textarea></div><button class="btn">E'lon qilish</button></form>
+        ${this.anns.length ? `<ul class="list" style="margin-top:10px">${this.anns.map(a => `<li class="tx"><div class="mid">${esc(a.text)}<small>${new Date(a.created_at).toLocaleString('uz-UZ')}</small></div><button class="del" data-adel="${a.id}" aria-label="O'chirish">×</button></li>`).join('')}</ul>` : ''}</div>
+      <h2>Foydalanuvchilar</h2>
+      <div class="card"><form id="uSearch" class="field" style="display:flex;gap:8px"><input name="q" placeholder="Ism yoki login" value="${esc(this.q)}"><button class="btn sm">Qidirish</button></form>
+        <div style="overflow-x:auto"><table><thead><tr><th>Foydalanuvchi</th><th>Yozuv</th><th>Oxirgi kirish</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="muted">Topilmadi</td></tr>'}</tbody></table></div></div>`;
+  },
+  bindPanel(){
+    $('#admOut').onclick = () => { state.adminToken = ''; sessionStorage.removeItem('finora.admin'); history.replaceState(null, '', location.pathname); render(); };
+    $('#uSearch').onsubmit = e => { e.preventDefault(); this.q = e.target.q.value.trim(); this.render(); };
+    $('#annForm').onsubmit = async e => { e.preventDefault(); try { await api('/api/admin', { admin: true, body: { action: 'announce', text: e.target.text.value } }); toast("E'lon joylandi"); this.render(); } catch (err) { toast(err.message); } };
+    $('#view').onclick = async e => {
+      const b = e.target.closest('[data-block]'), d = e.target.closest('[data-udel]'), a = e.target.closest('[data-adel]');
+      try {
+        if (b) { await api('/api/admin', { admin: true, body: { action: 'block', id: +b.dataset.block, blocked: b.dataset.v === '1' } }); this.render(); }
+        else if (d) { if (!window.confirm('@' + d.dataset.name + " va uning barcha yozuvlari butunlay o'chirilsinmi? Buni qaytarib bo'lmaydi.")) return; await api('/api/admin', { admin: true, body: { action: 'delete', id: +d.dataset.udel } }); toast("O'chirildi"); this.render(); }
+        else if (a) { await api('/api/admin', { admin: true, body: { action: 'unannounce', id: +a.dataset.adel } }); this.render(); }
+      } catch (err) { toast(err.message); }
+    };
+  }
+};
+window.addEventListener('hashchange', () => { if (location.hash !== '#admin') $('#view').onclick = null; render(); });
+
+/* ---------- ishga tushirish ---------- */
+(async function start(){
+  $('#view').innerHTML = '<div class="card empty">Yuklanmoqda…</div>';
+  await Data.load();
+  render();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+})();
+})();
+</script>
+</body>
+</html>

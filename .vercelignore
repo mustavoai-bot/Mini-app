@@ -1,0 +1,6 @@
+app
+.github
+*.gradle
+gradle.properties
+FINORA.apk
+README.md
