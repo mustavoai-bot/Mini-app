@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Sayt manzili. Vercel manzilini olganingizdan keyin shu yerni o'zgartiring,
+// yoki GitHub Actions'da "Run workflow" bosib, site_url maydoniga yozing.
+def siteUrl = project.findProperty('SITE_URL') ?: 'http://10.53.228.66:3000'
+
+android {
+    namespace 'uz.finora.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'uz.finora.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '1.1'
+        buildConfigField 'String', 'SITE_URL', "\"${siteUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Imzo kaliti bo'lmasa ham o'rnatiladigan bo'lishi uchun debug kalit bilan imzolanadi.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
