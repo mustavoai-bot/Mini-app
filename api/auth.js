@@ -55,6 +55,13 @@ module.exports = L.handler(async (req) => {
     return { budget: v };
   }
 
+  if (req.method === 'POST' && action === 'profile') {
+    const name = L.str(L.body(req).name, 60);
+    if (!name) throw L.httpError(400, 'Ismingizni kiriting.');
+    const rows = await sql`UPDATE users SET name = ${name} WHERE id = ${u.id} RETURNING *`;
+    return { user: publicUser(rows[0]) };
+  }
+
   if (req.method === 'POST' && action === 'password') {
     const b = L.body(req);
     if (!L.checkPassword(String(b.old || ''), u.pass_hash)) throw L.httpError(400, "Eski parol noto'g'ri.");

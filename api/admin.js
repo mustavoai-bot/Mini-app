@@ -35,19 +35,22 @@ module.exports = L.handler(async (req) => {
         COALESCE(SUM(amount) FILTER (WHERE type = 'income'), 0)::text AS income,
         COALESCE(SUM(amount) FILTER (WHERE type = 'expense'), 0)::text AS expense
       FROM transactions`;
+    const [dn] = await sql`SELECT (SELECT COUNT(*)::int FROM debts) AS debts, (SELECT COUNT(*)::int FROM news) AS news`;
+    t.debts = dn.debts; t.news = dn.news;
     const daily = await sql`SELECT to_char(d, 'YYYY-MM-DD') AS day,
         (SELECT COUNT(*)::int FROM users WHERE created_at::date = d) AS users
       FROM generate_series(current_date - 13, current_date, interval '1 day') AS g(d)`;
-    return { users: u, tx: { count: t.count, income: Number(t.income), expense: Number(t.expense) }, daily };
+    return { users: u, tx: { count: t.count, income: Number(t.income), expense: Number(t.expense) }, debts: t.debts, news: t.news, daily };
   }
 
   if (req.method === 'GET' && action === 'users') {
     const q = '%' + L.str(req.query.q, 40).toLowerCase() + '%';
     const rows = await sql`SELECT u.id, u.login, u.name, u.blocked, u.created_at, u.last_seen,
-        COUNT(t.id)::int AS tx_count
-      FROM users u LEFT JOIN transactions t ON t.user_id = u.id
+        (SELECT COUNT(*)::int FROM transactions t WHERE t.user_id = u.id) AS tx_count,
+        (SELECT COUNT(*)::int FROM debts d WHERE d.user_id = u.id) AS debt_count
+      FROM users u
       WHERE lower(u.login) LIKE ${q} OR lower(u.name) LIKE ${q}
-      GROUP BY u.id ORDER BY u.created_at DESC LIMIT 300`;
+      ORDER BY u.created_at DESC LIMIT 300`;
     return { items: rows };
   }
 

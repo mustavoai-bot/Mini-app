@@ -36,11 +36,47 @@ async function initSchema(sql) {
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`;
   await sql`CREATE INDEX IF NOT EXISTS tx_user_date ON transactions(user_id, date DESC)`;
+  await sql`ALTER TABLE transactions ADD COLUMN IF NOT EXISTS name TEXT NOT NULL DEFAULT ''`;
   await sql`CREATE TABLE IF NOT EXISTS announcements (
     id SERIAL PRIMARY KEY,
     text TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`;
+  await sql`CREATE TABLE IF NOT EXISTS debts (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    amount BIGINT NOT NULL CHECK (amount > 0),
+    direction TEXT NOT NULL CHECK (direction IN ('to','from')),
+    date DATE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  // Yangiliklar jadvali birinchi marta yaratilganda 3 ta boshlang'ich maqola qo'shiladi.
+  const [{ exists }] = await sql`SELECT to_regclass('public.news') IS NOT NULL AS exists`;
+  if (!exists) {
+    await sql`CREATE TABLE IF NOT EXISTS news (
+      id SERIAL PRIMARY KEY,
+      title TEXT NOT NULL,
+      body TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'YANGILIK',
+      icon TEXT NOT NULL DEFAULT '✦',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`;
+    const seed = [
+      ['Xarajatlarni kuzatishning foydasi', "Har bir xarajatni qayd etish pul qayerga ketayotganini tushunishga va ongli qaror qilishga yordam beradi.", 'NAZORAT • 5 daqiqa', '🧾'],
+      ['Kichik qadamlar katta natija beradi', "Maqsadni aniq belgilang. Oz-ozdan, lekin muntazam jamg‘arish odatini shakllantiring.", 'JAMG‘ARMA • 3 daqiqa', '🌱'],
+      ['Oylik budjetni qanday tuzish kerak?', "Daromadingizni oldindan rejalashtiring, zarur xarajatlarni ajrating va jamg‘arma uchun ham mablag‘ belgilang.", 'REJA • 4 daqiqa', '📊'],
+    ];
+    for (const [t, b, c, i] of seed) await sql`INSERT INTO news (title, body, category, icon) VALUES (${t}, ${b}, ${c}, ${i})`;
+  }
+}
+
+// Postgres DATE maydoni drayverda mahalliy yarim tunga o'giriladi; kunni surmaslik uchun mahalliy qismlardan yig'amiz.
+function dateStr(d) {
+  if (d == null) return '';
+  if (typeof d === 'string') return d.slice(0, 10);
+  const p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 
 async function db() {
@@ -152,5 +188,14 @@ function str(v, max) {
 
 module.exports = {
   db, httpError, signToken, verifyToken, requireRole, hashPassword, checkPassword,
-  safeEqual, body, handler, str,
+  safeEqual, body, handler, str, dateStr, activeUser,
 };
+
+// Kirgan foydalanuvchini tekshiradi: token to'g'ri, hisob bor va bloklanmagan.
+async function activeUser(req, sql) {
+  const p = requireRole(req, 'user');
+  const rows = await sql`SELECT * FROM users WHERE id = ${p.uid}`;
+  if (!rows.length) throw httpError(401, 'Hisob topilmadi. Qaytadan kiring.');
+  if (rows[0].blocked) throw httpError(403, 'Hisobingiz administrator tomonidan bloklangan.');
+  return rows[0];
+}
