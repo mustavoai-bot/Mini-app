@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ilova ochilayotganda oq ekran o'rniga sayt rangi ko'rinadi -->
+    <style name="FinoraTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/finora_bg</item>
+        <item name="android:statusBarColor">@color/finora_bg</item>
+        <item name="android:navigationBarColor">@color/finora_bg</item>
+    </style>
+</resources>
