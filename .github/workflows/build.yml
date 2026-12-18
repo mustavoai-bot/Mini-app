@@ -28,9 +28,22 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      # Doimiy imzo kaliti GitHub Secrets'dan olinadi (Settings → Secrets and variables → Actions).
+      - name: Imzo kalitini tayyorlash
+        env:
+          FINORA_KEYSTORE: ${{ secrets.FINORA_KEYSTORE }}
+        run: |
+          if [ -n "$FINORA_KEYSTORE" ]; then
+            echo "$FINORA_KEYSTORE" | base64 -d > app/finora-release.jks
+            echo "Doimiy imzo kaliti ishlatiladi."
+          else
+            echo "::warning::FINORA_KEYSTORE topilmadi: APK vaqtinchalik kalit bilan imzolanadi."
+          fi
+
       - name: APK yig'ish
         env:
           SITE_URL: ${{ github.event.inputs.site_url }}
+          FINORA_KS_PASSWORD: ${{ secrets.FINORA_KS_PASSWORD }}
         run: |
           if [ -n "$SITE_URL" ]; then
             gradle assembleRelease -PSITE_URL="$SITE_URL"
