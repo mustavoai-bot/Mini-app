@@ -621,6 +621,8 @@ function exportCSV(){
   if (!state.tx.length) { toast('Yuklash uchun tranzaksiyalar yo‘q'); return; }
   const rows = [['Nomi', 'Kategoriya', 'Sana', 'Turi', 'Summa (so‘m)'], ...state.tx.map(x => [x.name, x.category, x.date, x.type === 'income' ? 'Daromad' : 'Xarajat', x.amount])];
   const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(';')).join('\n');
+  // Android ilovasi ichida fayl ilovaning o'zi orqali "Yuklanmalar" papkasiga saqlanadi.
+  if (window.FinoraAndroid && typeof window.FinoraAndroid.saveFile === 'function') { window.FinoraAndroid.saveFile('finora-hisobot-' + today() + '.csv', 'text/csv', csv); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'finora-hisobot-' + today() + '.csv';
   document.body.appendChild(a); a.click(); a.remove();
   // Asl kodda havola darhol bekor qilinardi va ba'zi brauzerlarda fayl yuklanmasdi.
