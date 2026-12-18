@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FINORA belgisi: "F" harfi, adaptive ikonka uchun 108dp maydon markazida -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#101719"
+        android:pathData="M40,30h30v9H50.5v9.5H67v8.5H50.5V78H40z"/>
+    <path android:fillColor="#101719"
+        android:pathData="M70.5,73.5m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0"/>
+</vector>
