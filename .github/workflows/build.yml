@@ -10,13 +10,16 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -35,7 +38,22 @@ jobs:
             gradle assembleRelease
           fi
 
+      - name: APK nomini o'zgartirish
+        run: cp app/build/outputs/apk/release/*.apk FINORA.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: FINORA-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: FINORA.apk
+
+      # Har safar yig'ilgan APK "Releases" bo'limiga ham joylanadi:
+      # https://github.com/mustavoai-bot/Mini-app/releases/latest/download/FINORA.apk
+      - name: Releases'ga joylash
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: FINORA (eng so'nggi versiya)
+          body: "Telefoningizga o'rnatish uchun FINORA.apk faylini yuklab oling."
+          make_latest: true
+          files: FINORA.apk
