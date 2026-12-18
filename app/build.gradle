@@ -2,9 +2,15 @@ plugins {
     id 'com.android.application'
 }
 
-// Sayt manzili. Vercel manzilini olganingizdan keyin shu yerni o'zgartiring,
-// yoki GitHub Actions'da "Run workflow" bosib, site_url maydoniga yozing.
+// Sayt manzili. Boshqa manzil kerak bo'lsa, GitHub Actions'da "Run workflow" bosib, site_url maydoniga yozing.
 def siteUrl = project.findProperty('SITE_URL') ?: 'https://mini-app-eight-gilt.vercel.app'
+
+// Doimiy imzo kaliti GitHub Secrets'dan olinadi (FINORA_KEYSTORE va FINORA_KS_PASSWORD).
+// Kalit bo'lsa, har bir yangi APK eskisining ustiga muammosiz o'rnatiladi.
+// Kalit bo'lmasa, vaqtinchalik debug kalit ishlatiladi: bunday APK'ni yangilashdan oldin eskisini o'chirish kerak.
+def ksFile = file('finora-release.jks')
+def ksPassword = System.getenv('FINORA_KS_PASSWORD')
+def hasReleaseKey = ksFile.exists() && ksPassword
 
 android {
     namespace 'uz.finora.app'
@@ -14,8 +20,8 @@ android {
         applicationId 'uz.finora.app'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
         buildConfigField 'String', 'SITE_URL', "\"${siteUrl}\""
     }
 
@@ -23,11 +29,24 @@ android {
         buildConfig true
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            finora {
+                storeFile ksFile
+                storePassword ksPassword
+                keyAlias 'finora'
+                keyPassword ksPassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            // Imzo kaliti bo'lmasa ham o'rnatiladigan bo'lishi uchun debug kalit bilan imzolanadi.
-            signingConfig signingConfigs.debug
+            signingConfig hasReleaseKey ? signingConfigs.finora : signingConfigs.debug
         }
     }
 
