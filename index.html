@@ -1,607 +1,692 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f3d3e">
-<meta name="description" content="FINORA: daromad va xarajatlaringizni oson hisoblang.">
-<title>FINORA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1113">
+<meta name="description" content="FINORA: daromad, xarajat va qarzlaringizni bitta joyda boshqaring.">
+<title>Finora — Shaxsiy moliya boshqaruvi</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-:root{
-  --bg:#f3f5f2; --card:#ffffff; --ink:#14211f; --muted:#64706d; --line:#e2e7e4;
-  --brand:#0f3d3e; --brand-2:#14595a; --accent:#e9b44c;
-  --inc:#1f8a5b; --inc-bg:#e4f4ec; --exp:#c2473a; --exp-bg:#fbe9e6;
-  --radius:16px; --shadow:0 1px 2px rgba(16,40,38,.06),0 4px 16px rgba(16,40,38,.06);
+:root{--bg:#07100c;--panel:#101c15;--panel2:#14231a;--line:#26382c;--green:#69d28a;--green2:#2c9c58;--text:#f2f7f3;--muted:#9aaba0;--red:#ff7777;--gold:#e8c46b;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173522 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{padding:24px 16px;border-right:1px solid var(--line);background:#09130d;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px;font-weight:850;font-size:22px;letter-spacing:-.7px}.brandmark{height:38px;width:38px;border-radius:13px;background:linear-gradient(135deg,#7be49b,#23864a);display:grid;place-items:center;color:#06210f;font-weight:900}.navlabel{color:#718278;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;padding:12px 12px 8px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#a8b7ad;text-align:left;padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#173222;color:var(--green)}.nav .ico{width:22px;text-align:center;font-size:17px}.sidebottom{position:absolute;bottom:20px;left:16px;right:16px}.profile{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px}.avatar{width:36px;height:36px;border-radius:50%;background:#225a36;color:#a5f2b8;display:grid;place-items:center;font-weight:800}.profile small{display:block;color:var(--muted);font-size:11px}.main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#09130dc9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.topbar h1{font-size:20px;margin:0}.topactions{display:flex;align-items:center;gap:10px}.pill,.ghost{border:1px solid var(--line);background:#101b14;color:#cbd8ce;border-radius:12px;padding:9px 13px}.content{padding:28px 32px 50px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.welcome h2{margin:0 0 5px;font-size:25px}.muted{color:var(--muted)}.green{color:var(--green)}.status{font-size:12px;color:var(--green);background:#163321;border:1px solid #28553a;border-radius:30px;padding:6px 10px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.card{background:linear-gradient(145deg,#14231a,#0e1912);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:#aab8ae;font-size:13px}.staticon{height:38px;width:38px;border-radius:13px;background:#173d26;color:var(--green);display:grid;place-items:center;font-size:18px}.amount{font-size:28px;font-weight:800;letter-spacing:-1px;margin:12px 0 3px}.hint{font-size:12px;color:var(--muted)}.columns{grid-template-columns:1.45fr 1fr;align-items:start}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.sectionhead h3{margin:0;font-size:17px}.btn{background:linear-gradient(135deg,#78e39a,#39a964);color:#06210f;font-weight:800;padding:10px 15px;border-radius:12px}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#1b3022;color:#b8f4c7;border:1px solid #31563b}.btn.danger{background:#472323;color:#ffaaaa;border:1px solid #693737}.tabs{display:flex;gap:5px;background:#0a140e;padding:5px;border:1px solid var(--line);border-radius:13px}.tabs button{background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px}.tabs button.active{background:#1b3a26;color:var(--green)}.chart{height:210px;display:flex;align-items:end;gap:12px;padding:20px 5px 0}.barwrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:min(34px,75%);min-height:5px;background:linear-gradient(#7be49b,#278c4c);border-radius:8px 8px 3px 3px}.bar.exp{background:linear-gradient(#ff9999,#a63f3f)}.barwrap small{color:var(--muted);font-size:11px}.legend{display:flex;gap:18px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--green)}.dot.red{background:var(--red)}.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#0c1710;border:1px solid #1f3025;border-radius:13px}.itemleft{display:flex;align-items:center;gap:11px;min-width:0}.itemicon{height:38px;width:38px;display:grid;place-items:center;border-radius:12px;background:#1b3523}.item strong{display:block}.item small{color:var(--muted)}.positive{color:var(--green);font-weight:750}.negative{color:var(--red);font-weight:750}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.field{background:#09130d;border:1px solid var(--line);color:var(--text);padding:11px 13px;border-radius:11px;outline:none;min-width:0}.field:focus{border-color:#55b875}.search{flex:1;min-width:180px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:620px}.table th,.table td{text-align:left;padding:13px 12px;border-bottom:1px solid #25352a}.table th{font-size:12px;color:var(--muted);font-weight:600}.table td{font-size:13px}.tag{padding:4px 8px;border-radius:20px;font-size:11px;background:#173622;color:#9be5ad}.tag.red{background:#402222;color:#ffaaaa}.empty{text-align:center;padding:35px;color:var(--muted)}.newsgrid{grid-template-columns:repeat(3,1fr)}.news{overflow:hidden;padding:0}.newsvisual{height:125px;background:linear-gradient(135deg,#1b6339,#102318);display:grid;place-items:center;font-size:38px}.newsbody{padding:17px}.newsbody h4{margin:7px 0}.newsbody p{color:var(--muted);font-size:13px}.newsbody small{color:var(--green)}.adminbox{border:1px solid #68552a;background:linear-gradient(135deg,#2c2514,#151c13)}.adminbox .staticon{background:#443719;color:var(--gold)}.notice{padding:13px 15px;border-radius:12px;background:#172b1d;border:1px solid #31563b;color:#c4e9ce;font-size:13px;margin-bottom:18px}.modalback{display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(480px,100%);background:#101d15;border:1px solid #36503c;border-radius:20px;padding:22px;box-shadow:0 30px 80px #000b}.modal h3{margin:0 0 16px}.formgrid{display:grid;gap:12px}.formgrid label{display:grid;gap:6px;color:var(--muted);font-size:12px}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.toast{position:fixed;right:22px;bottom:22px;background:#1b3b26;border:1px solid #3e8052;color:#d5f9df;padding:12px 16px;border-radius:12px;display:none;z-index:30}.mobilemenu{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.newsgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{position:fixed;z-index:15;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line)}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{display:grid;justify-items:center;gap:2px;padding:7px 5px;font-size:10px;flex:1;text-align:center}.nav .ico{font-size:18px}.topbar{height:62px;padding:0 16px}.topbar h1{font-size:17px}.content{padding:20px 14px 100px}.welcome h2{font-size:21px}.stats{gap:10px}.card{padding:15px;border-radius:16px}.amount{font-size:23px}.newsgrid{grid-template-columns:1fr}.topactions .hide-mobile{display:none}.sectionhead{align-items:flex-start;flex-wrap:wrap}.chart{gap:6px}.barwrap small{font-size:9px}}
+
+/* FINORA visual refresh — based on the user's four mobile references */
+:root{--bg:#0d1113;--panel:#191e21;--panel2:#202629;--line:#30383c;--green:#8ce8ca;--green2:#62d9b4;--text:#f4f6f6;--muted:#a5adb1;--red:#f29a9a;--gold:#e8c46b;--shadow:0 8px 24px #0002}
+body{background:var(--bg);background-image:none;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.sidebar{background:#111619;border-color:#2a3236}
+.brandmark{background:var(--green);color:#101719;border-radius:11px}
+.nav button{border-radius:12px;color:#b8c0c4}
+.nav button:hover,.nav button.active{background:#1b2427;color:var(--green)}
+.topbar{background:#101518;border-color:#293135}
+.pill,.ghost,.field{background:#1a2023;border-color:#343c40;color:#eef2f2}
+.content{max-width:1380px}
+.card{background:#191e21;border:1px solid #30383c;border-radius:19px;box-shadow:none}
+.stathead{color:#c0c7ca}.staticon{background:#263238;color:var(--green);border-radius:12px}
+.amount{letter-spacing:-.6px}.hint,.muted{color:#a6afb3}
+.status,.tag{background:#1d3a34;border-color:#315e51;color:var(--green)}
+.btn{background:var(--green);color:#10201c;border-radius:12px;box-shadow:none}
+.btn.secondary{background:#222a2e;border:1px solid #3a4449;color:var(--green)}
+.tabs{background:#1a2023;border-color:#343c40;border-radius:14px;padding:3px;gap:3px}
+.tabs button{border-radius:11px;color:#c1c8cb}
+.tabs button.active{background:var(--green);color:#10201c;font-weight:750}
+.item{background:transparent;border:0;border-bottom:1px solid #343b3f;border-radius:0;padding:12px 2px}
+.item:last-child{border-bottom:0}
+.itemicon{background:#2b3338;color:#f0f4f4;border-radius:11px}
+.field:focus{border-color:var(--green)}
+.table th,.table td{border-color:#343c40}
+.tag.red{background:#3a282b;color:#f3a0a0}
+.newsvisual{background:linear-gradient(135deg,#304a43,#20292c)}
+.adminbox{background:#201f1a;border-color:#5d5030}
+.notice{background:#1b2927;border-color:#35534b;color:#c8eee2}
+.modal{background:#191f22;border-color:#3b4549}
+.toast{background:#1e3a33;border-color:#477e6d;color:#e1fff3}
+.profile{border-color:#343c40}
+/* The mobile layout follows the supplied app screenshots: compact header and fixed five-item dock. */
+@media(max-width:720px){
+ .app{display:block;min-height:100vh}
+ .sidebar{position:fixed;z-index:15;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:5px 8px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #30383c;background:#111619}
+ .brand,.navlabel,.sidebottom{display:none}
+ .nav{display:flex;justify-content:space-around;gap:2px}
+ .nav button{display:grid;justify-items:center;align-content:center;gap:1px;padding:7px 3px 5px;font-size:10px;line-height:1.2;flex:1;text-align:center;border-radius:9px;background:transparent;color:#aeb7bb}
+ .nav button.active{background:transparent;color:var(--green)}
+ .nav .ico{width:auto;font-size:21px;line-height:1.15}
+ .nav button[data-page="news"]{display:none}
+ .topbar{height:72px;padding:0 17px;background:#0d1113;border-bottom:0;position:relative}
+ .topbar h1{font-size:22px;font-weight:800;display:flex;align-items:center;gap:13px}
+ .topbar h1:before{content:"▱";display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--green);color:#10201c;font-size:25px;font-weight:900}
+ .topactions{gap:6px}.topactions .pill,.topactions .hide-mobile{display:none}
+ .topactions .ghost{padding:8px 10px;border-radius:12px}
+ .content{padding:10px 14px 105px;max-width:none}
+ .welcome{margin:0 3px 18px;align-items:flex-start;flex-direction:column;gap:8px}
+ .welcome h2{font-size:20px;margin:0 0 2px}
+ .welcome .status{font-size:11px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+ .card{padding:15px;border-radius:17px}
+ .amount{font-size:23px;margin:8px 0 2px;overflow-wrap:anywhere}
+ .stathead{font-size:12px;gap:6px}.staticon{width:33px;height:33px;font-size:16px}
+ .hint{font-size:11px}
+ .columns{grid-template-columns:1fr;gap:12px}
+ .sectionhead{align-items:center;flex-wrap:wrap;margin-bottom:13px}
+ .sectionhead h3{font-size:17px}
+ .sectionhead h2{font-size:21px!important}
+ .btn{padding:10px 13px;font-size:13px}
+ .tabs{width:100%;justify-content:stretch}.tabs button{flex:1;padding:9px 7px;font-size:13px}
+ .toolbar{gap:8px}.field{font-size:14px;padding:11px 12px;border-radius:12px}
+ .search{min-width:120px}
+ .item{gap:8px;padding:11px 0}
+ .itemicon{height:38px;width:38px;flex:0 0 38px}
+ .item strong{font-size:14px}.item small{font-size:12px}
+ .item b{font-size:13px;text-align:right}
+ .table{min-width:560px}
+ .table th,.table td{padding:10px 8px}
+ .chart{height:175px;padding-top:14px;gap:6px}
+ .bar{width:min(24px,75%)}
+ .newsgrid{grid-template-columns:1fr}
+ .newsvisual{height:100px}
+ .notice{font-size:12px}
+ .modal{padding:18px;border-radius:18px}
+ .modalback{align-items:flex-end;padding:10px}
+ .modal{width:100%;max-width:520px;margin-bottom:10px}
+ .toast{left:14px;right:14px;bottom:82px;text-align:center}
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0d1514; --card:#162220; --ink:#e8efed; --muted:#93a3a0; --line:#26332f;
-    --brand:#5fb3a9; --brand-2:#7cc6bc; --inc:#58c48f; --inc-bg:#173328; --exp:#ef7d70; --exp-bg:#3a1f1b;
-    --shadow:none; }
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-button,input,select,textarea{font:inherit;color:inherit}
-.app{max-width:560px;margin:0 auto;min-height:100vh;padding:0 16px calc(88px + env(safe-area-inset-bottom))}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 10px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:18px}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
-.chip{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin:12px 0}
-.hero{background:linear-gradient(135deg,#0f3d3e,#1b6b63);color:#fff;border:0}
-.hero .label{opacity:.8;font-size:13px}
-.hero .big{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:4px 0 14px;font-variant-numeric:tabular-nums}
-.hero .row{display:flex;gap:10px}
-.hero .pill{flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
-.hero .pill small{display:block;opacity:.8;font-size:12px}
-.hero .pill b{font-size:16px;font-variant-numeric:tabular-nums}
-h2{font-size:16px;margin:20px 2px 6px}
-h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600}
-.muted{color:var(--muted)}
-.list{list-style:none;margin:0;padding:0}
-.tx{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-.tx:last-child{border-bottom:0}
-.tx .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
-.tx .ic.income{background:var(--inc-bg)} .tx .ic.expense{background:var(--exp-bg)}
-.tx .mid{flex:1;min-width:0}
-.tx .mid b{display:block;font-weight:600}
-.tx .mid small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.amt.income{color:var(--inc)} .amt.expense{color:var(--exp)}
-.del{border:0;background:none;color:var(--muted);font-size:18px;padding:4px 6px;cursor:pointer}
-.empty{text-align:center;color:var(--muted);padding:22px 8px}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;width:100%}
-.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
-.btn.danger{background:var(--exp)}
-.btn.sm{width:auto;padding:8px 12px;font-size:13px}
-.btn:disabled{opacity:.6}
-.field{margin:0 0 12px}
-.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 5px}
-.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand)}
-.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--muted)}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-.seg button.on.inc{color:var(--inc)} .seg button.on.exp{color:var(--exp)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar>span{display:block;height:100%;border-radius:99px;background:var(--brand)}
-.bar.warn>span{background:var(--accent)} .bar.over>span{background:var(--exp)}
-.catrow{margin:0 0 12px}
-.catrow .h{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
-.catrow .h b{font-variant-numeric:tabular-nums}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.tabs .in{display:flex;max-width:560px;width:100%}
-nav.tabs button{flex:1;border:0;background:none;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);cursor:pointer}
-nav.tabs button span{font-size:20px;line-height:1}
-nav.tabs button.on{color:var(--brand);font-weight:700}
-.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;background:var(--accent);color:#14211f;font-size:28px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;z-index:6}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:10;align-items:flex-end;justify-content:center}
-.sheet-bg.open{display:flex}
-.sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
-.sheet h2{margin:0 0 14px}
-.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
-.toast.show{opacity:1}
-.ann{background:#fff7e3;border:1px solid #f1dca3;color:#5a4614;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
-@media (prefers-color-scheme: dark){.ann{background:#2b2514;border-color:#4d4320;color:#f1dca3}}
-.rate{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.rate:last-child{border-bottom:0}
-.rate b{font-variant-numeric:tabular-nums}
-.up{color:var(--exp);font-size:12px} .down{color:var(--inc);font-size:12px}
-.monthnav{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
-.monthnav button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:18px}
-.monthnav b{font-size:16px}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-svg text{fill:var(--muted);font-size:10px}
-.stat{background:var(--bg);border-radius:12px;padding:12px}
-.stat small{color:var(--muted);display:block;font-size:12px}
-.stat b{font-size:20px;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600}
-.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--exp-bg);color:var(--exp)}
-.hidden{display:none!important}
-a{color:var(--brand)}
+@media(min-width:721px){.topbar h1:before{content:"F";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:10px;background:var(--green);color:#10201c;font-weight:900}}
+
+
+/* FINORA 3D motion layer — preserves the original layout and features */
+:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
+body{overflow-x:hidden;isolation:isolate}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.22;transform:translateZ(0)}
+body:before{width:360px;height:360px;right:-150px;top:12%;background:radial-gradient(circle,#8ce8ca 0,transparent 68%);animation:finoraFloat 13s ease-in-out infinite}
+body:after{width:300px;height:300px;left:-150px;bottom:8%;background:radial-gradient(circle,#547f78 0,transparent 70%);animation:finoraFloat 16s ease-in-out infinite reverse}
+@keyframes finoraFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(18px,-24px,0) scale(1.08)}}
+@keyframes finoraIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes finoraGlow{0%,100%{box-shadow:0 0 0 0 #8ce8ca00}50%{box-shadow:0 0 24px #8ce8ca18}}
+.card{transform:perspective(900px) translateZ(0);transform-style:preserve-3d;transition:transform .38s var(--motion-ease),border-color .3s,box-shadow .35s;will-change:transform}
+.card:hover{border-color:#52776b;box-shadow:0 18px 38px #0003;transform:perspective(900px) translateY(-4px) rotateX(1.2deg)}
+.stathead,.amount,.hint,.staticon{transform:translateZ(12px)}
+.staticon{transition:transform .35s var(--motion-ease),background .3s}
+.card:hover .staticon{transform:translateZ(25px) rotate(-7deg) scale(1.06)}
+.page.active{animation:finoraIn .42s var(--motion-ease) both}
+.btn,.ghost,.pill,.nav button,.tabs button{transition:transform .22s var(--motion-ease),background .25s,border-color .25s,filter .25s}
+.btn:hover,.ghost:hover,.pill:hover{transform:translateY(-2px)}
+.btn:active,.ghost:active{transform:translateY(1px) scale(.98)}
+.brandmark{box-shadow:0 7px 22px #8ce8ca28;animation:finoraGlow 4s ease-in-out infinite}
+.bar{transform-origin:bottom;animation:finoraBar .8s var(--motion-ease) both}
+@keyframes finoraBar{from{transform:scaleY(.12);opacity:.35}to{transform:scaleY(1);opacity:1}}
+.item{transition:background .25s,transform .25s}
+.item:hover{background:#ffffff08;transform:translateX(3px)}
+.modal{animation:finoraIn .24s var(--motion-ease) both}
+.status{animation:finoraGlow 3.8s ease-in-out infinite}
+/* keep interactions calm and usable on touch screens */
+@media(max-width:720px){.card:hover{transform:none;box-shadow:none}.item:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* --- FINORA: server bilan ishlash uchun qo'shimchalar (asl dizayn saqlangan) --- */
+.topactions .ghost{white-space:nowrap}
+.avatar{text-transform:uppercase}
+.accountrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.adminusers .table{min-width:640px}
+.adminusers td .ghost{padding:6px 10px;font-size:12px}
+.newsbody .ghost{margin-top:6px;font-size:12px;padding:6px 10px}
+.modal .err{color:var(--red);font-size:12px;min-height:16px;margin-top:8px}
+.loading{opacity:.55;pointer-events:none}
+.formgrid textarea.field{min-height:90px;resize:vertical}
+.chart .barwrap small{white-space:nowrap}
+.bar[title]{cursor:default}
+
+/* Yorug' rejim: asl kodda faqat 3 ta rang almashardi va kartalar qorong'i qolib ketardi. */
+body.light{--bg:#eef3f1;--panel:#ffffff;--panel2:#f6f9f8;--line:#d6e0dc;--text:#15201c;--muted:#5f6c68;--green:#1f9d74;--green2:#178062;--red:#c94a4a;--gold:#a8811f}
+body.light:before,body.light:after{opacity:.12}
+body.light .sidebar,body.light .topbar{background:#ffffff;border-color:var(--line)}
+body.light .card{background:#ffffff;border-color:var(--line)}
+body.light .card:hover{border-color:#9fcdbb;box-shadow:0 14px 30px #0b2a2014}
+body.light .pill,body.light .ghost,body.light .field{background:#f6f9f8;border-color:var(--line);color:var(--text)}
+body.light .nav button{color:#4f5d58}
+body.light .nav button:hover,body.light .nav button.active{background:#e3f3ec;color:var(--green2)}
+body.light .stathead{color:#4f5d58}
+body.light .staticon{background:#e3f3ec;color:var(--green2)}
+body.light .hint,body.light .muted{color:var(--muted)}
+body.light .btn{color:#ffffff}
+body.light .btn.secondary{background:#eef6f2;border-color:#c7ded4;color:var(--green2)}
+body.light .tabs{background:#f1f5f4;border-color:var(--line)}
+body.light .tabs button{color:#4f5d58}
+body.light .tabs button.active{background:var(--green);color:#fff}
+body.light .item{border-color:var(--line)}
+body.light .item:hover{background:#0b2a2008}
+body.light .itemicon{background:#e7efec;color:var(--text)}
+body.light .table th,body.light .table td{border-color:var(--line)}
+body.light .tag,body.light .status{background:#e3f3ec;border-color:#bfe0d3;color:#16795a}
+body.light .tag.red{background:#fbe7e7;color:#b23b3b}
+body.light .newsvisual{background:linear-gradient(135deg,#cfe9df,#eef5f2)}
+body.light .adminbox{background:#fbf7ea;border-color:#e6d6a8}
+body.light .adminbox .staticon{background:#f3e8c6;color:#8a6a12}
+body.light .notice{background:#eaf6f1;border-color:#bfe0d3;color:#1f4f40}
+body.light .modal{background:#ffffff;border-color:var(--line)}
+body.light .profile{border-color:var(--line)}
+body.light .avatar{background:#d6efe4;color:#16795a}
+body.light .toast{background:#1f3a33;border-color:#1f3a33;color:#fff}
+body.light .brandmark{color:#fff}
+@media(max-width:720px){body.light .sidebar{background:#ffffff;border-color:var(--line)}body.light .topbar{background:var(--bg)}body.light .nav button.active{background:transparent}}
+@media(min-width:721px){body.light .topbar h1:before{color:#fff}}
+body.light .staticon[style*="402323"]{background:#fbe7e7!important;color:#c94a4a!important}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top">
-    <div class="logo"><i>F</i>FINORA</div>
-    <span class="chip" id="modeChip">Mehmon</span>
-  </header>
-  <main id="view"></main>
-</div>
-
-<button class="fab" id="fab" aria-label="Yangi yozuv">+</button>
-
-<nav class="tabs" id="tabs"><div class="in">
-  <button data-tab="home" class="on"><span>🏠</span>Asosiy</button>
-  <button data-tab="list"><span>📋</span>Amallar</button>
-  <button data-tab="report"><span>📊</span>Hisobot</button>
-  <button data-tab="rates"><span>💱</span>Valyuta</button>
-  <button data-tab="profile"><span>👤</span>Profil</button>
-</div></nav>
-
-<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
-<div class="toast" id="toast"></div>
-
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">F</div> FINORA</div>
+  <div class="navlabel">Asosiy menyu</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Bosh sahifa</button>
+    <button data-page="transactions"><span class="ico">⇄</span>Tranzaksiyalar</button>
+    <button data-page="debts"><span class="ico">♧</span>Qarzlar</button>
+    <button data-page="reports"><span class="ico">▥</span>Hisobot</button>
+    <button data-page="news"><span class="ico">✦</span>Yangiliklar</button>
+    <button data-page="settings"><span class="ico">⚙</span>Sozlamalar</button>
+    <button data-page="admin" id="adminNav"><span class="ico">♛</span>Super admin</button>
+  </nav>
+  <div class="sidebottom"><div class="profile"><div class="avatar" id="avatar">M</div><div><strong id="profileNameText">Mehmon</strong><small id="roleText">Mehmon rejimi</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><h1 id="pageTitle">Bosh sahifa</h1><div class="topactions"><span class="pill">🌐 UZ</span><button class="ghost hide-mobile" id="themeBtn" title="Yorug'/qorong'i rejim">☼</button><button class="ghost" id="authBtn">👤 Kirish</button><button class="ghost" id="roleBtn">♛ Admin</button></div></header>
+<div class="content">
+<section class="page active" id="home">
+ <div class="welcome"><div><h2 id="welcomeTitle">Xush kelibsiz! 👋</h2><div class="muted">Moliyangizni bitta joyda boshqaring.</div></div><span class="status" id="sysStatus">● Tizim faol</span></div>
+ <div class="stats grid">
+  <div class="card"><div class="stathead">Jami daromad <span class="staticon">↗</span></div><div class="amount" id="incomeTotal">0 so'm</div><div class="hint">Kiritilgan barcha daromadlar</div></div>
+  <div class="card"><div class="stathead">Jami xarajat <span class="staticon" style="color:var(--red);background:#402323">↘</span></div><div class="amount" id="expenseTotal">0 so'm</div><div class="hint">Kiritilgan barcha xarajatlar</div></div>
+  <div class="card"><div class="stathead">Umumiy balans <span class="staticon">▣</span></div><div class="amount" id="balanceTotal">0 so'm</div><div class="hint">Daromad minus xarajat</div></div>
+  <div class="card"><div class="stathead">Shu oy natijasi <span class="staticon">▦</span></div><div class="amount" id="profitTotal">0 so'm</div><div class="hint" id="profitHint">Joriy oy: daromad − xarajat</div></div>
+ </div>
+ <div class="grid columns">
+  <div class="card"><div class="sectionhead"><h3>Moliyaviy oqim</h3><div class="tabs" id="rangeTabs"><button class="active" data-range="week">Hafta</button><button data-range="month">Oy</button></div></div><div class="chart" id="chart"></div><div class="legend"><span><i class="dot"></i>Daromad</span><span><i class="dot red"></i>Xarajat</span></div></div>
+  <div class="card"><div class="sectionhead"><h3>Tezkor amallar</h3></div><div class="grid" style="grid-template-columns:1fr 1fr"><button class="btn" onclick="openModal('income')">＋ Daromad</button><button class="btn secondary" onclick="openModal('expense')">＋ Xarajat</button><button class="btn secondary" onclick="openModal('debt')">＋ Qarz qo‘shish</button><button class="btn secondary" onclick="go('reports')">Hisobot ↗</button></div><div style="height:20px"></div><div class="sectionhead"><h3>So‘nggi amallar</h3><button class="ghost" onclick="go('transactions')">Barchasi</button></div><div class="list" id="recentList"></div></div>
+ </div>
+</section>
+<section class="page" id="transactions">
+ <div class="sectionhead"><div><h2 style="margin:0">Tranzaksiyalar</h2><div class="muted">Daromad va xarajatlaringiz tarixi</div></div><button class="btn" onclick="openModal('income')">＋ Yangi yozuv</button></div>
+ <div class="toolbar"><input class="field search" id="searchTx" placeholder="⌕ Qidirish..."><select class="field" id="filterTx"><option value="all">Barchasi</option><option value="income">Daromad</option><option value="expense">Xarajat</option></select></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>Nomi</th><th>Kategoriya</th><th>Sana</th><th>Turi</th><th>Summa</th><th></th></tr></thead><tbody id="txTable"></tbody></table><div class="empty" id="txEmpty">Hozircha yozuvlar yo‘q. Birinchi tranzaksiyani qo‘shing.</div></div>
+</section>
+<section class="page" id="debts">
+ <div class="sectionhead"><div><h2 style="margin:0">Qarzlar va maqsadlar</h2><div class="muted">Kimdan olganingiz va kimga berganingizni kuzating.</div></div><button class="btn" onclick="openModal('debt')">＋ Qarz qo‘shish</button></div>
+ <div class="stats grid" style="grid-template-columns:repeat(2,1fr)"><div class="card"><div class="muted">Sizga qarzdorlar</div><div class="amount green" id="owedToYou">0 so'm</div></div><div class="card"><div class="muted">Siz qarzdorsiz</div><div class="amount" style="color:var(--red)" id="youOwe">0 so'm</div></div></div>
+ <div class="card"><div class="sectionhead"><h3>Qarzlar ro‘yxati</h3><select class="field" id="debtFilter"><option value="all">Barchasi</option><option value="to">Menga qarz</option><option value="from">Men qarzman</option></select></div><div class="list" id="debtList"></div></div>
+</section>
+<section class="page" id="reports">
+ <div class="sectionhead"><div><h2 style="margin:0">Hisobotlar</h2><div class="muted">Moliyaviy holatingiz bo‘yicha qisqa tahlil.</div></div><button class="btn secondary" onclick="exportCSV()">⇩ CSV yuklash</button></div>
+ <div class="stats grid"><div class="card"><div class="muted">Jami daromad</div><div class="amount green" id="rIncome">0</div></div><div class="card"><div class="muted">Jami xarajat</div><div class="amount" id="rExpense">0</div></div><div class="card"><div class="muted">Sof natija</div><div class="amount" id="rNet">0</div></div><div class="card"><div class="muted">Tranzaksiyalar</div><div class="amount" id="rCount">0</div></div></div>
+ <div class="card"><h3>Hisobot xulosasi</h3><p class="muted" id="reportSummary">Ma’lumotlar qo‘shilgach, tahlil shu yerda ko‘rinadi.</p><div class="list" id="catList"></div></div>
+</section>
+<section class="page" id="news">
+ <div class="sectionhead"><div><h2 style="margin:0">Yangiliklar va maslahatlar</h2><div class="muted">Moliyaviy savodxonlikni oshirish uchun qisqa maqolalar.</div></div><span class="status">FINORA • NEWS</span><button class="btn" id="addNewsBtn" style="display:none" onclick="openModal('news')">＋ Yangilik qo‘shish</button></div>
+ <div class="grid newsgrid" id="newsGrid"></div>
+ <p class="hint" style="margin-top:14px" id="newsHint"></p>
+</section>
+<section class="page" id="settings">
+ <div class="sectionhead"><div><h2 style="margin:0">Sozlamalar</h2><div class="muted">Hisob, ilova ko‘rinishi va profil.</div></div></div>
+ <div class="card" style="max-width:700px"><div class="sectionhead"><h3>Hisob</h3></div><div id="accountBox"></div></div>
+ <div class="card" style="max-width:700px"><div class="sectionhead"><h3>Qo‘shimcha bo‘limlar</h3></div><div class="list"><div class="item"><div class="itemleft"><span class="itemicon">✦</span><div><strong>Yangiliklar va maslahatlar</strong><small>Moliyaviy savodxonlik maqolalari</small></div></div><button class="btn secondary" onclick="go('news')">Ochish</button></div><div class="item"><div class="itemleft"><span class="itemicon">☼</span><div><strong>Ko‘rinish</strong><small id="themeText">Qorong‘i rejim</small></div></div><button class="btn secondary" onclick="toggleTheme()">Almashtirish</button></div></div><h3>Profil</h3><div class="formgrid"><label>Foydalanuvchi nomi<input class="field" value="" id="profileName" maxlength="60"></label><label>Asosiy valyuta<select class="field" id="currencySel"><option value="UZS">UZS — O‘zbek so‘mi</option><option value="USD">USD — AQSH dollari</option></select></label><label>Interfeys tili<select class="field"><option>O‘zbekcha</option><option disabled>Русский (tez orada)</option><option disabled>English (tez orada)</option></select></label></div><div style="margin-top:16px"><button class="btn" onclick="saveProfile()">Saqlash</button></div></div>
+ <div class="notice" style="margin-top:16px" id="secNotice"></div>
+</section>
+<section class="page" id="admin">
+ <div class="sectionhead"><div><h2 style="margin:0">Super admin paneli</h2><div class="muted">Tizim nazorati. Huquqlar serverda tekshiriladi.</div></div><span class="status" style="color:var(--gold);background:#332a15;border-color:#5b4b26">♛ SUPER ADMIN</span></div>
+ <div class="stats grid"><div class="card adminbox"><div class="stathead">Foydalanuvchilar <span class="staticon">♙</span></div><div class="amount" id="aUsers">0</div><div class="hint" id="aUsersHint">—</div></div><div class="card adminbox"><div class="stathead">Tranzaksiyalar <span class="staticon">⇄</span></div><div class="amount" id="adminTxCount">0</div><div class="hint">Barcha foydalanuvchilar</div></div><div class="card adminbox"><div class="stathead">Qarz yozuvlari <span class="staticon">▣</span></div><div class="amount" id="adminDebtCount">0</div><div class="hint">Jami qaydlar</div></div><div class="card adminbox"><div class="stathead">Tizim holati <span class="staticon">✓</span></div><div class="amount" style="font-size:22px;color:var(--green)" id="aStatus">Faol</div><div class="hint" id="aStatusHint">Server va baza ulangan</div></div></div>
+ <div class="card adminusers"><div class="sectionhead"><h3>Foydalanuvchilar</h3><div class="toolbar" style="margin:0"><input class="field search" id="adminSearch" placeholder="⌕ Ism yoki login"></div></div><div class="tablewrap"><table class="table"><thead><tr><th>Foydalanuvchi</th><th>Tranz.</th><th>Qarz</th><th>Oxirgi kirish</th><th>Holat</th><th></th></tr></thead><tbody id="adminUsers"></tbody></table></div></div>
+ <div class="card"><div class="sectionhead"><h3>Admin imkoniyatlari</h3><button class="ghost" onclick="adminLogout()">Admin rejimidan chiqish</button></div><div class="list"><div class="item"><div class="itemleft"><span class="itemicon">📰</span><div><strong>Yangiliklarni boshqarish</strong><small>Maqola qo‘shish va o‘chirish (<span id="aNewsCount">0</span> ta maqola)</small></div></div><button class="btn secondary" onclick="go('news')">Ochish</button></div><div class="item"><div class="itemleft"><span class="itemicon">🛡</span><div><strong>Xavfsizlik</strong><small>Admin kirishi serverda tekshiriladi, sessiya 12 soat amal qiladi</small></div></div><span class="tag">Faol</span></div></div></div>
+</section>
+</div></main></div>
+<div class="modalback" id="modalBack"><form class="modal" id="modalForm" autocomplete="on"><h3 id="modalTitle">Yangi yozuv</h3><div class="formgrid" id="modalFields"></div><div class="err" id="modalErr"></div><div class="modalactions"><button class="ghost" type="button" onclick="closeModal()">Bekor qilish</button><button class="btn" type="submit" id="modalSave">Saqlash</button></div></form></div><div class="toast" id="toast"></div>
 <script>
-(function(){
 "use strict";
+/* FINORA: asl interfeys saqlangan, ma'lumotlar server (Vercel + Postgres) orqali ishlaydi.
+   Hisobga kirmagan foydalanuvchi uchun "mehmon" rejimi: ma'lumotlar shu brauzerda saqlanadi. */
 
-/* ---------- yordamchilar ---------- */
-const $ = (s, el=document) => el.querySelector(s);
+const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => (n < 0 ? '−' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const som = n => fmt(n) + " so'm";
 const pad = n => String(n).padStart(2, '0');
-const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
-const ym = d => d.slice(0, 7);
-const MONTHS = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
-const MSHORT = ['Yan','Fev','Mar','Apr','May','Iyn','Iyl','Avg','Sen','Okt','Noy','Dek'];
-const ymLabel = k => MONTHS[+k.slice(5,7)-1] + ' ' + k.slice(0,4);
-const shiftYm = (k, n) => { const d = new Date(+k.slice(0,4), +k.slice(5,7)-1+n, 1); return d.getFullYear() + '-' + pad(d.getMonth()+1); };
-const dayLabel = d => { const t = todayStr(); if (d === t) return 'Bugun'; const y = new Date(); y.setDate(y.getDate()-1);
-  if (d === y.getFullYear()+'-'+pad(y.getMonth()+1)+'-'+pad(y.getDate())) return 'Kecha';
-  return +d.slice(8,10) + ' ' + MONTHS[+d.slice(5,7)-1].toLowerCase(); };
-
-const store = {
-  get(k, def){ try { const v = localStorage.getItem('finora.' + k); return v == null ? def : JSON.parse(v); } catch { return def; } },
-  set(k, v){ try { localStorage.setItem('finora.' + k, JSON.stringify(v)); } catch {} },
-  del(k){ try { localStorage.removeItem('finora.' + k); } catch {} }
+// Asl kodda sana toISOString() bilan olinardi: Toshkentda tun 00:00–05:00 orasida kechagi sana chiqardi.
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const LS = {
+  get(k, def){ try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch { return def; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k){ try { localStorage.removeItem(k); } catch {} }
 };
 
+const state = {
+  token: LS.get('finora_token', ''),
+  user: LS.get('finora_user', null),
+  adminToken: (() => { try { return sessionStorage.getItem('finora_admin') || ''; } catch { return ''; } })(),
+  tx: [], debts: [], news: [],
+  range: 'week',
+  currency: LS.get('finora_currency', 'UZS'),
+  usd: LS.get('finora_usd', 0),
+  serverOk: null,
+  adminData: null, adminUsers: [], adminQ: ''
+};
+const cloud = () => !!(state.token && state.user);
+const isAdmin = () => !!state.adminToken;
+
+// Brauzerga qarab "7,605,000" yoki "7 605 000" chiqmasligi uchun o'zimiz formatlaymiz.
+const fmtNum = n => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+function money(n){
+  if (state.currency === 'USD' && state.usd > 0) {
+    return (n < 0 ? '−' : '') + '$' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(Math.abs(n) / state.usd);
+  }
+  return (n < 0 ? '−' : '') + fmtNum(Math.abs(n)) + ' so‘m';
+}
+
 let toastTimer;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
+function toast(s){ const t = $('toast'); t.textContent = s; t.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = 'none', 2800); }
 
 async function api(path, opts = {}){
   const headers = { 'Content-Type': 'application/json' };
   const tk = opts.admin ? state.adminToken : state.token;
   if (tk) headers.Authorization = 'Bearer ' + tk;
   let r;
-  try {
-    r = await fetch(path, { method: opts.method || (opts.body ? 'POST' : 'GET'), headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
-  } catch (e) {
-    const err = new Error("Internet aloqasi yo'q."); err.status = 0; throw err;
-  }
-  let d = {};
-  try { d = await r.json(); } catch {}
+  try { r = await fetch(path, { method: opts.method || (opts.body ? 'POST' : 'GET'), headers, body: opts.body ? JSON.stringify(opts.body) : undefined }); }
+  catch { const e = new Error('Internet aloqasi yo‘q.'); e.status = 0; throw e; }
+  let d = {}; try { d = await r.json(); } catch {}
   if (!r.ok) { const e = new Error(d.error || ('Xatolik: ' + r.status)); e.status = r.status; throw e; }
   return d;
 }
 
-/* ---------- kategoriyalar ---------- */
-const CATS = {
-  expense: [['Oziq-ovqat','🛒'],['Transport','🚕'],['Uy-joy','🏠'],['Kommunal','💡'],['Aloqa','📱'],["Sog'liq",'💊'],["Ta'lim",'📚'],['Kiyim','👕'],["Ko'ngilochar",'🎬'],['Kafe','☕'],["Sovg'a",'🎁'],['Boshqa','📦']],
-  income:  [['Maosh','💼'],['Biznes','📈'],['Qo\'shimcha ish','🛠️'],["Sovg'a",'🎁'],['Qarz qaytdi','🤝'],['Boshqa','💰']]
-};
-const icon = (type, cat) => ((CATS[type] || []).find(c => c[0] === cat) || [0, type === 'income' ? '💰' : '📦'])[1];
-
-/* ---------- holat ---------- */
-const state = {
-  tab: 'home',
-  token: store.get('token', ''),
-  user: store.get('user', null),
-  txs: [],
-  budget: 0,
-  announcements: [],
-  month: ym(todayStr()),
-  rates: null,
-  adminToken: sessionStorage.getItem('finora.admin') || ''
-};
-const isCloud = () => !!(state.token && state.user);
+/* ---------- ma'lumotlar qatlami ---------- */
+const DEFAULT_NEWS = [
+  { category: 'REJA • 4 daqiqa', title: 'Oylik budjetni qanday tuzish kerak?', body: 'Daromadingizni oldindan rejalashtiring, zarur xarajatlarni ajrating va jamg‘arma uchun ham mablag‘ belgilang.', icon: '📊' },
+  { category: 'JAMG‘ARMA • 3 daqiqa', title: 'Kichik qadamlar katta natija beradi', body: 'Maqsadni aniq belgilang. Oz-ozdan, lekin muntazam jamg‘arish odatini shakllantiring.', icon: '🌱' },
+  { category: 'NAZORAT • 5 daqiqa', title: 'Xarajatlarni kuzatishning foydasi', body: 'Har bir xarajatni qayd etish pul qayerga ketayotganini tushunishga va ongli qaror qilishga yordam beradi.', icon: '🧾' }
+];
 
 const Data = {
   async load(){
-    if (isCloud()) {
+    if (cloud()) {
       try {
-        const me = await api('/api/auth?action=me');
-        state.user = me.user; store.set('user', me.user);
-        state.budget = me.user.budget || 0;
-        state.announcements = me.announcements || [];
-        const r = await api('/api/tx');
-        state.txs = r.items;
-        store.set('cache', { txs: state.txs, budget: state.budget });
+        const [me, t, d] = await Promise.all([api('/api/auth?action=me'), api('/api/tx'), api('/api/debts')]);
+        state.user = me.user; LS.set('finora_user', me.user);
+        state.tx = t.items; state.debts = d.items;
+        LS.set('finora_cache', { tx: state.tx, debts: state.debts });
+        state.serverOk = true;
       } catch (e) {
         if (e.status === 401 || e.status === 403) { toast(e.message); logout(true); return Data.load(); }
-        const c = store.get('cache', { txs: [], budget: 0 });
-        state.txs = c.txs; state.budget = c.budget;
-        toast(e.message + ' Saqlangan nusxa ko\'rsatilmoqda.');
+        const c = LS.get('finora_cache', { tx: [], debts: [] });
+        state.tx = c.tx; state.debts = c.debts;
+        toast(e.message + ' Saqlangan nusxa ko‘rsatilmoqda.');
       }
     } else {
-      state.txs = store.get('txs', []);
-      state.budget = store.get('budget', 0);
-      state.announcements = [];
+      state.tx = LS.get('finora_tx', []);
+      state.debts = LS.get('finora_debts', []);
     }
-    sortTx();
+    sortAll();
   },
-  async add(t){
-    if (isCloud()) { const r = await api('/api/tx', { body: t }); state.txs.push(r.item); }
-    else { t.id = 'l' + Date.now() + Math.random().toString(36).slice(2, 6); state.txs.push(t); store.set('txs', state.txs); }
-    sortTx();
+  async loadNews(){
+    try { const r = await api('/api/news'); state.news = r.items; state.serverOk = true; }
+    catch (e) { state.news = LS.get('finora_news', null) || DEFAULT_NEWS; if (e.status === 503) state.serverOk = false; }
   },
-  async remove(id){
-    if (isCloud()) await api('/api/tx?id=' + encodeURIComponent(id), { method: 'DELETE' });
-    state.txs = state.txs.filter(t => t.id !== id);
-    if (!isCloud()) store.set('txs', state.txs);
+  async addTx(t){
+    if (cloud()) { const r = await api('/api/tx', { body: t }); state.tx.unshift(r.item); }
+    else { t.id = Date.now(); state.tx.unshift(t); LS.set('finora_tx', state.tx); }
+    sortAll();
   },
-  async setBudget(v){
-    if (isCloud()) await api('/api/auth', { body: { action: 'budget', budget: v } });
-    else store.set('budget', v);
-    state.budget = v;
+  async removeTx(id){
+    if (cloud()) await api('/api/tx?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    state.tx = state.tx.filter(x => x.id !== id);
+    if (!cloud()) LS.set('finora_tx', state.tx);
+  },
+  async addDebt(d){
+    if (cloud()) { const r = await api('/api/debts', { body: d }); state.debts.unshift(r.item); }
+    else { d.id = Date.now(); state.debts.unshift(d); LS.set('finora_debts', state.debts); }
+  },
+  async removeDebt(id){
+    if (cloud()) await api('/api/debts?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    state.debts = state.debts.filter(x => x.id !== id);
+    if (!cloud()) LS.set('finora_debts', state.debts);
   }
 };
-function sortTx(){ state.txs.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : String(b.id).localeCompare(String(a.id), undefined, {numeric:true}))); }
+function sortAll(){ state.tx.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : b.id - a.id)); }
 
-function monthTotals(k){
-  let inc = 0, exp = 0;
-  for (const t of state.txs) if (ym(t.date) === k) { if (t.type === 'income') inc += t.amount; else exp += t.amount; }
-  return { inc, exp };
+/* ---------- navigatsiya ---------- */
+const TITLES = { home: 'Bosh sahifa', transactions: 'Tranzaksiyalar', debts: 'Qarzlar', reports: 'Hisobot', news: 'Yangiliklar', settings: 'Sozlamalar', admin: 'Super admin' };
+function go(p){
+  if (p === 'admin' && !isAdmin()) { openModal('admin'); return; }
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x.id === p));
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x.dataset.page === p));
+  $('pageTitle').textContent = TITLES[p];
+  if (p === 'admin') loadAdmin();
+  if (p === 'news') renderNews();
+  window.scrollTo(0, 0);
 }
-function balance(){ return state.txs.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0); }
+$('nav').addEventListener('click', e => { const b = e.target.closest('button[data-page]'); if (b) go(b.dataset.page); });
 
-/* ---------- ko'rinishlar ---------- */
-function txItem(t, withDel){
-  return `<li class="tx">
-    <div class="ic ${t.type}">${icon(t.type, t.category)}</div>
-    <div class="mid"><b>${esc(t.category)}</b><small>${esc(dayLabel(t.date))}${t.note ? ' · ' + esc(t.note) : ''}</small></div>
-    <div class="amt ${t.type}">${t.type === 'income' ? '+' : '−'}${fmt(t.amount)}</div>
-    ${withDel ? `<button class="del" data-del="${esc(t.id)}" aria-label="O'chirish">×</button>` : ''}
-  </li>`;
+/* ---------- mavzu ---------- */
+function applyTheme(light){
+  document.body.classList.toggle('light', light);
+  $('themeText').textContent = light ? 'Yorug‘ rejim' : 'Qorong‘i rejim';
+  $('themeBtn').textContent = light ? '☾' : '☼';
 }
+function toggleTheme(){ const light = !document.body.classList.contains('light'); applyTheme(light); LS.set('finora_theme', light ? 'light' : 'dark'); toast(light ? 'Yorug‘ rejim yoqildi' : 'Qorong‘i rejim yoqildi'); }
+$('themeBtn').onclick = toggleTheme;
 
-function budgetCard(exp){
-  if (!state.budget) return `<div class="card"><h3>Oylik byudjet</h3><p class="muted" style="margin:0 0 10px">Har oy qancha sarflashni rejalashtirasiz? Chegara qo'ysangiz, oshib ketishdan oldin ogohlantiramiz.</p><button class="btn ghost" data-act="budget">Byudjet belgilash</button></div>`;
-  const pct = Math.min(100, Math.round(exp / state.budget * 100));
-  const cls = exp > state.budget ? 'over' : pct >= 80 ? 'warn' : '';
-  const left = state.budget - exp;
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Oylik byudjet</h3><button class="btn ghost sm" data-act="budget">O'zgartirish</button></div>
-    <div style="margin:12px 0 6px;display:flex;justify-content:space-between"><b>${som(exp)}</b><span class="muted">${som(state.budget)} dan</span></div>
-    <div class="bar ${cls}"><span style="width:${pct}%"></span></div>
-    <p style="margin:8px 0 0" class="${left < 0 ? 'amt expense' : 'muted'}">${left < 0 ? 'Byudjetdan ' + som(-left) + ' oshib ketdi' : 'Qoldi: ' + som(left)}</p></div>`;
-}
-
-const Views = {
-  home(){
-    const k = ym(todayStr());
-    const { inc, exp } = monthTotals(k);
-    const recent = state.txs.slice(0, 6);
-    const ann = state.announcements.map(a => `<div class="ann">📢 ${esc(a.text)}</div>`).join('');
-    return `${ann}
-      <div class="card hero">
-        <div class="label">Umumiy balans</div>
-        <div class="big">${som(balance())}</div>
-        <div class="row">
-          <div class="pill"><small>${MONTHS[+k.slice(5,7)-1]} · daromad</small><b>+${fmt(inc)}</b></div>
-          <div class="pill"><small>${MONTHS[+k.slice(5,7)-1]} · xarajat</small><b>−${fmt(exp)}</b></div>
-        </div>
-      </div>
-      ${budgetCard(exp)}
-      <h2>So'nggi amallar</h2>
-      <div class="card">${recent.length ? `<ul class="list">${recent.map(t => txItem(t)).join('')}</ul>` : `<div class="empty">Hali yozuv yo'q.<br>Pastdagi <b>+</b> tugmasi orqali birinchi daromad yoki xarajatingizni qo'shing.</div>`}</div>`;
-  },
-
-  list(){
-    const k = state.month;
-    const items = state.txs.filter(t => ym(t.date) === k);
-    const { inc, exp } = monthTotals(k);
-    let html = '', last = '';
-    for (const t of items) {
-      if (t.date !== last) { if (last) html += '</ul></div>'; html += `<h2>${esc(dayLabel(t.date))}</h2><div class="card" style="padding:4px 16px"><ul class="list">`; last = t.date; }
-      html += txItem(t, true);
-    }
-    if (last) html += '</ul></div>';
-    return `<div class="monthnav"><button data-m="-1" aria-label="Oldingi oy">‹</button><b>${ymLabel(k)}</b><button data-m="1" aria-label="Keyingi oy">›</button></div>
-      <div class="grid2"><div class="stat"><small>Daromad</small><b class="amt income">+${fmt(inc)}</b></div><div class="stat"><small>Xarajat</small><b class="amt expense">−${fmt(exp)}</b></div></div>
-      ${html || `<div class="card empty">Bu oyda yozuv yo'q.</div>`}`;
-  },
-
-  report(){
-    const k = state.month;
-    const { inc, exp } = monthTotals(k);
-    const by = {};
-    for (const t of state.txs) if (t.type === 'expense' && ym(t.date) === k) by[t.category] = (by[t.category] || 0) + t.amount;
-    const cats = Object.entries(by).sort((a, b) => b[1] - a[1]);
-    const max = cats.length ? cats[0][1] : 1;
-    const catHtml = cats.map(([c, v]) => `<div class="catrow"><div class="h"><span>${icon('expense', c)} ${esc(c)}</span><b>${fmt(v)} <span class="muted" style="font-weight:400">· ${Math.round(v / exp * 100)}%</span></b></div><div class="bar"><span style="width:${Math.max(3, v / max * 100)}%"></span></div></div>`).join('');
-
-    // 6 oylik grafik
-    const months = []; for (let i = 5; i >= 0; i--) months.push(shiftYm(k, -i));
-    const data = months.map(m => monthTotals(m));
-    const top = Math.max(1, ...data.map(d => Math.max(d.inc, d.exp)));
-    const W = 320, H = 150, bw = 14, gap = W / 6;
-    let bars = '';
-    data.forEach((d, i) => {
-      const x = i * gap + gap / 2;
-      const hi = d.inc / top * (H - 24), he = d.exp / top * (H - 24);
-      bars += `<rect x="${x - bw - 1}" y="${H - 18 - hi}" width="${bw}" height="${hi}" rx="3" fill="var(--inc)"><title>${MSHORT[+months[i].slice(5,7)-1]}: daromad ${fmt(d.inc)}</title></rect>`;
-      bars += `<rect x="${x + 1}" y="${H - 18 - he}" width="${bw}" height="${he}" rx="3" fill="var(--exp)"><title>${MSHORT[+months[i].slice(5,7)-1]}: xarajat ${fmt(d.exp)}</title></rect>`;
-      bars += `<text x="${x}" y="${H - 4}" text-anchor="middle"${months[i] === k ? ' style="font-weight:700;fill:var(--ink)"' : ''}>${MSHORT[+months[i].slice(5,7)-1]}</text>`;
-    });
-    const saved = inc - exp;
-    return `<div class="monthnav"><button data-m="-1" aria-label="Oldingi oy">‹</button><b>${ymLabel(k)}</b><button data-m="1" aria-label="Keyingi oy">›</button></div>
-      <div class="card"><div class="grid2">
-        <div class="stat"><small>Daromad</small><b class="amt income">+${fmt(inc)}</b></div>
-        <div class="stat"><small>Xarajat</small><b class="amt expense">−${fmt(exp)}</b></div>
-      </div>
-      <p style="margin:12px 0 0">${inc || exp ? (saved >= 0 ? `Bu oy <b class="amt income">${som(saved)}</b> tejaldi${inc ? ' (daromadning ' + Math.round(saved / inc * 100) + '%)' : ''}.` : `Bu oy xarajat daromaddan <b class="amt expense">${som(-saved)}</b> ko'p.`) : '<span class="muted">Bu oyda ma\'lumot yo\'q.</span>'}</p></div>
-      <div class="card"><h3>So'nggi 6 oy</h3>
-        <div class="legend"><span><i style="background:var(--inc)"></i>Daromad</span><span><i style="background:var(--exp)"></i>Xarajat</span></div>
-        <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Oylar bo'yicha daromad va xarajat">${bars}</svg></div>
-      <div class="card"><h3>Xarajatlar toifalar bo'yicha</h3>${catHtml || '<div class="empty">Bu oyda xarajat yo\'q.</div>'}</div>`;
-  },
-
-  rates(){
-    if (!state.rates) { loadRates(); return `<div class="card empty">Kurslar yuklanmoqda…</div>`; }
-    if (state.rates.error) return `<div class="card empty">${esc(state.rates.error)}<br><br><button class="btn ghost sm" data-act="rates-retry">Qayta urinish</button></div>`;
-    const list = state.rates.items;
-    const opts = '<option value="UZS">UZS · so\'m</option>' + list.map(r => `<option value="${r.code}">${r.code} · ${esc(r.name)}</option>`).join('');
-    return `<div class="card"><h3>Kalkulyator</h3>
-        <div class="field"><label>Summa</label><input id="cvAmt" inputmode="decimal" value="100"></div>
-        <div class="grid2"><div class="field"><label>Qaysi valyutadan</label><select id="cvFrom">${opts}</select></div><div class="field"><label>Qaysi valyutaga</label><select id="cvTo">${opts}</select></div></div>
-        <div style="font-size:22px;font-weight:800" id="cvOut"></div></div>
-      <div class="card"><h3>Markaziy bank kursi · ${esc(list[0] ? list[0].date : '')}</h3>
-        ${list.map(r => `<div class="rate"><span>${r.code} <span class="muted">${r.nominal > 1 ? r.nominal + ' ' : ''}${esc(r.name)}</span></span><span><b>${fmt(r.rate)}</b> ${r.diff ? `<span class="${r.diff > 0 ? 'up' : 'down'}">${r.diff > 0 ? '▲' : '▼'}${Math.abs(r.diff).toFixed(2)}</span>` : ''}</span></div>`).join('')}
-        <p class="muted" style="font-size:12px;margin:10px 0 0">Manba: cbu.uz</p></div>`;
-  },
-
-  profile(){
-    const local = !isCloud();
-    const acc = local
-      ? `<div class="card"><h3>Hisob</h3><p style="margin:0 0 12px" class="muted">Siz mehmon rejimidasiz: yozuvlar faqat shu qurilmada saqlanadi. Hisob ochsangiz, ma'lumotlaringiz serverda saqlanadi va boshqa telefondan ham ko'rinadi.</p>
-          <div class="grid2"><button class="btn" data-act="login">Kirish</button><button class="btn ghost" data-act="register">Ro'yxatdan o'tish</button></div></div>`
-      : `<div class="card"><h3>Hisob</h3><p style="margin:0 0 4px"><b>${esc(state.user.name)}</b></p><p class="muted" style="margin:0 0 12px">@${esc(state.user.login)}</p>
-          <div class="grid2"><button class="btn ghost" data-act="password">Parolni almashtirish</button><button class="btn ghost" data-act="logout">Chiqish</button></div></div>`;
-    return `${acc}
-      <div class="card"><h3>Byudjet</h3><p class="muted" style="margin:0 0 10px">${state.budget ? 'Oylik chegara: ' + som(state.budget) : 'Belgilanmagan'}</p><button class="btn ghost" data-act="budget">Byudjetni sozlash</button></div>
-      <div class="card"><h3>Ma'lumotlar</h3>
-        <div class="grid2"><button class="btn ghost" data-act="export">Nusxa olish (JSON)</button><button class="btn ghost" data-act="import">Nusxadan tiklash</button></div>
-        <p class="muted" style="font-size:13px;margin:10px 0 0">Jami yozuvlar: ${state.txs.length}</p>
-        <input type="file" id="importFile" accept="application/json,.json" class="hidden"></div>
-      <p class="muted" style="text-align:center;font-size:12px;margin:24px 0">FINORA 1.1 · <a href="#admin">Admin</a></p>`;
-  }
+/* ---------- modal oynalar ---------- */
+let kind = 'income';
+const CATS = {
+  income: ['Maosh', 'Biznes', 'Qo‘shimcha ish', 'Sovg‘a', 'Umumiy', 'Boshqa'],
+  expense: ['Oziq-ovqat', 'Transport', 'Uy-joy', 'Kommunal', 'Ta’lim', 'Sog‘liq', 'Kiyim', 'Ko‘ngilochar', 'Umumiy', 'Boshqa']
 };
-
-/* ---------- valyuta ---------- */
-async function loadRates(){
-  if (state._ratesLoading) return; state._ratesLoading = true;
-  try { const d = await api('/api/rates'); state.rates = { items: d.rates }; store.set('rates', d.rates); }
-  catch (e) { const c = store.get('rates', null); state.rates = c ? { items: c } : { error: e.message }; }
-  state._ratesLoading = false;
-  if (state.tab === 'rates') render();
+function openModal(k){
+  kind = k; $('modalErr').textContent = ''; $('modalSave').disabled = false;
+  let title = '', fields = '', save = 'Saqlash';
+  if (k === 'income' || k === 'expense') {
+    title = k === 'income' ? 'Daromad qo‘shish' : 'Xarajat qo‘shish';
+    fields = `<label>Turi<select class="field" id="fType"><option value="income"${k === 'income' ? ' selected' : ''}>Daromad</option><option value="expense"${k === 'expense' ? ' selected' : ''}>Xarajat</option></select></label>
+      <label>Nomi<input class="field" id="fName" maxlength="80" placeholder="${k === 'income' ? 'Masalan, Ish haqi' : 'Masalan, Korzinka'}" required></label>
+      <label>Summa (so‘m)<input class="field" id="fAmount" inputmode="numeric" placeholder="500 000" required></label>
+      <label>Kategoriya<select class="field" id="fCategory">${CATS[k].map(c => `<option>${c}</option>`).join('')}</select></label>
+      <label>Sana<input class="field" id="fDate" type="date" value="${today()}" max="${today()}"></label>`;
+  } else if (k === 'debt') {
+    title = 'Qarz qo‘shish';
+    fields = `<label>Shaxs nomi<input class="field" id="fName" maxlength="80" placeholder="Ism yoki izoh" required></label>
+      <label>Summa (so‘m)<input class="field" id="fAmount" inputmode="numeric" placeholder="100 000" required></label>
+      <label>Qarz turi<select class="field" id="fDirection"><option value="to">U menga qarz</option><option value="from">Men qarzman</option></select></label>
+      <label>Qaytarish sanasi<input class="field" id="fDate" type="date"></label>`;
+  } else if (k === 'login' || k === 'register') {
+    const reg = k === 'register';
+    title = reg ? 'Ro‘yxatdan o‘tish' : 'Hisobga kirish'; save = reg ? 'Hisob ochish' : 'Kirish';
+    fields = `${reg ? `<label>Ismingiz<input class="field" id="fName" maxlength="60" autocomplete="name" required></label>` : ''}
+      <label>Login<input class="field" id="fLogin" autocapitalize="none" autocomplete="username" placeholder="masalan: ali_2000" required></label>
+      <label>Parol${reg ? ' (kamida 6 belgi)' : ''}<input class="field" id="fPass" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required></label>
+      <div class="muted" style="font-size:13px">${reg ? 'Hisobingiz bormi?' : 'Hisobingiz yo‘qmi?'} <a href="#" style="color:var(--green)" onclick="event.preventDefault();openModal('${reg ? 'login' : 'register'}')">${reg ? 'Kirish' : 'Ro‘yxatdan o‘tish'}</a></div>`;
+  } else if (k === 'admin') {
+    title = '♛ Super admin kirishi'; save = 'Kirish';
+    fields = `<label>Admin login<input class="field" id="fLogin" autocapitalize="none" autocomplete="username" required></label>
+      <label>Parol<input class="field" id="fPass" type="password" autocomplete="current-password" required></label>
+      <div class="muted" style="font-size:12px">Login va parol Vercel sozlamalarida (ADMIN_LOGIN, ADMIN_PASSWORD) saqlanadi va serverda tekshiriladi.</div>`;
+  } else if (k === 'password') {
+    title = 'Parolni almashtirish';
+    fields = `<label>Eski parol<input class="field" id="fOld" type="password" autocomplete="current-password" required></label>
+      <label>Yangi parol<input class="field" id="fPass" type="password" autocomplete="new-password" required></label>`;
+  } else if (k === 'news') {
+    title = 'Yangilik qo‘shish';
+    fields = `<label>Sarlavha<input class="field" id="fName" maxlength="140" required></label>
+      <label>Matn<textarea class="field" id="fBody" maxlength="2000" required></textarea></label>
+      <label>Kategoriya<input class="field" id="fCategory" maxlength="40" value="YANGILIK"></label>
+      <label>Belgi (emoji)<input class="field" id="fIcon" maxlength="4" value="✦"></label>`;
+  }
+  $('modalTitle').textContent = title; $('modalSave').textContent = save; $('modalFields').innerHTML = fields;
+  $('modalBack').classList.add('show');
+  const amt = $('fAmount');
+  if (amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, ''); amt.value = d ? fmtNum(+d) : ''; });
+  const ft = $('fType');
+  if (ft) ft.addEventListener('change', () => { kind = ft.value; $('fCategory').innerHTML = CATS[kind].map(c => `<option>${c}</option>`).join(''); $('modalTitle').textContent = kind === 'income' ? 'Daromad qo‘shish' : 'Xarajat qo‘shish'; });
+  setTimeout(() => { const f = $('modalFields').querySelector('input'); if (f) f.focus(); }, 60);
 }
-function convert(){
-  const amt = parseFloat(String($('#cvAmt').value).replace(/\s/g, '').replace(',', '.')) || 0;
-  const rate = c => { if (c === 'UZS') return 1; const r = state.rates.items.find(x => x.code === c); return r ? r.rate / r.nominal : 1; };
-  const from = $('#cvFrom').value, to = $('#cvTo').value;
-  const v = amt * rate(from) / rate(to);
-  $('#cvOut').textContent = '= ' + (v >= 100 ? fmt(v) : v.toFixed(2)) + ' ' + to;
-}
+function closeModal(){ $('modalBack').classList.remove('show'); }
+$('modalBack').addEventListener('click', e => { if (e.target.id === 'modalBack') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('modalForm').addEventListener('submit', e => { e.preventDefault(); saveModal(); });
 
-/* ---------- oynalar ---------- */
-function openSheet(html){ $('#sheet').innerHTML = html; $('#sheetBg').classList.add('open'); const f = $('#sheet input, #sheet select'); if (f && f.type !== 'date') setTimeout(() => f.focus(), 50); }
-function closeSheet(){ $('#sheetBg').classList.remove('open'); }
-$('#sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') closeSheet(); });
-
-function addSheet(type){
-  type = type || 'expense';
-  const cats = CATS[type].map(c => `<option>${esc(c[0])}</option>`).join('');
-  openSheet(`<h2>Yangi yozuv</h2>
-    <div class="seg"><button data-type="expense" class="${type === 'expense' ? 'on exp' : ''}">Xarajat</button><button data-type="income" class="${type === 'income' ? 'on inc' : ''}">Daromad</button></div>
-    <form id="addForm">
-      <div class="field"><label>Summa (so'm)</label><input name="amount" inputmode="numeric" placeholder="0" autocomplete="off" required></div>
-      <div class="grid2"><div class="field"><label>Toifa</label><select name="category">${cats}</select></div>
-      <div class="field"><label>Sana</label><input name="date" type="date" value="${todayStr()}" max="${todayStr()}" required></div></div>
-      <div class="field"><label>Izoh (ixtiyoriy)</label><input name="note" maxlength="200" placeholder="Masalan: Korzinka"></div>
-      <button class="btn" type="submit">Saqlash</button>
-    </form>`);
-  $('#sheet').dataset.type = type;
-  const amt = $('#addForm [name=amount]');
-  amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, ''); amt.value = d ? fmt(+d) : ''; });
-  $('#sheet .seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const keep = amt.value; addSheet(b.dataset.type); $('#addForm [name=amount]').value = keep; } });
-  $('#addForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const f = e.target, btn = f.querySelector('button[type=submit]');
-    const amount = +f.amount.value.replace(/\D/g, '');
-    if (!amount) { toast('Summani kiriting.'); return; }
-    btn.disabled = true;
-    try {
-      await Data.add({ type: $('#sheet').dataset.type, amount, category: f.category.value, date: f.date.value || todayStr(), note: f.note.value.trim() });
-      closeSheet(); render(); toast('Saqlandi');
-    } catch (err) { toast(err.message); btn.disabled = false; }
-  });
-}
-
-function budgetSheet(){
-  openSheet(`<h2>Oylik byudjet</h2><form id="bForm">
-    <div class="field"><label>Bir oyda sarflash chegarasi (so'm). 0 kiritsangiz, byudjet o'chadi.</label><input name="b" inputmode="numeric" value="${state.budget ? fmt(state.budget) : ''}" placeholder="Masalan: 5 000 000"></div>
-    <button class="btn">Saqlash</button></form>`);
-  const i = $('#bForm [name=b]'); i.addEventListener('input', () => { const d = i.value.replace(/\D/g, ''); i.value = d ? fmt(+d) : ''; });
-  $('#bForm').addEventListener('submit', async e => { e.preventDefault();
-    try { await Data.setBudget(+i.value.replace(/\D/g, '') || 0); closeSheet(); render(); toast('Byudjet saqlandi'); } catch (err) { toast(err.message); } });
-}
-
-function authSheet(mode){
-  const reg = mode === 'register';
-  openSheet(`<h2>${reg ? "Ro'yxatdan o'tish" : 'Kirish'}</h2><form id="aForm">
-    ${reg ? `<div class="field"><label>Ismingiz</label><input name="name" maxlength="60" autocomplete="name" required></div>` : ''}
-    <div class="field"><label>Login</label><input name="login" autocapitalize="none" autocomplete="username" placeholder="masalan: ali_2000" required></div>
-    <div class="field"><label>Parol${reg ? ' (kamida 6 belgi)' : ''}</label><input name="password" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required></div>
-    <button class="btn">${reg ? 'Hisob ochish' : 'Kirish'}</button>
-    <p style="text-align:center;margin:14px 0 0"><a href="#" data-switch>${reg ? 'Hisobim bor, kirish' : "Hisob ochish"}</a></p></form>`);
-  $('[data-switch]').addEventListener('click', e => { e.preventDefault(); authSheet(reg ? 'login' : 'register'); });
-  $('#aForm').addEventListener('submit', async e => {
-    e.preventDefault(); const f = e.target, btn = f.querySelector('button'); btn.disabled = true;
-    try {
-      const localTx = store.get('txs', []);
-      const r = await api('/api/auth', { body: { action: reg ? 'register' : 'login', login: f.login.value, password: f.password.value, name: f.name ? f.name.value : '' } });
-      state.token = r.token; state.user = r.user; store.set('token', r.token); store.set('user', r.user);
-      if (localTx.length && confirmMove(localTx.length)) {
-        await api('/api/tx', { body: { action: 'import', items: localTx } });
-        store.del('txs'); toast(localTx.length + " ta yozuv hisobingizga ko'chirildi");
+async function saveModal(){
+  const err = m => { $('modalErr').textContent = m; };
+  const v = id => ($(id) ? $(id).value.trim() : '');
+  const btn = $('modalSave'); btn.disabled = true;
+  try {
+    if (kind === 'income' || kind === 'expense' || kind === 'debt') {
+      const name = v('fName'), amount = +v('fAmount').replace(/\D/g, '');
+      if (!name || !amount || amount < 1) { err('Nomi va musbat summani kiriting.'); btn.disabled = false; return; }
+      if (kind === 'debt') await Data.addDebt({ name, amount, direction: v('fDirection'), date: v('fDate') });
+      else await Data.addTx({ name, amount, type: kind, category: v('fCategory'), date: v('fDate') || today() });
+      closeModal(); render(); toast('Ma’lumot saqlandi');
+    } else if (kind === 'login' || kind === 'register') {
+      const reg = kind === 'register';
+      const localTx = LS.get('finora_tx', []), localDebts = LS.get('finora_debts', []);
+      const r = await api('/api/auth', { body: { action: reg ? 'register' : 'login', login: v('fLogin'), password: $('fPass').value, name: v('fName') } });
+      state.token = r.token; state.user = r.user; LS.set('finora_token', r.token); LS.set('finora_user', r.user);
+      closeModal();
+      const n = localTx.length + localDebts.length;
+      if (n && window.confirm('Bu qurilmada ' + n + ' ta yozuv bor. Ularni hisobingizga ko‘chiraymi?')) {
+        if (localTx.length) await api('/api/tx', { body: { action: 'import', items: localTx.slice().reverse().map(t => ({ ...t, category: t.category || 'Umumiy' })) } });
+        if (localDebts.length) await api('/api/debts', { body: { action: 'import', items: localDebts.slice().reverse() } });
+        LS.del('finora_tx'); LS.del('finora_debts');
+        toast(n + ' ta yozuv hisobingizga ko‘chirildi');
       } else toast('Xush kelibsiz, ' + r.user.name + '!');
-      closeSheet(); await Data.load(); render();
-    } catch (err) {
-      toast(err.status === 503 ? "Server hisoblari hali yoqilmagan. Hozircha mehmon rejimida foydalaning." : err.message);
-      btn.disabled = false;
+      await Data.load(); render();
+    } else if (kind === 'admin') {
+      const r = await api('/api/admin', { body: { action: 'login', login: v('fLogin'), password: $('fPass').value } });
+      state.adminToken = r.token; try { sessionStorage.setItem('finora_admin', r.token); } catch {}
+      closeModal(); renderIdentity(); toast('Super admin rejimi yoqildi'); go('admin');
+    } else if (kind === 'password') {
+      await api('/api/auth', { body: { action: 'password', old: $('fOld').value, password: $('fPass').value } });
+      closeModal(); toast('Parol almashtirildi');
+    } else if (kind === 'news') {
+      const title = v('fName'), body = v('fBody');
+      if (!title || !body) { err('Sarlavha va matnni kiriting.'); btn.disabled = false; return; }
+      await api('/api/news', { admin: true, body: { title, body, category: v('fCategory'), icon: v('fIcon') } });
+      closeModal(); await Data.loadNews(); renderNews(); toast('Yangilik qo‘shildi');
     }
-  });
-}
-function confirmMove(n){ return window.confirm('Bu qurilmada ' + n + " ta yozuv bor. Ularni hisobingizga ko'chiraymi?"); }
-
-function passwordSheet(){
-  openSheet(`<h2>Parolni almashtirish</h2><form id="pForm">
-    <div class="field"><label>Eski parol</label><input name="old" type="password" autocomplete="current-password" required></div>
-    <div class="field"><label>Yangi parol</label><input name="password" type="password" autocomplete="new-password" required></div>
-    <button class="btn">Saqlash</button></form>`);
-  $('#pForm').addEventListener('submit', async e => { e.preventDefault(); const f = e.target;
-    try { await api('/api/auth', { body: { action: 'password', old: f.old.value, password: f.password.value } }); closeSheet(); toast('Parol almashtirildi'); } catch (err) { toast(err.message); } });
+  } catch (e) {
+    if (e.status === 503 && (kind === 'login' || kind === 'register')) err('Server hisoblari hali yoqilmagan. Hozircha mehmon rejimida foydalaning.');
+    else if (e.status === 401 && kind === 'news') { adminLogout(true); err('Admin sessiyasi tugadi. Qaytadan kiring.'); }
+    else err(e.message);
+    btn.disabled = false;
+  }
 }
 
+/* ---------- hisob ---------- */
 function logout(silent){
-  state.token = ''; state.user = null; store.del('token'); store.del('user'); store.del('cache');
+  state.token = ''; state.user = null; LS.del('finora_token'); LS.del('finora_user'); LS.del('finora_cache');
   if (!silent) toast('Hisobdan chiqdingiz');
 }
-
-function exportData(){
-  const blob = new Blob([JSON.stringify({ app: 'FINORA', version: 1, exported: new Date().toISOString(), budget: state.budget, items: state.txs }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'finora-' + todayStr() + '.json'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+async function doLogout(){ logout(); await Data.load(); render(); }
+function adminLogout(silent){
+  state.adminToken = ''; try { sessionStorage.removeItem('finora_admin'); } catch {}
+  renderIdentity(); if (!silent) toast('Admin rejimidan chiqildi');
+  if ($('admin').classList.contains('active')) go('home');
+  renderNews();
 }
-async function importData(file){
+$('authBtn').onclick = () => { if (cloud()) go('settings'); else openModal('login'); };
+$('roleBtn').onclick = () => { if (isAdmin()) adminLogout(); else openModal('admin'); };
+
+async function saveProfile(){
+  const name = $('profileName').value.trim();
+  state.currency = $('currencySel').value; LS.set('finora_currency', state.currency);
+  if (state.currency === 'USD' && !state.usd) await loadUsd();
   try {
-    const d = JSON.parse(await file.text());
-    const items = (Array.isArray(d) ? d : d.items || []).filter(t => t && (t.type === 'income' || t.type === 'expense') && +t.amount > 0 && /^\d{4}-\d{2}-\d{2}$/.test(t.date))
-      .map(t => ({ type: t.type, amount: Math.round(+t.amount), category: String(t.category || 'Boshqa'), date: t.date, note: String(t.note || '') }));
-    if (!items.length) { toast('Faylda yozuv topilmadi.'); return; }
-    if (!window.confirm(items.length + " ta yozuv qo'shilsinmi?")) return;
-    if (isCloud()) await api('/api/tx', { body: { action: 'import', items } });
-    else { items.forEach((t, i) => t.id = 'l' + Date.now() + i); state.txs = state.txs.concat(items); store.set('txs', state.txs); }
-    await Data.load(); render(); toast(items.length + " ta yozuv qo'shildi");
-  } catch (e) { toast("Faylni o'qib bo'lmadi."); }
+    if (cloud() && name && name !== state.user.name) { const r = await api('/api/auth', { body: { action: 'profile', name } }); state.user = r.user; LS.set('finora_user', r.user); }
+    else if (!cloud()) LS.set('finora_name', name);
+    render(); toast('Profil saqlandi');
+  } catch (e) { toast(e.message); }
+}
+async function loadUsd(){
+  try { const r = await api('/api/rates'); const u = r.rates.find(x => x.code === 'USD'); if (u) { state.usd = u.rate / (u.nominal || 1); LS.set('finora_usd', state.usd); } }
+  catch { if (!state.usd) { toast('Dollar kursini olib bo‘lmadi, summalar so‘mda ko‘rsatiladi'); } }
 }
 
 /* ---------- chizish ---------- */
-function render(){
-  if (location.hash === '#admin') { Admin.render(); return; }
-  document.body.classList.remove('admin');
-  $('#tabs').classList.remove('hidden');
-  $('#fab').classList.toggle('hidden', state.tab === 'rates' || state.tab === 'profile');
-  $('#modeChip').textContent = isCloud() ? '@' + state.user.login : 'Mehmon';
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === state.tab));
-  $('#view').innerHTML = Views[state.tab]();
-  if (state.tab === 'rates' && $('#cvAmt')) {
-    $('#cvFrom').value = 'USD'; $('#cvTo').value = 'UZS';
-    convert();
-  }
+function renderIdentity(){
+  const name = cloud() ? state.user.name : (LS.get('finora_name', '') || 'Mehmon');
+  $('avatar').textContent = (name.trim()[0] || 'M');
+  $('profileNameText').textContent = name;
+  $('roleText').textContent = isAdmin() ? 'Super admin' : cloud() ? '@' + state.user.login : 'Mehmon rejimi';
+  $('authBtn').textContent = cloud() ? '👤 ' + state.user.login : '👤 Kirish';
+  $('roleBtn').textContent = isAdmin() ? '♛ Chiqish' : '♛ Admin';
+  $('adminNav').style.display = isAdmin() ? 'flex' : 'none';
+  $('addNewsBtn').style.display = isAdmin() ? 'inline-flex' : 'none';
+  $('welcomeTitle').textContent = cloud() ? 'Xush kelibsiz, ' + state.user.name + '! 👋' : 'Xush kelibsiz! 👋';
+  if (document.activeElement !== $('profileName')) $('profileName').value = cloud() ? state.user.name : LS.get('finora_name', '');
+  $('currencySel').value = state.currency;
+  $('accountBox').innerHTML = cloud()
+    ? `<div class="item"><div class="itemleft"><span class="itemicon">👤</span><div><strong>${esc(state.user.name)}</strong><small>@${esc(state.user.login)} • ma’lumotlar serverda saqlanadi</small></div></div></div>
+       <div class="accountrow"><button class="btn secondary" type="button" onclick="openModal('password')">Parolni almashtirish</button><button class="btn danger" type="button" onclick="doLogout()">Chiqish</button></div>`
+    : `<p class="muted" style="margin:0">Siz mehmon rejimidasiz: yozuvlar faqat shu qurilmada saqlanadi. Hisob ochsangiz, ma’lumotlaringiz serverda saqlanadi va boshqa qurilmadan ham ko‘rinadi.</p>
+       <div class="accountrow"><button class="btn" type="button" onclick="openModal('login')">Kirish</button><button class="btn secondary" type="button" onclick="openModal('register')">Ro‘yxatdan o‘tish</button></div>`;
+  $('secNotice').textContent = cloud()
+    ? 'Xavfsizlik: hisobingiz parol bilan himoyalangan, parollar serverda shifrlangan holda saqlanadi.'
+    : 'Mehmon rejimi: ma’lumotlar faqat shu brauzerda saqlanadi. Brauzer tozalansa, ular o‘chib ketadi. Saqlab qolish uchun hisob oching.';
+  $('sysStatus').textContent = state.serverOk === false ? '● Oflayn rejim' : '● Tizim faol';
 }
 
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.tab = b.dataset.tab; if (location.hash) history.replaceState(null, '', location.pathname); render(); window.scrollTo(0, 0); });
-$('#fab').addEventListener('click', () => addSheet('expense'));
-['input', 'change'].forEach(ev => $('#view').addEventListener(ev, e => { if (e.target.closest && e.target.closest('#cvAmt,#cvFrom,#cvTo')) convert(); }));
-$('#view').addEventListener('click', async e => {
-  const m = e.target.closest('[data-m]'); if (m) { state.month = shiftYm(state.month, +m.dataset.m); render(); return; }
-  const d = e.target.closest('[data-del]');
-  if (d) { if (!window.confirm("Bu yozuv o'chirilsinmi?")) return; try { await Data.remove(isNaN(+d.dataset.del) ? d.dataset.del : +d.dataset.del); render(); toast("O'chirildi"); } catch (err) { toast(err.message); } return; }
-  const a = e.target.closest('[data-act]'); if (!a) return;
-  const act = a.dataset.act;
-  if (act === 'budget') budgetSheet();
-  else if (act === 'login' || act === 'register') authSheet(act);
-  else if (act === 'logout') { logout(); await Data.load(); render(); }
-  else if (act === 'password') passwordSheet();
-  else if (act === 'export') exportData();
-  else if (act === 'import') { const f = $('#importFile'); f.onchange = () => f.files[0] && importData(f.files[0]); f.click(); }
-  else if (act === 'rates-retry') { state.rates = null; render(); }
-});
+function chartData(){
+  const out = [];
+  if (state.range === 'week') {
+    const D = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i); const k = ymd(d);
+      let inc = 0, exp = 0; for (const x of state.tx) if (x.date === k) { if (x.type === 'income') inc += x.amount; else exp += x.amount; }
+      out.push({ label: i === 0 ? 'Bugun' : D[d.getDay()], inc, exp, title: k });
+    }
+  } else {
+    const M = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'];
+    const now = new Date();
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1); const k = ymd(d).slice(0, 7);
+      let inc = 0, exp = 0; for (const x of state.tx) if (x.date.slice(0, 7) === k) { if (x.type === 'income') inc += x.amount; else exp += x.amount; }
+      out.push({ label: M[d.getMonth()], inc, exp, title: k });
+    }
+  }
+  return out;
+}
+function renderChart(){
+  // Asl kodda grafik o'zgarmas sonlardan chizilardi va "Hafta/Oy" tugmalari ishlamasdi.
+  const data = chartData(); const max = Math.max(1, ...data.map(d => Math.max(d.inc, d.exp)));
+  const empty = data.every(d => !d.inc && !d.exp);
+  $('chart').innerHTML = empty
+    ? '<div class="empty" style="flex:1;align-self:center">Bu davrda yozuvlar yo‘q</div>'
+    : data.map(d => `<div class="barwrap"><div style="display:flex;align-items:end;justify-content:center;gap:4px;height:100%;width:100%"><div class="bar" style="height:${d.inc ? Math.max(4, d.inc / max * 100) : 0}%" title="${d.title}: daromad ${money(d.inc)}"></div><div class="bar exp" style="height:${d.exp ? Math.max(4, d.exp / max * 100) : 0}%" title="${d.title}: xarajat ${money(d.exp)}"></div></div><small>${d.label}</small></div>`).join('');
+}
+$('rangeTabs').addEventListener('click', e => { const b = e.target.closest('button[data-range]'); if (!b) return; state.range = b.dataset.range; $('rangeTabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); renderChart(); });
+
+function render(){
+  const tx = state.tx, debts = state.debts;
+  const inc = tx.filter(x => x.type === 'income').reduce((a, x) => a + x.amount, 0);
+  const exp = tx.filter(x => x.type === 'expense').reduce((a, x) => a + x.amount, 0);
+  const net = inc - exp;
+  const mk = today().slice(0, 7);
+  const mNet = tx.filter(x => x.date.slice(0, 7) === mk).reduce((a, x) => a + (x.type === 'income' ? x.amount : -x.amount), 0);
+  $('incomeTotal').textContent = money(inc); $('expenseTotal').textContent = money(exp);
+  $('balanceTotal').textContent = money(net); $('profitTotal').textContent = money(mNet);
+  $('profitTotal').style.color = mNet < 0 ? 'var(--red)' : '';
+  $('rIncome').textContent = money(inc); $('rExpense').textContent = money(exp); $('rNet').textContent = money(net); $('rCount').textContent = tx.length;
+
+  const recent = tx.slice(0, 4);
+  $('recentList').innerHTML = recent.length ? recent.map(x => `<div class="item"><div class="itemleft"><span class="itemicon">${x.type === 'income' ? '↗' : '↘'}</span><div><strong>${esc(x.name)}</strong><small>${esc(x.category)} • ${esc(x.date)}</small></div></div><b class="${x.type === 'income' ? 'positive' : 'negative'}">${x.type === 'income' ? '+' : '−'}${money(x.amount)}</b></div>`).join('') : '<div class="empty">Hali ma’lumot yo‘q</div>';
+
+  const q = ($('searchTx').value || '').toLowerCase(), f = $('filterTx').value || 'all';
+  const filtered = tx.filter(x => (f === 'all' || x.type === f) && (String(x.name).toLowerCase().includes(q) || String(x.category).toLowerCase().includes(q)));
+  $('txTable').innerHTML = filtered.map(x => `<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.category)}</td><td>${esc(x.date)}</td><td><span class="tag ${x.type === 'expense' ? 'red' : ''}">${x.type === 'income' ? 'Daromad' : 'Xarajat'}</span></td><td class="${x.type === 'income' ? 'positive' : 'negative'}">${money(x.amount)}</td><td><button class="ghost" onclick="removeTx(${Number(x.id)})" aria-label="O‘chirish">✕</button></td></tr>`).join('');
+  $('txEmpty').style.display = filtered.length ? 'none' : 'block';
+  $('txEmpty').textContent = tx.length ? 'Qidiruv bo‘yicha hech narsa topilmadi.' : 'Hozircha yozuvlar yo‘q. Birinchi tranzaksiyani qo‘shing.';
+
+  const to = debts.filter(x => x.direction === 'to').reduce((a, x) => a + x.amount, 0);
+  const from = debts.filter(x => x.direction === 'from').reduce((a, x) => a + x.amount, 0);
+  $('owedToYou').textContent = money(to); $('youOwe').textContent = money(from);
+  const df = $('debtFilter').value || 'all', ds = debts.filter(x => df === 'all' || x.direction === df);
+  const t = today();
+  $('debtList').innerHTML = ds.length ? ds.map(x => { const late = x.date && x.date < t; return `<div class="item"><div class="itemleft"><span class="itemicon">▣</span><div><strong>${esc(x.name)}</strong><small>${x.direction === 'to' ? 'Sizga qarz' : 'Siz qarzdorsiz'} • ${x.date ? esc(x.date) + (late ? ' • <span class="negative">muddati o‘tgan</span>' : '') : 'Sana belgilanmagan'}</small></div></div><div style="display:flex;align-items:center;gap:8px"><b class="${x.direction === 'to' ? 'positive' : 'negative'}">${money(x.amount)}</b><button class="ghost" onclick="removeDebt(${Number(x.id)})" aria-label="O‘chirish">✕</button></div></div>`; }).join('') : '<div class="empty">Qarzlar yo‘q. Yangi qarz qo‘shishingiz mumkin.</div>';
+
+  // Hisobot: xulosa + eng ko'p xarajat qilingan kategoriyalar
+  const byCat = {}; tx.filter(x => x.type === 'expense').forEach(x => byCat[x.category] = (byCat[x.category] || 0) + x.amount);
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const top = cats[0];
+  $('reportSummary').textContent = tx.length ? `Jami ${tx.length} ta tranzaksiya qayd etilgan. Daromad ${money(inc)}, xarajat ${money(exp)}. ${net >= 0 ? 'Balansingiz ijobiy.' : 'Xarajatlar daromaddan yuqori.'}${top ? ` Eng ko‘p xarajat: ${top[0]} (${Math.round(top[1] / exp * 100)}%).` : ''}` : 'Ma’lumotlar qo‘shilgach, tahlil shu yerda ko‘rinadi.';
+  $('catList').innerHTML = cats.map(([c, a]) => `<div class="item"><div class="itemleft"><span class="itemicon">↘</span><div><strong>${esc(c)}</strong><small>${Math.round(a / exp * 100)}% xarajatlar</small></div></div><b class="negative">${money(a)}</b></div>`).join('');
+
+  renderChart(); renderIdentity();
+}
+
+function renderNews(){
+  const list = state.news.length ? state.news : [];
+  $('newsGrid').innerHTML = list.length ? list.map(n => `<article class="card news"><div class="newsvisual">${esc(n.icon || '✦')}</div><div class="newsbody"><small>${esc(n.category || 'YANGILIK')}</small><h4>${esc(n.title)}</h4><p>${esc(n.body)}</p>${isAdmin() && n.id ? `<button class="ghost" onclick="deleteNews(${Number(n.id)})">O‘chirish</button>` : ''}</div></article>`).join('') : '<div class="card empty">Hozircha yangiliklar yo‘q.</div>';
+  $('newsHint').textContent = state.serverOk === false ? 'Server bilan aloqa yo‘q: namunaviy maqolalar ko‘rsatilmoqda.' : '';
+  $('addNewsBtn').style.display = isAdmin() ? 'inline-flex' : 'none';
+}
+async function deleteNews(id){
+  if (!window.confirm('Bu yangilik o‘chirilsinmi?')) return;
+  try { await api('/api/news?id=' + id, { admin: true, method: 'DELETE' }); state.news = state.news.filter(n => n.id !== id); renderNews(); toast('Yangilik o‘chirildi'); }
+  catch (e) { if (e.status === 401) adminLogout(true); toast(e.message); }
+}
+
+async function removeTx(id){ if (!window.confirm('Bu tranzaksiya o‘chirilsinmi?')) return; try { await Data.removeTx(id); render(); toast('Tranzaksiya o‘chirildi'); } catch (e) { toast(e.message); } }
+async function removeDebt(id){ if (!window.confirm('Bu qarz yozuvi o‘chirilsinmi?')) return; try { await Data.removeDebt(id); render(); toast('Qarz o‘chirildi'); } catch (e) { toast(e.message); } }
+
+$('searchTx').addEventListener('input', render); $('filterTx').addEventListener('change', render); $('debtFilter').addEventListener('change', render);
+
+function exportCSV(){
+  if (!state.tx.length) { toast('Yuklash uchun tranzaksiyalar yo‘q'); return; }
+  const rows = [['Nomi', 'Kategoriya', 'Sana', 'Turi', 'Summa (so‘m)'], ...state.tx.map(x => [x.name, x.category, x.date, x.type === 'income' ? 'Daromad' : 'Xarajat', x.amount])];
+  const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(';')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'finora-hisobot-' + today() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  // Asl kodda havola darhol bekor qilinardi va ba'zi brauzerlarda fayl yuklanmasdi.
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast('CSV hisobot tayyor');
+}
 
 /* ---------- super admin ---------- */
-const Admin = {
-  data: null, users: [], anns: [], q: '',
-  async render(){
-    document.body.classList.add('admin');
-    $('#tabs').classList.add('hidden'); $('#fab').classList.add('hidden');
-    $('#modeChip').textContent = 'Super admin';
-    if (!state.adminToken) { $('#view').innerHTML = this.loginView(); this.bindLogin(); return; }
-    $('#view').innerHTML = '<div class="card empty">Yuklanmoqda…</div>';
-    try {
-      const [s, u, a] = await Promise.all([
-        api('/api/admin?action=stats', { admin: true }),
-        api('/api/admin?action=users&q=' + encodeURIComponent(this.q), { admin: true }),
-        api('/api/admin?action=announcements', { admin: true })
-      ]);
-      this.data = s; this.users = u.items; this.anns = a.items;
-      $('#view').innerHTML = this.panelView(); this.bindPanel();
-    } catch (e) {
-      if (e.status === 401) { state.adminToken = ''; sessionStorage.removeItem('finora.admin'); return this.render(); }
-      $('#view').innerHTML = `<div class="card empty">${esc(e.message)}<br><br><button class="btn ghost sm" id="admRetry">Qayta urinish</button></div>`;
-      $('#admRetry').onclick = () => this.render();
-    }
-  },
-  loginView(){
-    return `<div class="card" style="margin-top:28px"><h2 style="margin-top:0">Super admin</h2>
-      <form id="admForm"><div class="field"><label>Login</label><input name="login" autocapitalize="none" autocomplete="username" required></div>
-      <div class="field"><label>Parol</label><input name="password" type="password" autocomplete="current-password" required></div>
-      <button class="btn">Kirish</button></form></div><p style="text-align:center"><a href="#" id="admBack">← Ilovaga qaytish</a></p>`;
-  },
-  bindLogin(){
-    $('#admBack').onclick = e => { e.preventDefault(); history.replaceState(null, '', location.pathname); render(); };
-    $('#admForm').onsubmit = async e => { e.preventDefault(); const f = e.target, b = f.querySelector('button'); b.disabled = true;
-      try { const r = await api('/api/admin', { body: { action: 'login', login: f.login.value, password: f.password.value } });
-        state.adminToken = r.token; sessionStorage.setItem('finora.admin', r.token); this.render(); }
-      catch (err) { toast(err.message); b.disabled = false; } };
-  },
-  panelView(){
-    const s = this.data, u = s.users;
-    const max = Math.max(1, ...s.daily.map(d => d.users));
-    const W = 320, H = 90, bw = W / s.daily.length;
-    const chart = s.daily.map((d, i) => { const h = d.users / max * (H - 20); return `<rect x="${i * bw + 3}" y="${H - 14 - h}" width="${bw - 6}" height="${h}" rx="2" fill="var(--brand)"><title>${d.day}: ${d.users}</title></rect>` + (i % 3 === 0 ? `<text x="${i * bw + bw / 2}" y="${H - 2}" text-anchor="middle">${+d.day.slice(8)}.${d.day.slice(5,7)}</text>` : ''); }).join('');
-    const rows = this.users.map(x => `<tr><td><b>${esc(x.name)}</b><br><span class="muted">@${esc(x.login)}</span>${x.blocked ? ' <span class="tag">bloklangan</span>' : ''}</td>
-      <td>${x.tx_count}</td><td class="muted">${new Date(x.last_seen).toLocaleDateString('uz-UZ')}</td>
-      <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost sm" data-block="${x.id}" data-v="${x.blocked ? 0 : 1}">${x.blocked ? 'Ochish' : 'Bloklash'}</button>
-      <button class="btn danger sm" data-udel="${x.id}" data-name="${esc(x.login)}">O'chirish</button></div></td></tr>`).join('');
-    return `<div style="display:flex;justify-content:space-between;align-items:center"><h2>Statistika</h2><button class="btn ghost sm" id="admOut">Chiqish</button></div>
-      <div class="grid2">
-        <div class="stat"><small>Foydalanuvchilar</small><b>${fmt(u.users)}</b></div>
-        <div class="stat"><small>Bugun faol</small><b>${fmt(u.active_today)}</b></div>
-        <div class="stat"><small>Yangi: bugun / 7 kun</small><b>${u.new_today} / ${u.new_week}</b></div>
-        <div class="stat"><small>Bloklangan</small><b>${u.blocked}</b></div>
-        <div class="stat"><small>Jami yozuvlar</small><b>${fmt(s.tx.count)}</b></div>
-        <div class="stat"><small>Yozilgan xarajat</small><b>${fmt(s.tx.expense)}</b></div>
-      </div>
-      <div class="card"><h3>So'nggi 14 kunda ro'yxatdan o'tganlar</h3><svg viewBox="0 0 ${W} ${H}" width="100%">${chart}</svg></div>
-      <h2>E'lonlar</h2>
-      <div class="card"><form id="annForm"><div class="field"><label>Hamma foydalanuvchilar bosh sahifasida ko'rinadi</label><textarea name="text" rows="2" maxlength="500" required></textarea></div><button class="btn">E'lon qilish</button></form>
-        ${this.anns.length ? `<ul class="list" style="margin-top:10px">${this.anns.map(a => `<li class="tx"><div class="mid">${esc(a.text)}<small>${new Date(a.created_at).toLocaleString('uz-UZ')}</small></div><button class="del" data-adel="${a.id}" aria-label="O'chirish">×</button></li>`).join('')}</ul>` : ''}</div>
-      <h2>Foydalanuvchilar</h2>
-      <div class="card"><form id="uSearch" class="field" style="display:flex;gap:8px"><input name="q" placeholder="Ism yoki login" value="${esc(this.q)}"><button class="btn sm">Qidirish</button></form>
-        <div style="overflow-x:auto"><table><thead><tr><th>Foydalanuvchi</th><th>Yozuv</th><th>Oxirgi kirish</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="muted">Topilmadi</td></tr>'}</tbody></table></div></div>`;
-  },
-  bindPanel(){
-    $('#admOut').onclick = () => { state.adminToken = ''; sessionStorage.removeItem('finora.admin'); history.replaceState(null, '', location.pathname); render(); };
-    $('#uSearch').onsubmit = e => { e.preventDefault(); this.q = e.target.q.value.trim(); this.render(); };
-    $('#annForm').onsubmit = async e => { e.preventDefault(); try { await api('/api/admin', { admin: true, body: { action: 'announce', text: e.target.text.value } }); toast("E'lon joylandi"); this.render(); } catch (err) { toast(err.message); } };
-    $('#view').onclick = async e => {
-      const b = e.target.closest('[data-block]'), d = e.target.closest('[data-udel]'), a = e.target.closest('[data-adel]');
-      try {
-        if (b) { await api('/api/admin', { admin: true, body: { action: 'block', id: +b.dataset.block, blocked: b.dataset.v === '1' } }); this.render(); }
-        else if (d) { if (!window.confirm('@' + d.dataset.name + " va uning barcha yozuvlari butunlay o'chirilsinmi? Buni qaytarib bo'lmaydi.")) return; await api('/api/admin', { admin: true, body: { action: 'delete', id: +d.dataset.udel } }); toast("O'chirildi"); this.render(); }
-        else if (a) { await api('/api/admin', { admin: true, body: { action: 'unannounce', id: +a.dataset.adel } }); this.render(); }
-      } catch (err) { toast(err.message); }
-    };
-  }
-};
-window.addEventListener('hashchange', () => { if (location.hash !== '#admin') $('#view').onclick = null; render(); });
+async function loadAdmin(){
+  if (!isAdmin()) return;
+  $('admin').classList.add('loading');
+  try {
+    const [s, u] = await Promise.all([api('/api/admin?action=stats', { admin: true }), api('/api/admin?action=users&q=' + encodeURIComponent(state.adminQ), { admin: true })]);
+    state.adminData = s; state.adminUsers = u.items;
+    $('aUsers').textContent = fmtNum(s.users.users);
+    $('aUsersHint').textContent = `Bugun faol: ${s.users.active_today} • yangi (7 kun): ${s.users.new_week}`;
+    $('adminTxCount').textContent = fmtNum(s.tx.count);
+    $('adminDebtCount').textContent = fmtNum(s.debts || 0);
+    $('aNewsCount').textContent = s.news || 0;
+    $('aStatus').textContent = 'Faol'; $('aStatus').style.color = 'var(--green)'; $('aStatusHint').textContent = 'Server va baza ulangan';
+    renderAdminUsers();
+  } catch (e) {
+    if (e.status === 401) { adminLogout(true); toast('Admin sessiyasi tugadi. Qaytadan kiring.'); return; }
+    $('aStatus').textContent = 'Xato'; $('aStatus').style.color = 'var(--red)'; $('aStatusHint').textContent = e.message;
+  } finally { $('admin').classList.remove('loading'); }
+}
+function renderAdminUsers(){
+  $('adminUsers').innerHTML = state.adminUsers.length ? state.adminUsers.map(x => `<tr><td><strong>${esc(x.name)}</strong><br><small class="muted">@${esc(x.login)}</small></td><td>${x.tx_count}</td><td>${x.debt_count}</td><td>${esc(new Date(x.last_seen).toLocaleDateString('uz-UZ'))}</td><td><span class="tag ${x.blocked ? 'red' : ''}">${x.blocked ? 'Bloklangan' : 'Faol'}</span></td><td style="white-space:nowrap"><button class="ghost" onclick="adminBlock(${Number(x.id)},${x.blocked ? 'false' : 'true'})">${x.blocked ? 'Ochish' : 'Bloklash'}</button> <button class="ghost" onclick="adminDelete(${Number(x.id)})" style="color:var(--red)">O‘chirish</button></td></tr>`).join('') : '<tr><td colspan="6" class="empty">Foydalanuvchilar topilmadi</td></tr>';
+}
+let adminSearchTimer;
+$('adminSearch').addEventListener('input', e => { clearTimeout(adminSearchTimer); adminSearchTimer = setTimeout(() => { state.adminQ = e.target.value.trim(); loadAdmin(); }, 350); });
+async function adminBlock(id, blocked){
+  try { await api('/api/admin', { admin: true, body: { action: 'block', id, blocked } }); toast(blocked ? 'Foydalanuvchi bloklandi' : 'Blok olib tashlandi'); loadAdmin(); }
+  catch (e) { toast(e.message); }
+}
+async function adminDelete(id){
+  const u = state.adminUsers.find(x => x.id === id);
+  if (!window.confirm('@' + (u ? u.login : id) + ' va uning barcha yozuvlari butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.')) return;
+  try { await api('/api/admin', { admin: true, body: { action: 'delete', id } }); toast('Foydalanuvchi o‘chirildi'); loadAdmin(); }
+  catch (e) { toast(e.message); }
+}
 
 /* ---------- ishga tushirish ---------- */
+applyTheme(LS.get('finora_theme', 'dark') === 'light');
+render();
 (async function start(){
-  $('#view').innerHTML = '<div class="card empty">Yuklanmoqda…</div>';
-  await Data.load();
-  render();
+  await Promise.all([Data.load(), Data.loadNews()]);
+  if (state.currency === 'USD') await loadUsd();
+  render(); renderNews();
+  if (location.hash === '#admin') go('admin');
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 })();
+
+// Kompyuterda kartalarning yengil 3D egilishi (asl koddan); sensorli ekranlarda o'chiq.
+(function(){
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.addEventListener('pointermove', function(e){
+    const card = e.target.closest('.card');
+    document.querySelectorAll('.card.is-tilting').forEach(c => { if (c !== card) { c.classList.remove('is-tilting'); c.style.transform = ''; } });
+    if (!card || card.closest('.modal')) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.classList.add('is-tilting');
+    card.style.transform = `perspective(900px) translateY(-3px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg)`;
+  });
+  document.addEventListener('pointerout', function(e){ const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) { c.classList.remove('is-tilting'); c.style.transform = ''; } });
 })();
 </script>
 </body>

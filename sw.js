@@ -1,5 +1,5 @@
 // FINORA: internet bo'lmaganda ham ilova ochilishi uchun oddiy kesh.
-const CACHE = 'finora-v1';
+const CACHE = 'finora-v2';
 const SHELL = ['/', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (e) => {
