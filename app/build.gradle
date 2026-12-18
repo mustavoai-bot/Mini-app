@@ -4,7 +4,7 @@ plugins {
 
 // Sayt manzili. Vercel manzilini olganingizdan keyin shu yerni o'zgartiring,
 // yoki GitHub Actions'da "Run workflow" bosib, site_url maydoniga yozing.
-def siteUrl = project.findProperty('SITE_URL') ?: 'http://10.53.228.66:3000'
+def siteUrl = project.findProperty('SITE_URL') ?: 'https://mini-app-eight-gilt.vercel.app'
 
 android {
     namespace 'uz.finora.app'
@@ -14,8 +14,8 @@ android {
         applicationId 'uz.finora.app'
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName '1.1'
+        versionCode 3
+        versionName '1.2'
         buildConfigField 'String', 'SITE_URL', "\"${siteUrl}\""
     }
 
