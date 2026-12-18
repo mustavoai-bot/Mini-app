@@ -1,6 +1,11 @@
-# FINORA (Android)
+# FINORA
 
-FINORA saytini telefonda ilova sifatida ochadigan Android loyihasi.
+Daromad va xarajatlarni hisoblash uchun veb-ilova va Android ilova.
+
+Sayt: https://mini-app-eight-gilt.vercel.app
+Super admin: https://mini-app-eight-gilt.vercel.app/#admin
+
+Backend `api/` papkasida (Vercel funksiyalari). Vercel sozlamalari: `DATABASE_URL` (Neon, o'zi qo'shiladi), `ADMIN_LOGIN`, `ADMIN_PASSWORD`.
 
 ## APK'ni olish
 1. Repozitoriyada **Actions** bo'limini oching.
