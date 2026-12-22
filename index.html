@@ -175,9 +175,79 @@ body.light .brandmark{color:#fff}
 @media(max-width:720px){body.light .sidebar{background:#ffffff;border-color:var(--line)}body.light .topbar{background:var(--bg)}body.light .nav button.active{background:transparent}}
 @media(min-width:721px){body.light .topbar h1:before{color:#fff}}
 body.light .staticon[style*="402323"]{background:#fbe7e7!important;color:#c94a4a!important}
+
+/* --- 1.5: mobil ko'rinish, loyihalar, profil paneli --- */
+/* Sahifa ekrandan chiqib ketmasligi uchun */
+html,body{max-width:100%;overflow-x:hidden}
+.main,.content,.page,.grid,.card,.columns>*{min-width:0}
+.topbar h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topactions{flex:0 0 auto}
+.iconbtn{display:inline-flex;align-items:center;gap:6px}
+.mob-only{display:none}
+.quickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.quickgrid .btn{padding:10px 6px;font-size:13px}
+.pjactions{display:flex;gap:8px;flex-wrap:wrap}
+/* Loyihalar ro'yxati */
+.pjitem{cursor:pointer;border-radius:12px}
+.pjnum{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:var(--green);color:#10201c;flex:0 0 34px}
+.pjitem.done .pjnum{background:#2b3338;color:var(--muted)}
+.pjitem .itemleft div{min-width:0}
+.pjitem strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Sozlamalardagi profil paneli */
+.profilebar{display:flex;gap:10px;align-items:center;max-width:700px;margin:0 0 14px}
+.pb-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;color:var(--text);text-align:left}
+.pb-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#225a46;color:#bff5e2;font-weight:800;font-size:18px;flex:0 0 44px;text-transform:uppercase}
+.pb-text{flex:1;min-width:0}
+.pb-text strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-text small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-chev{color:var(--muted);font-size:22px;line-height:1}
+.pb-bell{position:relative;width:52px;height:52px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:20px;flex:0 0 52px}
+.pb-badge{position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:none;place-items:center;padding:0 4px}
+.pb-badge.on{display:grid}
+/* Balans kartasiga urg'u */
+#home .stats .card:nth-child(3){background:linear-gradient(135deg,#1d3a34,#191e21 70%);border-color:#315e51}
+body.light #home .stats .card:nth-child(3){background:linear-gradient(135deg,#d9f3e9,#fff 70%);border-color:#bfe0d3}
+body.light .pb-main,body.light .pb-bell{background:#fff}
+body.light .pb-avatar{background:#d6efe4;color:#16795a}
+body.light .pjitem.done .pjnum{background:#e7efec}
+
+@media(max-width:720px){
+ /* Tepadagi panel: ixcham, aylantirganda ham tepada qoladi, tugmalar faqat ikonka */
+ .topbar{position:sticky;top:0;z-index:12;height:60px;padding:0 14px;background:rgba(13,17,19,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #22292c;gap:10px}
+ body.light .topbar{background:rgba(238,243,241,.94);border-bottom-color:var(--line)}
+ .topbar h1{font-size:19px;gap:10px}
+ .topbar h1:before{content:"F";width:34px;height:34px;flex:0 0 34px;font-size:18px;border-radius:10px}
+ .topactions .iconbtn{width:38px;height:38px;padding:0;justify-content:center;font-size:16px;border-radius:12px}
+ .topactions .iconbtn .lbl{display:none}
+ .topactions .hide-mobile{display:none}
+ .topactions #themeBtn{display:inline-flex}
+ /* Tepadagi tugmalar faqat bosh sahifa va sozlamalarda */
+ body:not(.p-home):not(.p-settings) .topactions{display:none}
+ /* Kartalarning 3D effekti telefonda kerak emas (chiqib ketishning bir sababi) */
+ .card,.card:hover{transform:none!important}
+ .stathead,.amount,.hint,.staticon{transform:none}
+ .desk-only{display:none}
+ .mob-only{display:grid}
+ #transactions .tablewrap{overflow:visible}
+ .adminusers .tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+ .adminusers .sectionhead .toolbar{width:100%}
+ .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .amount{font-size:21px}
+ .sectionhead>div{min-width:0}
+ .welcome{margin-bottom:12px}
+ .profilebar{margin-top:4px}
+}
+@media(max-width:360px){
+ .content{padding-left:10px;padding-right:10px}
+ .stats{gap:8px}
+ .card{padding:13px}
+ .amount{font-size:18px}
+ .stathead{font-size:11px}
+ .nav button{font-size:9px;padding:6px 1px 4px}
+}
 </style>
 </head>
-<body>
+<body class="p-home">
 <div class="app">
 <aside class="sidebar">
   <div class="brand"><div class="brandmark">F</div> FINORA</div>
@@ -194,7 +264,7 @@ body.light .staticon[style*="402323"]{background:#fbe7e7!important;color:#c94a4a
   <div class="sidebottom"><div class="profile"><div class="avatar" id="avatar">M</div><div><strong id="profileNameText">Mehmon</strong><small id="roleText">Mehmon rejimi</small></div></div></div>
 </aside>
 <main class="main">
-<header class="topbar"><h1 id="pageTitle">Bosh sahifa</h1><div class="topactions"><span class="pill">🌐 UZ</span><button class="ghost hide-mobile" id="themeBtn" title="Yorug'/qorong'i rejim">☼</button><button class="ghost" id="authBtn">👤 Kirish</button><button class="ghost" id="roleBtn">♛ Admin</button></div></header>
+<header class="topbar"><h1 id="pageTitle">Bosh sahifa</h1><div class="topactions" id="topActions"><span class="pill hide-mobile">🌐 UZ</span><button class="ghost iconbtn" id="themeBtn" title="Yorug‘ / qorong‘i rejim" aria-label="Yorug‘ yoki qorong‘i rejim">☼</button><button class="ghost iconbtn" id="authBtn" title="Hisob" aria-label="Hisob"><span class="ic">👤</span><span class="lbl" id="authLbl">Kirish</span></button><button class="ghost iconbtn" id="roleBtn" title="Super admin" aria-label="Super admin"><span class="ic">♛</span><span class="lbl" id="roleLbl">Admin</span></button></div></header>
 <div class="content">
 <section class="page active" id="home">
  <div class="welcome"><div><h2 id="welcomeTitle">Xush kelibsiz! 👋</h2><div class="muted">Moliyangizni bitta joyda boshqaring.</div></div><span class="status" id="sysStatus">● Tizim faol</span></div>
@@ -206,13 +276,13 @@ body.light .staticon[style*="402323"]{background:#fbe7e7!important;color:#c94a4a
  </div>
  <div class="grid columns">
   <div class="card"><div class="sectionhead"><h3>Moliyaviy oqim</h3><div class="tabs" id="rangeTabs"><button class="active" data-range="week">Hafta</button><button data-range="month">Oy</button></div></div><div class="chart" id="chart"></div><div class="legend"><span><i class="dot"></i>Daromad</span><span><i class="dot red"></i>Xarajat</span></div></div>
-  <div class="card"><div class="sectionhead"><h3>Tezkor amallar</h3></div><div class="grid" style="grid-template-columns:1fr 1fr"><button class="btn" onclick="openModal('income')">＋ Daromad</button><button class="btn secondary" onclick="openModal('expense')">＋ Xarajat</button><button class="btn secondary" onclick="openModal('debt')">＋ Qarz qo‘shish</button><button class="btn secondary" onclick="go('reports')">Hisobot ↗</button></div><div style="height:20px"></div><div class="sectionhead"><h3>So‘nggi amallar</h3><button class="ghost" onclick="go('transactions')">Barchasi</button></div><div class="list" id="recentList"></div></div>
+  <div class="card"><div class="sectionhead"><div><h3>Loyihalarim</h3><div class="hint">Do‘kon, buyurtma, ishlab chiqarish — har bir ishni alohida hisoblang</div></div><button class="btn" onclick="openModal('project')">＋ Ish boshlash</button></div><div class="list" id="projectList"></div><div style="height:18px"></div><div class="sectionhead"><h3>Tezkor amallar</h3></div><div class="quickgrid"><button class="btn secondary" onclick="openModal('income')">＋ Daromad</button><button class="btn secondary" onclick="openModal('expense')">＋ Xarajat</button><button class="btn secondary" onclick="openModal('debt')">＋ Qarz</button><button class="btn secondary" onclick="go('reports')">Hisobot ↗</button></div><div style="height:20px"></div><div class="sectionhead"><h3>So‘nggi amallar</h3><button class="ghost" onclick="go('transactions')">Barchasi</button></div><div class="list" id="recentList"></div></div>
  </div>
 </section>
 <section class="page" id="transactions">
  <div class="sectionhead"><div><h2 style="margin:0">Tranzaksiyalar</h2><div class="muted">Daromad va xarajatlaringiz tarixi</div></div><button class="btn" onclick="openModal('income')">＋ Yangi yozuv</button></div>
  <div class="toolbar"><input class="field search" id="searchTx" placeholder="⌕ Qidirish..."><select class="field" id="filterTx"><option value="all">Barchasi</option><option value="income">Daromad</option><option value="expense">Xarajat</option></select></div>
- <div class="card tablewrap"><table class="table"><thead><tr><th>Nomi</th><th>Kategoriya</th><th>Sana</th><th>Turi</th><th>Summa</th><th></th></tr></thead><tbody id="txTable"></tbody></table><div class="empty" id="txEmpty">Hozircha yozuvlar yo‘q. Birinchi tranzaksiyani qo‘shing.</div></div>
+ <div class="card tablewrap"><table class="table desk-only"><thead><tr><th>Nomi</th><th>Kategoriya</th><th>Sana</th><th>Turi</th><th>Summa</th><th></th></tr></thead><tbody id="txTable"></tbody></table><div class="list mob-only" id="txCards"></div><div class="empty" id="txEmpty">Hozircha yozuvlar yo‘q. Birinchi tranzaksiyani qo‘shing.</div></div>
 </section>
 <section class="page" id="debts">
  <div class="sectionhead"><div><h2 style="margin:0">Qarzlar va maqsadlar</h2><div class="muted">Kimdan olganingiz va kimga berganingizni kuzating.</div></div><button class="btn" onclick="openModal('debt')">＋ Qarz qo‘shish</button></div>
@@ -224,6 +294,12 @@ body.light .staticon[style*="402323"]{background:#fbe7e7!important;color:#c94a4a
  <div class="stats grid"><div class="card"><div class="muted">Jami daromad</div><div class="amount green" id="rIncome">0</div></div><div class="card"><div class="muted">Jami xarajat</div><div class="amount" id="rExpense">0</div></div><div class="card"><div class="muted">Sof natija</div><div class="amount" id="rNet">0</div></div><div class="card"><div class="muted">Tranzaksiyalar</div><div class="amount" id="rCount">0</div></div></div>
  <div class="card"><h3>Hisobot xulosasi</h3><p class="muted" id="reportSummary">Ma’lumotlar qo‘shilgach, tahlil shu yerda ko‘rinadi.</p><div class="list" id="catList"></div></div>
 </section>
+<section class="page" id="project">
+ <div class="sectionhead"><div style="min-width:0"><h2 style="margin:0" id="pjTitle">Loyiha</h2><div class="muted" id="pjMeta"></div></div><div class="pjactions"><button class="btn" onclick="openModal('income', {project: state.currentProject})">＋ Daromad</button><button class="btn secondary" onclick="openModal('expense', {project: state.currentProject})">＋ Xarajat</button></div></div>
+ <div class="stats grid"><div class="card"><div class="muted">Daromad</div><div class="amount green" id="pjIncome">0</div></div><div class="card"><div class="muted">Xarajat</div><div class="amount" style="color:var(--red)" id="pjExpense">0</div></div><div class="card"><div class="muted">Foyda</div><div class="amount" id="pjNet">0</div></div><div class="card"><div class="muted">Yozuvlar</div><div class="amount" id="pjCount">0</div></div></div>
+ <div class="card"><div class="sectionhead"><h3>Loyiha amallari</h3></div><div class="list" id="pjList"></div></div>
+ <div class="card"><div class="sectionhead"><h3>Boshqarish</h3></div><div class="accountrow" style="margin-top:0"><button class="btn secondary" onclick="openModal('project', {edit: state.currentProject})">Tahrirlash</button><button class="btn secondary" id="pjToggle" onclick="toggleProject()">Tugatildi deb belgilash</button><button class="btn danger" onclick="deleteProject()">O‘chirish</button></div></div>
+</section>
 <section class="page" id="news">
  <div class="sectionhead"><div><h2 style="margin:0">Yangiliklar va maslahatlar</h2><div class="muted">Moliyaviy savodxonlikni oshirish uchun qisqa maqolalar.</div></div><span class="status">FINORA • NEWS</span><button class="btn" id="addNewsBtn" style="display:none" onclick="openModal('news')">＋ Yangilik qo‘shish</button></div>
  <div class="grid newsgrid" id="newsGrid"></div>
@@ -231,6 +307,7 @@ body.light .staticon[style*="402323"]{background:#fbe7e7!important;color:#c94a4a
 </section>
 <section class="page" id="settings">
  <div class="sectionhead"><div><h2 style="margin:0">Sozlamalar</h2><div class="muted">Hisob, ilova ko‘rinishi va profil.</div></div></div>
+ <div class="profilebar" id="profileBar"><button class="pb-main" type="button" id="pbMain"><span class="pb-avatar" id="pbAvatar">M</span><span class="pb-text"><strong id="pbName">Mehmon</strong><small id="pbSub">Hisobga kiring</small></span><span class="pb-chev">›</span></button><button class="pb-bell" type="button" onclick="go('news')" aria-label="Yangiliklar">🔔<span class="pb-badge" id="pbBadge"></span></button></div>
  <div class="card" style="max-width:700px"><div class="sectionhead"><h3>Hisob</h3></div><div id="accountBox"></div></div>
  <div class="card" style="max-width:700px"><div class="sectionhead"><h3>Qo‘shimcha bo‘limlar</h3></div><div class="list"><div class="item"><div class="itemleft"><span class="itemicon">✦</span><div><strong>Yangiliklar va maslahatlar</strong><small>Moliyaviy savodxonlik maqolalari</small></div></div><button class="btn secondary" onclick="go('news')">Ochish</button></div><div class="item"><div class="itemleft"><span class="itemicon">☼</span><div><strong>Ko‘rinish</strong><small id="themeText">Qorong‘i rejim</small></div></div><button class="btn secondary" onclick="toggleTheme()">Almashtirish</button></div></div><h3>Profil</h3><div class="formgrid"><label>Foydalanuvchi nomi<input class="field" value="" id="profileName" maxlength="60"></label><label>Asosiy valyuta<select class="field" id="currencySel"><option value="UZS">UZS — O‘zbek so‘mi</option><option value="USD">USD — AQSH dollari</option></select></label><label>Interfeys tili<select class="field"><option>O‘zbekcha</option><option disabled>Русский (tez orada)</option><option disabled>English (tez orada)</option></select></label></div><div style="margin-top:16px"><button class="btn" onclick="saveProfile()">Saqlash</button></div></div>
  <div class="notice" style="margin-top:16px" id="secNotice"></div>
@@ -264,7 +341,7 @@ const state = {
   token: LS.get('finora_token', ''),
   user: LS.get('finora_user', null),
   adminToken: (() => { try { return sessionStorage.getItem('finora_admin') || ''; } catch { return ''; } })(),
-  tx: [], debts: [], news: [],
+  tx: [], debts: [], news: [], projects: [], currentProject: null, page: 'home',
   range: 'week',
   currency: LS.get('finora_currency', 'UZS'),
   usd: LS.get('finora_usd', 0),
@@ -309,20 +386,21 @@ const Data = {
   async load(){
     if (cloud()) {
       try {
-        const [me, t, d] = await Promise.all([api('/api/auth?action=me'), api('/api/tx'), api('/api/debts')]);
+        const [me, t, d, pr] = await Promise.all([api('/api/auth?action=me'), api('/api/tx'), api('/api/debts'), api('/api/projects')]);
         state.user = me.user; LS.set('finora_user', me.user);
-        state.tx = t.items; state.debts = d.items;
-        LS.set('finora_cache', { tx: state.tx, debts: state.debts });
+        state.tx = t.items; state.debts = d.items; state.projects = pr.items;
+        LS.set('finora_cache', { tx: state.tx, debts: state.debts, projects: state.projects });
         state.serverOk = true;
       } catch (e) {
         if (e.status === 401 || e.status === 403) { toast(e.message); logout(true); return Data.load(); }
-        const c = LS.get('finora_cache', { tx: [], debts: [] });
-        state.tx = c.tx; state.debts = c.debts;
+        const c = LS.get('finora_cache', { tx: [], debts: [], projects: [] });
+        state.tx = c.tx || []; state.debts = c.debts || []; state.projects = c.projects || [];
         toast(e.message + ' Saqlangan nusxa ko‘rsatilmoqda.');
       }
     } else {
       state.tx = LS.get('finora_tx', []);
       state.debts = LS.get('finora_debts', []);
+      state.projects = LS.get('finora_projects', []);
     }
     sortAll();
   },
@@ -344,6 +422,21 @@ const Data = {
     if (cloud()) { const r = await api('/api/debts', { body: d }); state.debts.unshift(r.item); }
     else { d.id = Date.now(); state.debts.unshift(d); LS.set('finora_debts', state.debts); }
   },
+  async addProject(p){
+    if (cloud()) { const r = await api('/api/projects', { body: p }); state.projects.push(r.item); return r.item; }
+    const item = { id: Date.now(), name: p.name, note: p.note || '', start_date: p.start_date || today(), status: 'active' };
+    state.projects.push(item); LS.set('finora_projects', state.projects); return item;
+  },
+  async updateProject(p){
+    if (cloud()) { const r = await api('/api/projects', { body: { action: 'update', ...p } }); state.projects = state.projects.map(x => x.id === p.id ? r.item : x); }
+    else { state.projects = state.projects.map(x => x.id === p.id ? { ...x, ...p } : x); LS.set('finora_projects', state.projects); }
+  },
+  async removeProject(id){
+    if (cloud()) await api('/api/projects?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    state.projects = state.projects.filter(x => x.id !== id);
+    state.tx.forEach(t => { if (t.project_id === id) t.project_id = null; });
+    if (!cloud()) { LS.set('finora_projects', state.projects); LS.set('finora_tx', state.tx); }
+  },
   async removeDebt(id){
     if (cloud()) await api('/api/debts?id=' + encodeURIComponent(id), { method: 'DELETE' });
     state.debts = state.debts.filter(x => x.id !== id);
@@ -353,16 +446,48 @@ const Data = {
 function sortAll(){ state.tx.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : b.id - a.id)); }
 
 /* ---------- navigatsiya ---------- */
-const TITLES = { home: 'Bosh sahifa', transactions: 'Tranzaksiyalar', debts: 'Qarzlar', reports: 'Hisobot', news: 'Yangiliklar', settings: 'Sozlamalar', admin: 'Super admin' };
-function go(p){
-  if (p === 'admin' && !isAdmin()) { openModal('admin'); return; }
+const TITLES = { home: 'Bosh sahifa', transactions: 'Tranzaksiyalar', debts: 'Qarzlar', reports: 'Hisobot', news: 'Yangiliklar', settings: 'Sozlamalar', admin: 'Super admin', project: 'Loyiha' };
+/* Orqaga tugmasi (telefon va brauzer):
+   bosh sahifa -> bo'lim: tarixga yoziladi; bo'lim -> boshqa bo'lim: almashtiriladi;
+   shuning uchun istalgan bo'limdan "orqaga" bosilsa bosh sahifaga qaytadi,
+   bosh sahifada "orqaga" bosilsa ilovadan chiqadi. Ochiq oyna "orqaga" bilan yopiladi. */
+let closingModal = false, afterModalClose = null;
+function showPage(p){
+  if (!TITLES[p]) p = 'home';
+  if (p === 'admin' && !isAdmin()) p = 'home';
+  if (p === 'project' && !state.projects.some(x => x.id === state.currentProject)) p = 'home';
+  state.page = p;
+  document.body.className = document.body.className.replace(/\bp-\S+/g, '').trim() + ' p-' + p;
   document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x.id === p));
-  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x.dataset.page === p));
-  $('pageTitle').textContent = TITLES[p];
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x.dataset.page === (p === 'project' ? 'home' : p)));
+  $('pageTitle').textContent = p === 'project' ? (projectById(state.currentProject) || {}).name || 'Loyiha' : TITLES[p];
   if (p === 'admin') loadAdmin();
   if (p === 'news') renderNews();
+  if (p === 'project') renderProject();
   window.scrollTo(0, 0);
 }
+function go(p, opts = {}){
+  if (p === 'admin' && !isAdmin()) { openModal('admin'); return; }
+  if (opts.project != null) state.currentProject = opts.project;
+  const cur = state.page;
+  if (p === cur && p !== 'project') { window.scrollTo(0, 0); return; }
+  if (p === 'home') {
+    if (history.state && history.state.depth === 1) { history.back(); return; } // popstate bosh sahifani ochadi
+    history.replaceState({ page: 'home', depth: 0 }, '', location.pathname);
+  } else {
+    const st = { page: p, depth: 1, project: state.currentProject };
+    if (cur === 'home') history.pushState(st, '', location.pathname + '#' + p);
+    else history.replaceState(st, '', location.pathname + '#' + p);
+  }
+  showPage(p);
+}
+window.addEventListener('popstate', e => {
+  if (closingModal) { closingModal = false; const f = afterModalClose; afterModalClose = null; if (f) f(); return; }
+  if ($('modalBack').classList.contains('show')) { $('modalBack').classList.remove('show'); return; }
+  const st = e.state || { page: 'home' };
+  if (st.project != null) state.currentProject = st.project;
+  showPage(st.page || 'home');
+});
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-page]'); if (b) go(b.dataset.page); });
 
 /* ---------- mavzu ---------- */
@@ -370,6 +495,7 @@ function applyTheme(light){
   document.body.classList.toggle('light', light);
   $('themeText').textContent = light ? 'Yorug‘ rejim' : 'Qorong‘i rejim';
   $('themeBtn').textContent = light ? '☾' : '☼';
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = light ? '#eef3f1' : '#0d1113';
 }
 function toggleTheme(){ const light = !document.body.classList.contains('light'); applyTheme(light); LS.set('finora_theme', light ? 'light' : 'dark'); toast(light ? 'Yorug‘ rejim yoqildi' : 'Qorong‘i rejim yoqildi'); }
 $('themeBtn').onclick = toggleTheme;
@@ -380,8 +506,13 @@ const CATS = {
   income: ['Maosh', 'Biznes', 'Qo‘shimcha ish', 'Sovg‘a', 'Umumiy', 'Boshqa'],
   expense: ['Oziq-ovqat', 'Transport', 'Uy-joy', 'Kommunal', 'Ta’lim', 'Sog‘liq', 'Kiyim', 'Ko‘ngilochar', 'Umumiy', 'Boshqa']
 };
-function openModal(k){
-  kind = k; $('modalErr').textContent = ''; $('modalSave').disabled = false;
+let modalOpts = {};
+function projectOptions(selected){
+  const act = state.projects.filter(p => p.status !== 'done' || p.id === selected);
+  return '<option value="">— Loyihasiz —</option>' + act.map(p => `<option value="${Number(p.id)}"${p.id === selected ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+}
+function openModal(k, opts = {}){
+  kind = k; modalOpts = opts; $('modalErr').textContent = ''; $('modalSave').disabled = false;
   let title = '', fields = '', save = 'Saqlash';
   if (k === 'income' || k === 'expense') {
     title = k === 'income' ? 'Daromad qo‘shish' : 'Xarajat qo‘shish';
@@ -389,7 +520,14 @@ function openModal(k){
       <label>Nomi<input class="field" id="fName" maxlength="80" placeholder="${k === 'income' ? 'Masalan, Ish haqi' : 'Masalan, Korzinka'}" required></label>
       <label>Summa (so‘m)<input class="field" id="fAmount" inputmode="numeric" placeholder="500 000" required></label>
       <label>Kategoriya<select class="field" id="fCategory">${CATS[k].map(c => `<option>${c}</option>`).join('')}</select></label>
-      <label>Sana<input class="field" id="fDate" type="date" value="${today()}" max="${today()}"></label>`;
+      <label>Sana<input class="field" id="fDate" type="date" value="${today()}" max="${today()}"></label>
+      ${state.projects.length ? `<label>Loyiha<select class="field" id="fProject">${projectOptions(opts.project != null ? opts.project : null)}</select></label>` : ''}`;
+  } else if (k === 'project') {
+    const ed = opts.edit != null ? projectById(opts.edit) : null;
+    title = ed ? 'Loyihani tahrirlash' : 'Yangi ish boshlash'; save = ed ? 'Saqlash' : 'Boshlash';
+    fields = `<label>Loyiha / ish nomi<input class="field" id="fName" maxlength="80" placeholder="Masalan: Do‘kon, To‘y buyurtmasi, Sex" value="${ed ? esc(ed.name) : ''}" required></label>
+      <label>Boshlangan sana<input class="field" id="fDate" type="date" value="${ed ? esc(ed.start_date) : today()}"></label>
+      <label>Izoh (ixtiyoriy)<input class="field" id="fNote" maxlength="300" value="${ed ? esc(ed.note || '') : ''}" placeholder="Qisqa tavsif"></label>`;
   } else if (k === 'debt') {
     title = 'Qarz qo‘shish';
     fields = `<label>Shaxs nomi<input class="field" id="fName" maxlength="80" placeholder="Ism yoki izoh" required></label>
@@ -420,6 +558,7 @@ function openModal(k){
       <label>Belgi (emoji)<input class="field" id="fIcon" maxlength="4" value="✦"></label>`;
   }
   $('modalTitle').textContent = title; $('modalSave').textContent = save; $('modalFields').innerHTML = fields;
+  if (!$('modalBack').classList.contains('show')) history.pushState({ ...(history.state || {}), modal: true }, '', location.href);
   $('modalBack').classList.add('show');
   const amt = $('fAmount');
   if (amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, ''); amt.value = d ? fmtNum(+d) : ''; });
@@ -427,7 +566,12 @@ function openModal(k){
   if (ft) ft.addEventListener('change', () => { kind = ft.value; $('fCategory').innerHTML = CATS[kind].map(c => `<option>${c}</option>`).join(''); $('modalTitle').textContent = kind === 'income' ? 'Daromad qo‘shish' : 'Xarajat qo‘shish'; });
   setTimeout(() => { const f = $('modalFields').querySelector('input'); if (f) f.focus(); }, 60);
 }
-function closeModal(){ $('modalBack').classList.remove('show'); }
+function closeModal(then){
+  if (!$('modalBack').classList.contains('show')) { if (then) then(); return; }
+  $('modalBack').classList.remove('show');
+  if (history.state && history.state.modal) { closingModal = true; afterModalClose = then || null; history.back(); }
+  else if (then) then();
+}
 $('modalBack').addEventListener('click', e => { if (e.target.id === 'modalBack') closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 $('modalForm').addEventListener('submit', e => { e.preventDefault(); saveModal(); });
@@ -441,26 +585,41 @@ async function saveModal(){
       const name = v('fName'), amount = +v('fAmount').replace(/\D/g, '');
       if (!name || !amount || amount < 1) { err('Nomi va musbat summani kiriting.'); btn.disabled = false; return; }
       if (kind === 'debt') await Data.addDebt({ name, amount, direction: v('fDirection'), date: v('fDate') });
-      else await Data.addTx({ name, amount, type: kind, category: v('fCategory'), date: v('fDate') || today() });
+      else await Data.addTx({ name, amount, type: kind, category: v('fCategory'), date: v('fDate') || today(), project_id: v('fProject') ? Number(v('fProject')) : null });
       closeModal(); render(); toast('Ma’lumot saqlandi');
+    } else if (kind === 'project') {
+      const name = v('fName');
+      if (!name) { err('Loyiha nomini kiriting.'); btn.disabled = false; return; }
+      const data = { name, start_date: v('fDate') || today(), note: v('fNote') };
+      if (modalOpts.edit != null) {
+        const old = projectById(modalOpts.edit);
+        await Data.updateProject({ id: modalOpts.edit, ...data, status: old ? old.status : 'active' });
+        closeModal(() => { render(); showPage('project'); }); toast('Loyiha saqlandi');
+      } else {
+        const item = await Data.addProject(data);
+        closeModal(() => { render(); go('project', { project: item.id }); }); toast('Ish boshlandi: ' + item.name);
+      }
     } else if (kind === 'login' || kind === 'register') {
       const reg = kind === 'register';
-      const localTx = LS.get('finora_tx', []), localDebts = LS.get('finora_debts', []);
+      const localTx = LS.get('finora_tx', []), localDebts = LS.get('finora_debts', []), localPj = LS.get('finora_projects', []);
       const r = await api('/api/auth', { body: { action: reg ? 'register' : 'login', login: v('fLogin'), password: $('fPass').value, name: v('fName') } });
       state.token = r.token; state.user = r.user; LS.set('finora_token', r.token); LS.set('finora_user', r.user);
-      closeModal();
-      const n = localTx.length + localDebts.length;
+      await new Promise(res => closeModal(res));
+      const n = localTx.length + localDebts.length + localPj.length;
       if (n && window.confirm('Bu qurilmada ' + n + ' ta yozuv bor. Ularni hisobingizga ko‘chiraymi?')) {
-        if (localTx.length) await api('/api/tx', { body: { action: 'import', items: localTx.slice().reverse().map(t => ({ ...t, category: t.category || 'Umumiy' })) } });
+        // Avval loyihalar ko'chiriladi, keyin tranzaksiyalar yangi loyiha raqamlari bilan bog'lanadi.
+        let map = {};
+        if (localPj.length) map = (await api('/api/projects', { body: { action: 'import', items: localPj } })).map || {};
+        if (localTx.length) await api('/api/tx', { body: { action: 'import', items: localTx.slice().reverse().map(t => ({ ...t, category: t.category || 'Umumiy', project_id: t.project_id != null ? map[String(t.project_id)] || null : null })) } });
         if (localDebts.length) await api('/api/debts', { body: { action: 'import', items: localDebts.slice().reverse() } });
-        LS.del('finora_tx'); LS.del('finora_debts');
+        LS.del('finora_tx'); LS.del('finora_debts'); LS.del('finora_projects');
         toast(n + ' ta yozuv hisobingizga ko‘chirildi');
       } else toast('Xush kelibsiz, ' + r.user.name + '!');
       await Data.load(); render();
     } else if (kind === 'admin') {
       const r = await api('/api/admin', { body: { action: 'login', login: v('fLogin'), password: $('fPass').value } });
       state.adminToken = r.token; try { sessionStorage.setItem('finora_admin', r.token); } catch {}
-      closeModal(); renderIdentity(); toast('Super admin rejimi yoqildi'); go('admin');
+      renderIdentity(); toast('Super admin rejimi yoqildi'); closeModal(() => go('admin'));
     } else if (kind === 'password') {
       await api('/api/auth', { body: { action: 'password', old: $('fOld').value, password: $('fPass').value } });
       closeModal(); toast('Parol almashtirildi');
@@ -487,10 +646,11 @@ async function doLogout(){ logout(); await Data.load(); render(); }
 function adminLogout(silent){
   state.adminToken = ''; try { sessionStorage.removeItem('finora_admin'); } catch {}
   renderIdentity(); if (!silent) toast('Admin rejimidan chiqildi');
-  if ($('admin').classList.contains('active')) go('home');
+  if (state.page === 'admin') go('home');
   renderNews();
 }
 $('authBtn').onclick = () => { if (cloud()) go('settings'); else openModal('login'); };
+$('pbMain').onclick = () => { if (cloud()) openModal('password'); else openModal('login'); };
 $('roleBtn').onclick = () => { if (isAdmin()) adminLogout(); else openModal('admin'); };
 
 async function saveProfile(){
@@ -514,8 +674,17 @@ function renderIdentity(){
   $('avatar').textContent = (name.trim()[0] || 'M');
   $('profileNameText').textContent = name;
   $('roleText').textContent = isAdmin() ? 'Super admin' : cloud() ? '@' + state.user.login : 'Mehmon rejimi';
-  $('authBtn').textContent = cloud() ? '👤 ' + state.user.login : '👤 Kirish';
-  $('roleBtn').textContent = isAdmin() ? '♛ Chiqish' : '♛ Admin';
+  $('authLbl').textContent = cloud() ? state.user.login : 'Kirish';
+  $('roleLbl').textContent = isAdmin() ? 'Chiqish' : 'Admin';
+  $('authBtn').title = cloud() ? 'Hisob: @' + state.user.login : 'Hisobga kirish';
+  $('roleBtn').title = isAdmin() ? 'Admin rejimidan chiqish' : 'Super admin';
+  $('roleBtn').classList.toggle('on', isAdmin());
+  // Sozlamalardagi profil paneli
+  $('pbAvatar').textContent = (name.trim()[0] || 'M');
+  $('pbName').textContent = name;
+  $('pbSub').textContent = cloud() ? '@' + state.user.login + ' • parolni almashtirish' : 'Mehmon • hisobga kirish';
+  const fresh = state.news.filter(n => n.created_at && (Date.now() - new Date(n.created_at).getTime()) < 7 * 864e5).length;
+  $('pbBadge').textContent = fresh; $('pbBadge').classList.toggle('on', fresh > 0);
   $('adminNav').style.display = isAdmin() ? 'flex' : 'none';
   $('addNewsBtn').style.display = isAdmin() ? 'inline-flex' : 'none';
   $('welcomeTitle').textContent = cloud() ? 'Xush kelibsiz, ' + state.user.name + '! 👋' : 'Xush kelibsiz! 👋';
@@ -579,7 +748,8 @@ function render(){
 
   const q = ($('searchTx').value || '').toLowerCase(), f = $('filterTx').value || 'all';
   const filtered = tx.filter(x => (f === 'all' || x.type === f) && (String(x.name).toLowerCase().includes(q) || String(x.category).toLowerCase().includes(q)));
-  $('txTable').innerHTML = filtered.map(x => `<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.category)}</td><td>${esc(x.date)}</td><td><span class="tag ${x.type === 'expense' ? 'red' : ''}">${x.type === 'income' ? 'Daromad' : 'Xarajat'}</span></td><td class="${x.type === 'income' ? 'positive' : 'negative'}">${money(x.amount)}</td><td><button class="ghost" onclick="removeTx(${Number(x.id)})" aria-label="O‘chirish">✕</button></td></tr>`).join('');
+  $('txCards').innerHTML = filtered.map(x => txRow(x, true)).join('');
+  $('txTable').innerHTML = filtered.map(x => `<tr><td><strong>${esc(x.name)}</strong>${x.project_id && projectById(x.project_id) ? `<br><small class="muted">▸ ${esc(projectById(x.project_id).name)}</small>` : ''}</td><td>${esc(x.category)}</td><td>${esc(x.date)}</td><td><span class="tag ${x.type === 'expense' ? 'red' : ''}">${x.type === 'income' ? 'Daromad' : 'Xarajat'}</span></td><td class="${x.type === 'income' ? 'positive' : 'negative'}">${money(x.amount)}</td><td><button class="ghost" onclick="removeTx(${Number(x.id)})" aria-label="O‘chirish">✕</button></td></tr>`).join('');
   $('txEmpty').style.display = filtered.length ? 'none' : 'block';
   $('txEmpty').textContent = tx.length ? 'Qidiruv bo‘yicha hech narsa topilmadi.' : 'Hozircha yozuvlar yo‘q. Birinchi tranzaksiyani qo‘shing.';
 
@@ -597,7 +767,52 @@ function render(){
   $('reportSummary').textContent = tx.length ? `Jami ${tx.length} ta tranzaksiya qayd etilgan. Daromad ${money(inc)}, xarajat ${money(exp)}. ${net >= 0 ? 'Balansingiz ijobiy.' : 'Xarajatlar daromaddan yuqori.'}${top ? ` Eng ko‘p xarajat: ${top[0]} (${Math.round(top[1] / exp * 100)}%).` : ''}` : 'Ma’lumotlar qo‘shilgach, tahlil shu yerda ko‘rinadi.';
   $('catList').innerHTML = cats.map(([c, a]) => `<div class="item"><div class="itemleft"><span class="itemicon">↘</span><div><strong>${esc(c)}</strong><small>${Math.round(a / exp * 100)}% xarajatlar</small></div></div><b class="negative">${money(a)}</b></div>`).join('');
 
+  renderProjects();
+  if (state.page === 'project') renderProject();
   renderChart(); renderIdentity();
+}
+
+/* ---------- loyihalar ---------- */
+function projectById(id){ return state.projects.find(p => p.id === id) || null; }
+function projectStats(id){
+  let inc = 0, exp = 0, n = 0;
+  for (const t of state.tx) if (t.project_id === id) { n++; if (t.type === 'income') inc += t.amount; else exp += t.amount; }
+  return { inc, exp, net: inc - exp, n };
+}
+function txRow(x, withDel){
+  const pj = x.project_id ? projectById(x.project_id) : null;
+  return `<div class="item"><div class="itemleft"><span class="itemicon">${x.type === 'income' ? '↗' : '↘'}</span><div style="min-width:0"><strong>${esc(x.name)}</strong><small>${esc(x.category)} • ${esc(x.date)}${pj ? ' • ' + esc(pj.name) : ''}</small></div></div><div style="display:flex;align-items:center;gap:6px;flex:0 0 auto"><b class="${x.type === 'income' ? 'positive' : 'negative'}">${x.type === 'income' ? '+' : '−'}${money(x.amount)}</b>${withDel ? `<button class="ghost" style="padding:6px 9px" onclick="removeTx(${Number(x.id)})" aria-label="O‘chirish">✕</button>` : ''}</div></div>`;
+}
+function renderProjects(){
+  const list = state.projects.slice().sort((a, b) => (a.status === b.status ? 0 : a.status === 'done' ? 1 : -1));
+  $('projectList').innerHTML = list.length ? list.map((p, i) => {
+    const st = projectStats(p.id);
+    return `<div class="item pjitem${p.status === 'done' ? ' done' : ''}" role="button" tabindex="0" onclick="go('project', {project: ${Number(p.id)}})"><div class="itemleft"><span class="pjnum">${i + 1}</span><div><strong>${esc(p.name)}</strong><small>${p.status === 'done' ? 'Tugatilgan' : 'Boshlangan'}: ${esc(p.start_date)} • ${st.n} ta amal</small></div></div><b class="${st.net >= 0 ? 'positive' : 'negative'}">${st.net >= 0 ? '+' : '−'}${money(Math.abs(st.net))}</b></div>`;
+  }).join('') : '<div class="empty" style="padding:18px">Hali loyiha yo‘q. <b>“Ish boshlash”</b> tugmasini bosing, nomini yozing va daromad-xarajatlarini shu loyihaga yozib boring.</div>';
+}
+function renderProject(){
+  const p = projectById(state.currentProject); if (!p) return;
+  const st = projectStats(p.id);
+  $('pageTitle').textContent = p.name;
+  $('pjTitle').textContent = p.name;
+  $('pjMeta').textContent = (p.status === 'done' ? 'Tugatilgan' : 'Faol') + ' • boshlangan: ' + p.start_date + (p.note ? ' • ' + p.note : '');
+  $('pjIncome').textContent = money(st.inc); $('pjExpense').textContent = money(st.exp);
+  $('pjNet').textContent = money(st.net); $('pjNet').style.color = st.net < 0 ? 'var(--red)' : 'var(--green)';
+  $('pjCount').textContent = st.n;
+  const rows = state.tx.filter(t => t.project_id === p.id);
+  $('pjList').innerHTML = rows.length ? rows.map(x => txRow(x, true)).join('') : '<div class="empty">Bu loyihada hali amal yo‘q. Yuqoridagi “Daromad” yoki “Xarajat” tugmasini bosing.</div>';
+  $('pjToggle').textContent = p.status === 'done' ? 'Qayta faollashtirish' : 'Tugatildi deb belgilash';
+}
+async function toggleProject(){
+  const p = projectById(state.currentProject); if (!p) return;
+  try { await Data.updateProject({ id: p.id, name: p.name, note: p.note || '', start_date: p.start_date, status: p.status === 'done' ? 'active' : 'done' }); render(); toast(p.status === 'done' ? 'Loyiha qayta faollashtirildi' : 'Loyiha tugatildi'); }
+  catch (e) { toast(e.message); }
+}
+async function deleteProject(){
+  const p = projectById(state.currentProject); if (!p) return;
+  if (!window.confirm('“' + p.name + '” loyihasi o‘chirilsinmi? Uning amallari o‘chmaydi, faqat loyihasiz bo‘lib qoladi.')) return;
+  try { await Data.removeProject(p.id); toast('Loyiha o‘chirildi'); go('home'); render(); }
+  catch (e) { toast(e.message); }
 }
 
 function renderNews(){
@@ -672,7 +887,11 @@ render();
   await Promise.all([Data.load(), Data.loadNews()]);
   if (state.currency === 'USD') await loadUsd();
   render(); renderNews();
-  if (location.hash === '#admin') go('admin');
+  const start = (location.hash || '').slice(1);
+  history.replaceState({ page: 'home', depth: 0 }, '', location.pathname);
+  showPage('home');
+  if (start === 'admin') go('admin');
+  else if (start && TITLES[start] && start !== 'project') go(start);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 })();
 
