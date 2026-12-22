@@ -26,6 +26,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -52,6 +53,9 @@ public class MainActivity extends Activity {
     private WebView web;
     private ProgressBar progress;
     private LinearLayout errorView;
+    private FrameLayout splash;
+    private long splashStart;
+    private boolean splashGone;
     private ValueCallback<Uri[]> fileCallback;
     private String siteHost;
 
@@ -77,6 +81,13 @@ public class MainActivity extends Activity {
         root.addView(errorView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
+        splash = buildSplash();
+        root.addView(splash, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        splashStart = System.currentTimeMillis();
+        // Sahifa juda uzoq yuklansa ham ochilish ekrani 8 soniyadan keyin yopiladi.
+        root.postDelayed(this::hideSplash, 8000);
+
         setContentView(root);
 
         WebSettings s = web.getSettings();
@@ -98,6 +109,8 @@ public class MainActivity extends Activity {
                 downloadUrl(url, userAgent, contentDisposition, mimeType));
 
         if (savedInstanceState != null && web.restoreState(savedInstanceState) != null) {
+            splash.setVisibility(View.GONE);
+            splashGone = true;
             return;
         }
         web.loadUrl(BuildConfig.SITE_URL);
@@ -214,6 +227,69 @@ public class MainActivity extends Activity {
         return box;
     }
 
+    /** Ochilish ekrani: FINORA logotipi, nomi va shiori. Tizim ekranidagi logotip bilan bir joyda turadi. */
+    private FrameLayout buildSplash() {
+        FrameLayout box = new FrameLayout(this);
+        box.setBackgroundColor(BG);
+        box.setClickable(true);
+
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.splash_logo);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        box.addView(logo, new FrameLayout.LayoutParams(dp(140), dp(140), Gravity.CENTER));
+
+        LinearLayout text = new LinearLayout(this);
+        text.setOrientation(LinearLayout.VERTICAL);
+        text.setGravity(Gravity.CENTER_HORIZONTAL);
+
+        TextView name = new TextView(this);
+        name.setText("FINORA");
+        name.setTextColor(0xFFF4F6F6);
+        name.setTextSize(28);
+        name.setLetterSpacing(0.12f);
+        name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        name.setGravity(Gravity.CENTER);
+        text.addView(name);
+
+        TextView sub = new TextView(this);
+        sub.setText("Shaxsiy moliya boshqaruvi");
+        sub.setTextColor(0xFFA5ADB1);
+        sub.setTextSize(14);
+        sub.setGravity(Gravity.CENTER);
+        sub.setPadding(0, dp(4), 0, 0);
+        text.addView(sub);
+
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER_HORIZONTAL | Gravity.CENTER_VERTICAL);
+        lp.topMargin = dp(250);
+        box.addView(text, lp);
+
+        ProgressBar spin = new ProgressBar(this);
+        spin.setIndeterminate(true);
+        if (Build.VERSION.SDK_INT >= 21) {
+            spin.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(GREEN));
+        }
+        FrameLayout.LayoutParams sp = new FrameLayout.LayoutParams(dp(28), dp(28),
+                Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
+        sp.bottomMargin = dp(64);
+        box.addView(spin, sp);
+
+        text.setAlpha(0f);
+        text.animate().alpha(1f).setDuration(450).setStartDelay(150).start();
+        return box;
+    }
+
+    /** Sahifa tayyor bo'lgach ochilish ekrani silliq yo'qoladi (kamida ~1 soniya ko'rinadi). */
+    private void hideSplash() {
+        if (splashGone || splash == null) return;
+        long wait = 1100 - (System.currentTimeMillis() - splashStart);
+        if (wait > 0) { splash.postDelayed(this::hideSplash, wait); return; }
+        splashGone = true;
+        splash.animate().alpha(0f).setDuration(350)
+                .withEndAction(() -> splash.setVisibility(View.GONE)).start();
+    }
+
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
@@ -249,6 +325,7 @@ public class MainActivity extends Activity {
         @Override
         public void onPageFinished(WebView view, String url) {
             progress.setVisibility(View.GONE);
+            if (url != null && !url.startsWith("about:")) hideSplash();
         }
 
         @Override
@@ -256,6 +333,7 @@ public class MainActivity extends Activity {
             if (request.isForMainFrame()) {
                 view.loadUrl("about:blank");
                 errorView.setVisibility(View.VISIBLE);
+                hideSplash();
             }
         }
     }
