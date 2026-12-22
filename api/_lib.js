@@ -51,6 +51,17 @@ async function initSchema(sql) {
     date DATE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`;
+  // Loyihalar (ishlar): do'kon, buyurtma, ishlab chiqarish va h.k. Tranzaksiya loyihaga bog'lanishi mumkin.
+  await sql`CREATE TABLE IF NOT EXISTS projects (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    start_date DATE NOT NULL DEFAULT current_date,
+    status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','done')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  await sql`ALTER TABLE transactions ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES projects(id) ON DELETE SET NULL`;
   // Yangiliklar jadvali birinchi marta yaratilganda 3 ta boshlang'ich maqola qo'shiladi.
   const [{ exists }] = await sql`SELECT to_regclass('public.news') IS NOT NULL AS exists`;
   if (!exists) {

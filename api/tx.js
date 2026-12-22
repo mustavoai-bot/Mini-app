@@ -15,13 +15,21 @@ function clean(t) {
     name: L.str(t.name, 80),
     category: L.str(t.category, 40) || 'Umumiy',
     note: L.str(t.note, 200),
+    project_id: t.project_id ? Number(t.project_id) || null : null,
   };
+}
+
+// Loyiha shu foydalanuvchiga tegishli ekanini tekshiradi; aks holda loyihasiz saqlanadi.
+async function ownProject(sql, uid, pid) {
+  if (!pid) return null;
+  const rows = await sql`SELECT id FROM projects WHERE id = ${pid} AND user_id = ${uid}`;
+  return rows.length ? pid : null;
 }
 
 function out(r) {
   return {
     id: r.id, type: r.type, amount: Number(r.amount), name: r.name || r.note || r.category,
-    category: r.category, note: r.note, date: L.dateStr(r.date),
+    category: r.category, note: r.note, date: L.dateStr(r.date), project_id: r.project_id || null,
   };
 }
 
@@ -39,15 +47,17 @@ module.exports = L.handler(async (req) => {
     if (b.action === 'import') {
       const items = Array.isArray(b.items) ? b.items.slice(0, 2000).map(clean) : [];
       for (const t of items) {
-        await sql`INSERT INTO transactions (user_id, type, amount, name, category, date, note)
-                  VALUES (${u.id}, ${t.type}, ${t.amount}, ${t.name}, ${t.category}, ${t.date}, ${t.note})`;
+        const pid = await ownProject(sql, u.id, t.project_id);
+        await sql`INSERT INTO transactions (user_id, type, amount, name, category, date, note, project_id)
+                  VALUES (${u.id}, ${t.type}, ${t.amount}, ${t.name}, ${t.category}, ${t.date}, ${t.note}, ${pid})`;
       }
       return { imported: items.length };
     }
     const t = clean(b);
     if (!t.name) throw L.httpError(400, 'Nomini kiriting.');
-    const rows = await sql`INSERT INTO transactions (user_id, type, amount, name, category, date, note)
-                           VALUES (${u.id}, ${t.type}, ${t.amount}, ${t.name}, ${t.category}, ${t.date}, ${t.note}) RETURNING *`;
+    const pid = await ownProject(sql, u.id, t.project_id);
+    const rows = await sql`INSERT INTO transactions (user_id, type, amount, name, category, date, note, project_id)
+                           VALUES (${u.id}, ${t.type}, ${t.amount}, ${t.name}, ${t.category}, ${t.date}, ${t.note}, ${pid}) RETURNING *`;
     return { item: out(rows[0]) };
   }
 
