@@ -3,334 +3,378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1113">
+<meta name="theme-color" content="#0e1011">
 <meta name="description" content="FINORA: daromad, xarajat va qarzlaringizni bitta joyda boshqaring.">
 <title>Finora — Shaxsiy moliya boshqaruvi</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#07100c;--panel:#101c15;--panel2:#14231a;--line:#26382c;--green:#69d28a;--green2:#2c9c58;--text:#f2f7f3;--muted:#9aaba0;--red:#ff7777;--gold:#e8c46b;--shadow:0 18px 50px #0005}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173522 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{padding:24px 16px;border-right:1px solid var(--line);background:#09130d;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px;font-weight:850;font-size:22px;letter-spacing:-.7px}.brandmark{height:38px;width:38px;border-radius:13px;background:linear-gradient(135deg,#7be49b,#23864a);display:grid;place-items:center;color:#06210f;font-weight:900}.navlabel{color:#718278;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;padding:12px 12px 8px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#a8b7ad;text-align:left;padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#173222;color:var(--green)}.nav .ico{width:22px;text-align:center;font-size:17px}.sidebottom{position:absolute;bottom:20px;left:16px;right:16px}.profile{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px}.avatar{width:36px;height:36px;border-radius:50%;background:#225a36;color:#a5f2b8;display:grid;place-items:center;font-weight:800}.profile small{display:block;color:var(--muted);font-size:11px}.main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#09130dc9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.topbar h1{font-size:20px;margin:0}.topactions{display:flex;align-items:center;gap:10px}.pill,.ghost{border:1px solid var(--line);background:#101b14;color:#cbd8ce;border-radius:12px;padding:9px 13px}.content{padding:28px 32px 50px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.welcome h2{margin:0 0 5px;font-size:25px}.muted{color:var(--muted)}.green{color:var(--green)}.status{font-size:12px;color:var(--green);background:#163321;border:1px solid #28553a;border-radius:30px;padding:6px 10px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.card{background:linear-gradient(145deg,#14231a,#0e1912);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:#aab8ae;font-size:13px}.staticon{height:38px;width:38px;border-radius:13px;background:#173d26;color:var(--green);display:grid;place-items:center;font-size:18px}.amount{font-size:28px;font-weight:800;letter-spacing:-1px;margin:12px 0 3px}.hint{font-size:12px;color:var(--muted)}.columns{grid-template-columns:1.45fr 1fr;align-items:start}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.sectionhead h3{margin:0;font-size:17px}.btn{background:linear-gradient(135deg,#78e39a,#39a964);color:#06210f;font-weight:800;padding:10px 15px;border-radius:12px}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#1b3022;color:#b8f4c7;border:1px solid #31563b}.btn.danger{background:#472323;color:#ffaaaa;border:1px solid #693737}.tabs{display:flex;gap:5px;background:#0a140e;padding:5px;border:1px solid var(--line);border-radius:13px}.tabs button{background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px}.tabs button.active{background:#1b3a26;color:var(--green)}.chart{height:210px;display:flex;align-items:end;gap:12px;padding:20px 5px 0}.barwrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:min(34px,75%);min-height:5px;background:linear-gradient(#7be49b,#278c4c);border-radius:8px 8px 3px 3px}.bar.exp{background:linear-gradient(#ff9999,#a63f3f)}.barwrap small{color:var(--muted);font-size:11px}.legend{display:flex;gap:18px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--green)}.dot.red{background:var(--red)}.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#0c1710;border:1px solid #1f3025;border-radius:13px}.itemleft{display:flex;align-items:center;gap:11px;min-width:0}.itemicon{height:38px;width:38px;display:grid;place-items:center;border-radius:12px;background:#1b3523}.item strong{display:block}.item small{color:var(--muted)}.positive{color:var(--green);font-weight:750}.negative{color:var(--red);font-weight:750}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.field{background:#09130d;border:1px solid var(--line);color:var(--text);padding:11px 13px;border-radius:11px;outline:none;min-width:0}.field:focus{border-color:#55b875}.search{flex:1;min-width:180px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:620px}.table th,.table td{text-align:left;padding:13px 12px;border-bottom:1px solid #25352a}.table th{font-size:12px;color:var(--muted);font-weight:600}.table td{font-size:13px}.tag{padding:4px 8px;border-radius:20px;font-size:11px;background:#173622;color:#9be5ad}.tag.red{background:#402222;color:#ffaaaa}.empty{text-align:center;padding:35px;color:var(--muted)}.newsgrid{grid-template-columns:repeat(3,1fr)}.news{overflow:hidden;padding:0}.newsvisual{height:125px;background:linear-gradient(135deg,#1b6339,#102318);display:grid;place-items:center;font-size:38px}.newsbody{padding:17px}.newsbody h4{margin:7px 0}.newsbody p{color:var(--muted);font-size:13px}.newsbody small{color:var(--green)}.adminbox{border:1px solid #68552a;background:linear-gradient(135deg,#2c2514,#151c13)}.adminbox .staticon{background:#443719;color:var(--gold)}.notice{padding:13px 15px;border-radius:12px;background:#172b1d;border:1px solid #31563b;color:#c4e9ce;font-size:13px;margin-bottom:18px}.modalback{display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(480px,100%);background:#101d15;border:1px solid #36503c;border-radius:20px;padding:22px;box-shadow:0 30px 80px #000b}.modal h3{margin:0 0 16px}.formgrid{display:grid;gap:12px}.formgrid label{display:grid;gap:6px;color:var(--muted);font-size:12px}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.toast{position:fixed;right:22px;bottom:22px;background:#1b3b26;border:1px solid #3e8052;color:#d5f9df;padding:12px 16px;border-radius:12px;display:none;z-index:30}.mobilemenu{display:none}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.newsgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.app{display:block}.sidebar{position:fixed;z-index:15;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line)}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{display:grid;justify-items:center;gap:2px;padding:7px 5px;font-size:10px;flex:1;text-align:center}.nav .ico{font-size:18px}.topbar{height:62px;padding:0 16px}.topbar h1{font-size:17px}.content{padding:20px 14px 100px}.welcome h2{font-size:21px}.stats{gap:10px}.card{padding:15px;border-radius:16px}.amount{font-size:23px}.newsgrid{grid-template-columns:1fr}.topactions .hide-mobile{display:none}.sectionhead{align-items:flex-start;flex-wrap:wrap}.chart{gap:6px}.barwrap small{font-size:9px}}
-
-/* FINORA visual refresh — based on the user's four mobile references */
-:root{--bg:#0d1113;--panel:#191e21;--panel2:#202629;--line:#30383c;--green:#8ce8ca;--green2:#62d9b4;--text:#f4f6f6;--muted:#a5adb1;--red:#f29a9a;--gold:#e8c46b;--shadow:0 8px 24px #0002}
-body{background:var(--bg);background-image:none;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.sidebar{background:#111619;border-color:#2a3236}
-.brandmark{background:var(--green);color:#101719;border-radius:11px}
-.nav button{border-radius:12px;color:#b8c0c4}
-.nav button:hover,.nav button.active{background:#1b2427;color:var(--green)}
-.topbar{background:#101518;border-color:#293135}
-.pill,.ghost,.field{background:#1a2023;border-color:#343c40;color:#eef2f2}
-.content{max-width:1380px}
-.card{background:#191e21;border:1px solid #30383c;border-radius:19px;box-shadow:none}
-.stathead{color:#c0c7ca}.staticon{background:#263238;color:var(--green);border-radius:12px}
-.amount{letter-spacing:-.6px}.hint,.muted{color:#a6afb3}
-.status,.tag{background:#1d3a34;border-color:#315e51;color:var(--green)}
-.btn{background:var(--green);color:#10201c;border-radius:12px;box-shadow:none}
-.btn.secondary{background:#222a2e;border:1px solid #3a4449;color:var(--green)}
-.tabs{background:#1a2023;border-color:#343c40;border-radius:14px;padding:3px;gap:3px}
-.tabs button{border-radius:11px;color:#c1c8cb}
-.tabs button.active{background:var(--green);color:#10201c;font-weight:750}
-.item{background:transparent;border:0;border-bottom:1px solid #343b3f;border-radius:0;padding:12px 2px}
-.item:last-child{border-bottom:0}
-.itemicon{background:#2b3338;color:#f0f4f4;border-radius:11px}
-.field:focus{border-color:var(--green)}
-.table th,.table td{border-color:#343c40}
-.tag.red{background:#3a282b;color:#f3a0a0}
-.newsvisual{background:linear-gradient(135deg,#304a43,#20292c)}
-.adminbox{background:#201f1a;border-color:#5d5030}
-.notice{background:#1b2927;border-color:#35534b;color:#c8eee2}
-.modal{background:#191f22;border-color:#3b4549}
-.toast{background:#1e3a33;border-color:#477e6d;color:#e1fff3}
-.profile{border-color:#343c40}
-/* The mobile layout follows the supplied app screenshots: compact header and fixed five-item dock. */
-@media(max-width:720px){
- .app{display:block;min-height:100vh}
- .sidebar{position:fixed;z-index:15;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:5px 8px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #30383c;background:#111619}
- .brand,.navlabel,.sidebottom{display:none}
- .nav{display:flex;justify-content:space-around;gap:2px}
- .nav button{display:grid;justify-items:center;align-content:center;gap:1px;padding:7px 3px 5px;font-size:10px;line-height:1.2;flex:1;text-align:center;border-radius:9px;background:transparent;color:#aeb7bb}
- .nav button.active{background:transparent;color:var(--green)}
- .nav .ico{width:auto;font-size:21px;line-height:1.15}
- .nav button[data-page="news"]{display:none}
- .topbar{height:72px;padding:0 17px;background:#0d1113;border-bottom:0;position:relative}
- .topbar h1{font-size:22px;font-weight:800;display:flex;align-items:center;gap:13px}
- .topbar h1:before{content:"▱";display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--green);color:#10201c;font-size:25px;font-weight:900}
- .topactions{gap:6px}.topactions .pill,.topactions .hide-mobile{display:none}
- .topactions .ghost{padding:8px 10px;border-radius:12px}
- .content{padding:10px 14px 105px;max-width:none}
- .welcome{margin:0 3px 18px;align-items:flex-start;flex-direction:column;gap:8px}
- .welcome h2{font-size:20px;margin:0 0 2px}
- .welcome .status{font-size:11px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
- .card{padding:15px;border-radius:17px}
- .amount{font-size:23px;margin:8px 0 2px;overflow-wrap:anywhere}
- .stathead{font-size:12px;gap:6px}.staticon{width:33px;height:33px;font-size:16px}
- .hint{font-size:11px}
- .columns{grid-template-columns:1fr;gap:12px}
- .sectionhead{align-items:center;flex-wrap:wrap;margin-bottom:13px}
- .sectionhead h3{font-size:17px}
- .sectionhead h2{font-size:21px!important}
- .btn{padding:10px 13px;font-size:13px}
- .tabs{width:100%;justify-content:stretch}.tabs button{flex:1;padding:9px 7px;font-size:13px}
- .toolbar{gap:8px}.field{font-size:14px;padding:11px 12px;border-radius:12px}
- .search{min-width:120px}
- .item{gap:8px;padding:11px 0}
- .itemicon{height:38px;width:38px;flex:0 0 38px}
- .item strong{font-size:14px}.item small{font-size:12px}
- .item b{font-size:13px;text-align:right}
- .table{min-width:560px}
- .table th,.table td{padding:10px 8px}
- .chart{height:175px;padding-top:14px;gap:6px}
- .bar{width:min(24px,75%)}
- .newsgrid{grid-template-columns:1fr}
- .newsvisual{height:100px}
- .notice{font-size:12px}
- .modal{padding:18px;border-radius:18px}
- .modalback{align-items:flex-end;padding:10px}
- .modal{width:100%;max-width:520px;margin-bottom:10px}
- .toast{left:14px;right:14px;bottom:82px;text-align:center}
+/* FINORA 2.0 — yangi dizayn (qorong'i va yorug' mavzu) */
+:root{
+  --bg:#0e1011;--card:#17191b;--card2:#202326;--line:#2a2e31;--line2:#33383b;
+  --text:#f3f5f5;--muted:#9aa1a6;--soft:#c9ced1;
+  --accent:#8ee6c4;--on-accent:#0d201a;--pos:#8ee6c4;--neg:#f2a39a;--gold:#e8c46b;
+  --avatar:#3a3e42;--shadow:none;--sheet:#1a1d1f;
+  --r:20px;--r-sm:14px;--nav-h:72px;--maxw:640px;
 }
-@media(min-width:721px){.topbar h1:before{content:"F";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:10px;background:var(--green);color:#10201c;font-weight:900}}
-
-
-/* FINORA 3D motion layer — preserves the original layout and features */
-:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
-body{overflow-x:hidden;isolation:isolate}
-body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.22;transform:translateZ(0)}
-body:before{width:360px;height:360px;right:-150px;top:12%;background:radial-gradient(circle,#8ce8ca 0,transparent 68%);animation:finoraFloat 13s ease-in-out infinite}
-body:after{width:300px;height:300px;left:-150px;bottom:8%;background:radial-gradient(circle,#547f78 0,transparent 70%);animation:finoraFloat 16s ease-in-out infinite reverse}
-@keyframes finoraFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(18px,-24px,0) scale(1.08)}}
-@keyframes finoraIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes finoraGlow{0%,100%{box-shadow:0 0 0 0 #8ce8ca00}50%{box-shadow:0 0 24px #8ce8ca18}}
-.card{transform:perspective(900px) translateZ(0);transform-style:preserve-3d;transition:transform .38s var(--motion-ease),border-color .3s,box-shadow .35s;will-change:transform}
-.card:hover{border-color:#52776b;box-shadow:0 18px 38px #0003;transform:perspective(900px) translateY(-4px) rotateX(1.2deg)}
-.stathead,.amount,.hint,.staticon{transform:translateZ(12px)}
-.staticon{transition:transform .35s var(--motion-ease),background .3s}
-.card:hover .staticon{transform:translateZ(25px) rotate(-7deg) scale(1.06)}
-.page.active{animation:finoraIn .42s var(--motion-ease) both}
-.btn,.ghost,.pill,.nav button,.tabs button{transition:transform .22s var(--motion-ease),background .25s,border-color .25s,filter .25s}
-.btn:hover,.ghost:hover,.pill:hover{transform:translateY(-2px)}
-.btn:active,.ghost:active{transform:translateY(1px) scale(.98)}
-.brandmark{box-shadow:0 7px 22px #8ce8ca28;animation:finoraGlow 4s ease-in-out infinite}
-.bar{transform-origin:bottom;animation:finoraBar .8s var(--motion-ease) both}
-@keyframes finoraBar{from{transform:scaleY(.12);opacity:.35}to{transform:scaleY(1);opacity:1}}
-.item{transition:background .25s,transform .25s}
-.item:hover{background:#ffffff08;transform:translateX(3px)}
-.modal{animation:finoraIn .24s var(--motion-ease) both}
-.status{animation:finoraGlow 3.8s ease-in-out infinite}
-/* keep interactions calm and usable on touch screens */
-@media(max-width:720px){.card:hover{transform:none;box-shadow:none}.item:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-
-/* --- FINORA: server bilan ishlash uchun qo'shimchalar (asl dizayn saqlangan) --- */
-.topactions .ghost{white-space:nowrap}
-.avatar{text-transform:uppercase}
-.accountrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.adminusers .table{min-width:640px}
-.adminusers td .ghost{padding:6px 10px;font-size:12px}
-.newsbody .ghost{margin-top:6px;font-size:12px;padding:6px 10px}
-.modal .err{color:var(--red);font-size:12px;min-height:16px;margin-top:8px}
-.loading{opacity:.55;pointer-events:none}
-.formgrid textarea.field{min-height:90px;resize:vertical}
-.chart .barwrap small{white-space:nowrap}
-.bar[title]{cursor:default}
-
-/* Yorug' rejim: asl kodda faqat 3 ta rang almashardi va kartalar qorong'i qolib ketardi. */
-body.light{--bg:#eef3f1;--panel:#ffffff;--panel2:#f6f9f8;--line:#d6e0dc;--text:#15201c;--muted:#5f6c68;--green:#1f9d74;--green2:#178062;--red:#c94a4a;--gold:#a8811f}
-body.light:before,body.light:after{opacity:.12}
-body.light .sidebar,body.light .topbar{background:#ffffff;border-color:var(--line)}
-body.light .card{background:#ffffff;border-color:var(--line)}
-body.light .card:hover{border-color:#9fcdbb;box-shadow:0 14px 30px #0b2a2014}
-body.light .pill,body.light .ghost,body.light .field{background:#f6f9f8;border-color:var(--line);color:var(--text)}
-body.light .nav button{color:#4f5d58}
-body.light .nav button:hover,body.light .nav button.active{background:#e3f3ec;color:var(--green2)}
-body.light .stathead{color:#4f5d58}
-body.light .staticon{background:#e3f3ec;color:var(--green2)}
-body.light .hint,body.light .muted{color:var(--muted)}
-body.light .btn{color:#ffffff}
-body.light .btn.secondary{background:#eef6f2;border-color:#c7ded4;color:var(--green2)}
-body.light .tabs{background:#f1f5f4;border-color:var(--line)}
-body.light .tabs button{color:#4f5d58}
-body.light .tabs button.active{background:var(--green);color:#fff}
-body.light .item{border-color:var(--line)}
-body.light .item:hover{background:#0b2a2008}
-body.light .itemicon{background:#e7efec;color:var(--text)}
-body.light .table th,body.light .table td{border-color:var(--line)}
-body.light .tag,body.light .status{background:#e3f3ec;border-color:#bfe0d3;color:#16795a}
-body.light .tag.red{background:#fbe7e7;color:#b23b3b}
-body.light .newsvisual{background:linear-gradient(135deg,#cfe9df,#eef5f2)}
-body.light .adminbox{background:#fbf7ea;border-color:#e6d6a8}
-body.light .adminbox .staticon{background:#f3e8c6;color:#8a6a12}
-body.light .notice{background:#eaf6f1;border-color:#bfe0d3;color:#1f4f40}
-body.light .modal{background:#ffffff;border-color:var(--line)}
-body.light .profile{border-color:var(--line)}
-body.light .avatar{background:#d6efe4;color:#16795a}
-body.light .toast{background:#1f3a33;border-color:#1f3a33;color:#fff}
-body.light .brandmark{color:#fff}
-@media(max-width:720px){body.light .sidebar{background:#ffffff;border-color:var(--line)}body.light .topbar{background:var(--bg)}body.light .nav button.active{background:transparent}}
-@media(min-width:721px){body.light .topbar h1:before{color:#fff}}
-body.light .staticon[style*="402323"]{background:#fbe7e7!important;color:#c94a4a!important}
-
-/* --- 1.5: mobil ko'rinish, loyihalar, profil paneli --- */
-/* Sahifa ekrandan chiqib ketmasligi uchun */
+body.light{
+  --bg:#f2f4f3;--card:#ffffff;--card2:#eef2f0;--line:#e2e7e5;--line2:#d6dcd9;
+  --text:#121516;--muted:#69727a;--soft:#3a4246;
+  --accent:#7fdfba;--on-accent:#0d201a;--pos:#118a5f;--neg:#d4473d;--gold:#a87c12;
+  --avatar:#dfe6e3;--shadow:0 1px 2px #0000000d;--sheet:#ffffff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{max-width:100%;overflow-x:hidden}
-.main,.content,.page,.grid,.card,.columns>*{min-width:0}
-.topbar h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.topactions{flex:0 0 auto}
-.iconbtn{display:inline-flex;align-items:center;gap:6px}
-.mob-only{display:none}
-.quickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.quickgrid .btn{padding:10px 6px;font-size:13px}
-.pjactions{display:flex;gap:8px;flex-wrap:wrap}
-/* Loyihalar ro'yxati */
-.pjitem{cursor:pointer;border-radius:12px}
-.pjnum{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:var(--green);color:#10201c;flex:0 0 34px}
-.pjitem.done .pjnum{background:#2b3338;color:var(--muted)}
-.pjitem .itemleft div{min-width:0}
-.pjitem strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Sozlamalardagi profil paneli */
-.profilebar{display:flex;gap:10px;align-items:center;max-width:700px;margin:0 0 14px}
-.pb-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;color:var(--text);text-align:left}
-.pb-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#225a46;color:#bff5e2;font-weight:800;font-size:18px;flex:0 0 44px;text-transform:uppercase}
-.pb-text{flex:1;min-width:0}
-.pb-text strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pb-text small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pb-chev{color:var(--muted);font-size:22px;line-height:1}
-.pb-bell{position:relative;width:52px;height:52px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:20px;flex:0 0 52px}
-.pb-badge{position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:none;place-items:center;padding:0 4px}
-.pb-badge.on{display:grid}
-/* Balans kartasiga urg'u */
-#home .stats .card:nth-child(3){background:linear-gradient(135deg,#1d3a34,#191e21 70%);border-color:#315e51}
-body.light #home .stats .card:nth-child(3){background:linear-gradient(135deg,#d9f3e9,#fff 70%);border-color:#bfe0d3}
-body.light .pb-main,body.light .pb-bell{background:#fff}
-body.light .pb-avatar{background:#d6efe4;color:#16795a}
-body.light .pjitem.done .pjnum{background:#e7efec}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+svg.i{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.app{max-width:var(--maxw);margin:0 auto;min-height:100vh;padding-bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom))}
 
-@media(max-width:720px){
- /* Tepadagi panel: ixcham, aylantirganda ham tepada qoladi, tugmalar faqat ikonka */
- .topbar{position:sticky;top:0;z-index:12;height:60px;padding:0 14px;background:rgba(13,17,19,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #22292c;gap:10px}
- body.light .topbar{background:rgba(238,243,241,.94);border-bottom-color:var(--line)}
- .topbar h1{font-size:19px;gap:10px}
- .topbar h1:before{content:"F";width:34px;height:34px;flex:0 0 34px;font-size:18px;border-radius:10px}
- .topactions .iconbtn{width:38px;height:38px;padding:0;justify-content:center;font-size:16px;border-radius:12px}
- .topactions .iconbtn .lbl{display:none}
- .topactions .hide-mobile{display:none}
- .topactions #themeBtn{display:inline-flex}
- /* Tepadagi tugmalar faqat bosh sahifa va sozlamalarda */
- body:not(.p-home):not(.p-settings) .topactions{display:none}
- /* Kartalarning 3D effekti telefonda kerak emas (chiqib ketishning bir sababi) */
- .card,.card:hover{transform:none!important}
- .stathead,.amount,.hint,.staticon{transform:none}
- .desk-only{display:none}
- .mob-only{display:grid}
- #transactions .tablewrap{overflow:visible}
- .adminusers .tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
- .adminusers .sectionhead .toolbar{width:100%}
- .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .amount{font-size:21px}
- .sectionhead>div{min-width:0}
- .welcome{margin-bottom:12px}
- .profilebar{margin-top:4px}
-}
+/* Sarlavha: logotip + sahifa nomi + bitta amal tugmasi */
+.hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:var(--bg)}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:0 0 44px}
+.logo svg.i{width:26px;height:26px;stroke-width:2}
+.hdr h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{width:44px;height:44px;border-radius:13px;background:var(--accent);color:var(--on-accent);display:none;place-items:center;flex:0 0 44px}
+.hbtn svg.i{width:26px;height:26px;stroke-width:2.2}
+.hbtn.show{display:grid}
+.hbtn.out{width:auto;padding:0 14px;gap:8px;background:var(--card);color:var(--text);border:1px solid var(--line2);font-weight:700;font-size:16px;grid-auto-flow:column}
+.hbtn.out svg.i{width:22px;height:22px;stroke-width:1.9}
+
+.content{padding:0 14px}
+.page{display:none;animation:pageIn .28s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bigtitle{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:2px 4px 14px}
+h2.st{font-size:23px;font-weight:800;letter-spacing:-.3px;margin:24px 6px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2.st .link{font-size:15px;font-weight:700;color:var(--pos)}
+.muted{color:var(--muted)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+
+/* Kartalar */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:18px 20px}
+.mt{margin-top:12px}
+
+/* Segment tugmalar (Barchasi | Kirim | Chiqim) */
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:3px;margin:0 0 14px}
+.seg button{flex:1;position:relative;height:42px;border-radius:13px;font-size:16px;font-weight:600;color:var(--soft);transition:background .2s,color .2s}
+.seg button+button:before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:var(--line2)}
+.seg button.on:before,.seg button.on+button:before{display:none}
+.seg button.on{background:var(--accent);color:var(--on-accent);font-weight:800}
+
+/* Qidiruv */
+.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px;height:50px;margin:0 0 12px;color:var(--muted)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:17px;color:var(--text)}
+.search input::placeholder{color:var(--muted)}
+
+/* Ro'yxat qatorlari */
+.list>.row+.row{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;padding:13px 18px;min-height:72px;width:100%;text-align:left}
+button.row:active,.row.tap:active{background:var(--card2)}
+.row .main{flex:1;min-width:0}
+.row .t{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:14px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .amt{text-align:right;flex:0 0 auto;max-width:48%}
+.row .amt b{display:block;font-size:18px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.row .amt small{display:block;font-size:14px;color:var(--muted);margin-top:1px}
+.ibox{width:44px;height:44px;border-radius:12px;background:var(--card2);color:var(--soft);display:grid;place-items:center;flex:0 0 44px}
+.ibox svg.i{width:23px;height:23px}
+.ava{width:52px;height:52px;border-radius:50%;background:var(--avatar);color:var(--text);display:grid;place-items:center;font-weight:700;font-size:19px;flex:0 0 52px;letter-spacing:.3px}
+.num{width:36px;height:36px;border-radius:11px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:800;flex:0 0 36px}
+.row.done .num{background:var(--card2);color:var(--muted)}
+.group{font-size:21px;font-weight:800;margin:22px 6px 12px;letter-spacing:-.2px}
+.group:first-child{margin-top:8px}
+.empty{padding:28px 20px;text-align:center;color:var(--muted);font-size:15px}
+.empty b{color:var(--text)}
+
+/* Qarz xulosasi */
+.sum .blk{padding:18px 20px}
+.sum .blk+.blk{border-top:1px solid var(--line2);margin:0 20px;padding-left:0;padding-right:0}
+.sum .lbl{font-size:18px;font-weight:700}
+.sum .big{font-size:32px;font-weight:800;letter-spacing:-.6px;margin-top:2px;overflow-wrap:break-word}
+
+/* Hisobot: pul oqimi */
+.flow .head{padding:18px 20px 6px}
+.flow .lbl{font-size:18px;font-weight:700}
+.flow .big{font-size:32px;font-weight:800;letter-spacing:-.6px;margin-top:2px;overflow-wrap:break-word}
+.chart{padding:0 8px}
+.chart svg{display:block;width:100%;height:150px}
+.axis{display:flex;justify-content:space-between;padding:4px 14px 14px;font-size:13px;color:var(--muted)}
+.split{display:flex;border-top:1px solid var(--line2);margin:0 20px;padding:14px 0 18px}
+.split>div{flex:1;min-width:0}
+.split>div+div{border-left:1px solid var(--line2);padding-left:20px}
+.split .k{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:16px}
+.split .k svg.i{width:18px;height:18px;color:var(--pos)}
+.split .v{font-size:clamp(16px,5.2vw,21px);font-weight:800;margin-top:4px;overflow-wrap:break-word}
+.dateline{display:flex;align-items:center;gap:12px;margin:2px 6px 14px;font-size:17px;color:var(--soft)}
+.dateline svg.i{color:var(--soft)}
+.bar{height:10px;border-radius:6px;background:var(--line2);overflow:hidden;margin-top:9px}
+.bar>i{display:block;height:100%;border-radius:6px;background:var(--accent)}
+.cat .top{display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:700}
+.cat .top span:last-child{white-space:nowrap}
+.cat .pct{display:flex;justify-content:flex-end;font-size:14px;color:var(--muted);margin-top:4px}
+.cat .main{min-width:0}
+
+/* Bosh sahifa */
+.hello{margin:2px 6px 14px}
+.hello .h{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.hello .d{color:var(--muted);font-size:15px;margin-top:2px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.mini{padding:15px 16px}
+.mini .k{color:var(--muted);font-size:14px;font-weight:600}
+.mini .v{font-size:clamp(15px,4.8vw,19px);font-weight:800;margin-top:4px;overflow-wrap:break-word}
+.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:15px}
+.pill svg.i{width:18px;height:18px;stroke-width:2.4}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--soft)}
+.quick button svg.i{color:var(--pos)}
+
+/* Sozlamalar */
+.prof{display:flex;align-items:center;gap:16px;padding:18px 20px;width:100%;text-align:left}
+.prof .ava{width:64px;height:64px;flex-basis:64px;font-size:22px}
+.prof .n{font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof .r{font-size:16px;color:var(--muted);margin-top:2px}
+.plan{display:flex;align-items:stretch;gap:0;padding:18px 20px}
+.plan .ic{width:44px;display:grid;place-items:center;color:var(--pos);border-right:1px solid var(--line2);padding-right:16px;margin-right:16px;flex:0 0 auto}
+.plan .ic svg.i{width:30px;height:30px;stroke-width:1.7}
+.plan .t{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:800;padding:2px 9px;border-radius:7px;background:var(--accent);color:var(--on-accent)}
+.badge.gray{background:var(--card2);color:var(--soft)}
+.plan .s{color:var(--muted);font-size:15px;margin-top:4px}
+.plan .a{color:var(--pos);font-weight:700;font-size:16px;margin-top:10px;display:inline-flex;align-items:center;gap:2px}
+.plan .a svg.i{width:18px;height:18px;stroke-width:2.2}
+.opt{display:flex;align-items:center;gap:16px;padding:0 18px;min-height:64px;width:100%;text-align:left}
+.list>.opt+.opt{border-top:1px solid var(--line)}
+.opt>svg.i{width:26px;height:26px;color:var(--text);stroke-width:1.7}
+.opt .l{flex:1;font-size:18px;font-weight:600}
+.opt .v{color:var(--soft);font-size:17px;display:flex;align-items:center;gap:4px}
+.opt .v svg.i,.opt>.chev svg.i{width:20px;height:20px;stroke-width:2.2}
+.opt.red .l,.opt.red>svg.i{color:var(--neg)}
+.sw{width:56px;height:34px;border-radius:20px;background:var(--line2);position:relative;flex:0 0 56px;transition:background .2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0004}
+.sw.on{background:var(--accent)}
+.sw.on:after{transform:translateX(22px)}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin:20px 10px 4px;line-height:1.5}
+
+/* Maqsadlar */
+.goal{padding:16px 20px}
+.list>.goal+.goal{border-top:1px solid var(--line)}
+.goal .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.goal .t{font-size:17px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goal .p{font-weight:800;color:var(--pos);flex:0 0 auto}
+.goal .s{font-size:14px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* Loyiha / admin / yangiliklar */
+.btns{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px}
+.btn{height:44px;padding:0 16px;border-radius:13px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.sec{background:var(--card2);color:var(--text);border:1px solid var(--line2)}
+.btn.red{background:transparent;color:var(--neg);border:1px solid var(--line2)}
+.btn.sm{height:34px;padding:0 11px;font-size:13px;border-radius:10px}
+.btn[disabled]{opacity:.6}
+.statg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.newsrow .s{white-space:normal}
+.newsrow .body{font-size:14px;color:var(--soft);margin-top:6px;white-space:normal}
+.tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:7px;background:var(--card2);color:var(--soft)}
+.tag.red{color:var(--neg)}
+
+/* Pastki menyu */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav .in{max-width:var(--maxw);margin:0 auto;display:flex}
+.nav button{flex:1;display:grid;justify-items:center;gap:4px;padding:6px 0 4px;color:var(--soft);font-size:13px;font-weight:600;min-width:0}
+.nav button svg.i{width:27px;height:27px;stroke-width:1.6}
+.nav button.on{color:var(--pos)}
+.nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* Oynalar (pastdan chiqadi) */
+.modalback{display:none;position:fixed;inset:0;background:#000a;z-index:50;align-items:flex-end;justify-content:center}
+.modalback.show{display:flex}
+.modal{width:100%;max-width:var(--maxw);max-height:92vh;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:sheetIn .26s ease both}
+@keyframes sheetIn{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.modal .grab{width:42px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 12px}
+.modal h3{margin:0 0 14px;font-size:22px;font-weight:800}
+.formgrid{display:grid;gap:12px}
+.formgrid label{display:grid;gap:6px;color:var(--muted);font-size:14px;font-weight:600}
+.field{width:100%;background:var(--card);border:1px solid var(--line2);color:var(--text);padding:0 14px;height:50px;border-radius:14px;outline:none;font-size:16px}
+textarea.field{height:110px;padding:12px 14px;resize:vertical}
+.field:focus{border-color:var(--pos)}
+.field.big{font-size:26px;font-weight:800;height:62px}
+.formgrid .seg{margin:0}
+.modalactions{display:flex;gap:10px;margin-top:18px}
+.modalactions .btn{flex:1;height:52px;font-size:16px}
+.err{color:var(--neg);font-size:14px;min-height:18px;margin-top:10px}
+.sheetlist{display:grid;gap:8px}
+.sheetlist button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left}
+.sheetlist button b{display:block;font-size:17px}
+.sheetlist button small{color:var(--muted);font-size:14px}
+.detail{display:grid;gap:0}
+.detail .kv{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.detail .kv span:first-child{color:var(--muted)}
+.detail .kv span:last-child{font-weight:700;text-align:right;overflow-wrap:break-word}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);background:var(--card2);border:1px solid var(--line2);color:var(--text);padding:12px 18px;border-radius:14px;display:none;z-index:60;font-size:15px;font-weight:600;text-align:center;box-shadow:0 8px 28px #0006}
+
 @media(max-width:360px){
- .content{padding-left:10px;padding-right:10px}
- .stats{gap:8px}
- .card{padding:13px}
- .amount{font-size:18px}
- .stathead{font-size:11px}
- .nav button{font-size:9px;padding:6px 1px 4px}
+  .content{padding:0 10px}
+  .hdr{padding-left:12px;padding-right:12px;gap:10px}
+  .hdr h1{font-size:22px}
+  .row{padding:12px 14px;gap:11px}
+  .row .t{font-size:16px}.row .amt b{font-size:16px}
+  .ava{width:44px;height:44px;flex-basis:44px;font-size:16px}
+  .ibox{width:40px;height:40px;flex-basis:40px}
+  .sum .big,.flow .big{font-size:26px}
+  .seg button{font-size:14px}
+  .nav button{font-size:11px}
+  .nav button svg.i{width:24px;height:24px}
+  .split .v{font-size:17px}
+  .split>div+div{padding-left:12px}
+  .quick button{font-size:11px}
 }
+@media(min-width:700px){
+  .hdr{padding-top:22px}
+}
+.adminrow{flex-wrap:wrap}
+.adminrow .acts{display:flex;gap:6px;flex-basis:100%;padding-left:66px}
+@media(max-width:360px){.adminrow .acts{padding-left:55px}}
 </style>
 </head>
 <body class="p-home">
 <div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brandmark">F</div> FINORA</div>
-  <div class="navlabel">Asosiy menyu</div>
-  <nav class="nav" id="nav">
-    <button class="active" data-page="home"><span class="ico">⌂</span>Bosh sahifa</button>
-    <button data-page="transactions"><span class="ico">⇄</span>Tranzaksiyalar</button>
-    <button data-page="debts"><span class="ico">♧</span>Qarzlar</button>
-    <button data-page="reports"><span class="ico">▥</span>Hisobot</button>
-    <button data-page="news"><span class="ico">✦</span>Yangiliklar</button>
-    <button data-page="settings"><span class="ico">⚙</span>Sozlamalar</button>
-    <button data-page="admin" id="adminNav"><span class="ico">♛</span>Super admin</button>
-  </nav>
-  <div class="sidebottom"><div class="profile"><div class="avatar" id="avatar">M</div><div><strong id="profileNameText">Mehmon</strong><small id="roleText">Mehmon rejimi</small></div></div></div>
-</aside>
-<main class="main">
-<header class="topbar"><h1 id="pageTitle">Bosh sahifa</h1><div class="topactions" id="topActions"><span class="pill hide-mobile">🌐 UZ</span><button class="ghost iconbtn" id="themeBtn" title="Yorug‘ / qorong‘i rejim" aria-label="Yorug‘ yoki qorong‘i rejim">☼</button><button class="ghost iconbtn" id="authBtn" title="Hisob" aria-label="Hisob"><span class="ic">👤</span><span class="lbl" id="authLbl">Kirish</span></button><button class="ghost iconbtn" id="roleBtn" title="Super admin" aria-label="Super admin"><span class="ic">♛</span><span class="lbl" id="roleLbl">Admin</span></button></div></header>
-<div class="content">
+<header class="hdr"><div class="logo" aria-hidden="true"><i data-i="wallet"></i></div><h1 id="pageTitle">FINORA</h1><button class="hbtn" id="hdrBtn" type="button" aria-label="Qo‘shish"></button></header>
+<main class="content">
+
 <section class="page active" id="home">
- <div class="welcome"><div><h2 id="welcomeTitle">Xush kelibsiz! 👋</h2><div class="muted">Moliyangizni bitta joyda boshqaring.</div></div><span class="status" id="sysStatus">● Tizim faol</span></div>
- <div class="stats grid">
-  <div class="card"><div class="stathead">Jami daromad <span class="staticon">↗</span></div><div class="amount" id="incomeTotal">0 so'm</div><div class="hint">Kiritilgan barcha daromadlar</div></div>
-  <div class="card"><div class="stathead">Jami xarajat <span class="staticon" style="color:var(--red);background:#402323">↘</span></div><div class="amount" id="expenseTotal">0 so'm</div><div class="hint">Kiritilgan barcha xarajatlar</div></div>
-  <div class="card"><div class="stathead">Umumiy balans <span class="staticon">▣</span></div><div class="amount" id="balanceTotal">0 so'm</div><div class="hint">Daromad minus xarajat</div></div>
-  <div class="card"><div class="stathead">Shu oy natijasi <span class="staticon">▦</span></div><div class="amount" id="profitTotal">0 so'm</div><div class="hint" id="profitHint">Joriy oy: daromad − xarajat</div></div>
+ <div class="hello"><div class="h" id="helloName">Assalomu alaykum! 👋</div><div class="d" id="helloDate"></div></div>
+ <div class="card flow">
+  <div class="head"><div class="lbl">Umumiy balans</div><div class="big" id="balanceTotal">0 so‘m</div></div>
+  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="incomeTotal">0 so‘m</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v" id="expenseTotal">0 so‘m</div></div></div>
  </div>
- <div class="grid columns">
-  <div class="card"><div class="sectionhead"><h3>Moliyaviy oqim</h3><div class="tabs" id="rangeTabs"><button class="active" data-range="week">Hafta</button><button data-range="month">Oy</button></div></div><div class="chart" id="chart"></div><div class="legend"><span><i class="dot"></i>Daromad</span><span><i class="dot red"></i>Xarajat</span></div></div>
-  <div class="card"><div class="sectionhead"><div><h3>Loyihalarim</h3><div class="hint">Do‘kon, buyurtma, ishlab chiqarish — har bir ishni alohida hisoblang</div></div><button class="btn" onclick="openModal('project')">＋ Ish boshlash</button></div><div class="list" id="projectList"></div><div style="height:18px"></div><div class="sectionhead"><h3>Tezkor amallar</h3></div><div class="quickgrid"><button class="btn secondary" onclick="openModal('income')">＋ Daromad</button><button class="btn secondary" onclick="openModal('expense')">＋ Xarajat</button><button class="btn secondary" onclick="openModal('debt')">＋ Qarz</button><button class="btn secondary" onclick="go('reports')">Hisobot ↗</button></div><div style="height:20px"></div><div class="sectionhead"><h3>So‘nggi amallar</h3><button class="ghost" onclick="go('transactions')">Barchasi</button></div><div class="list" id="recentList"></div></div>
+ <div class="duo"><div class="card mini"><div class="k">Shu oy natijasi</div><div class="v" id="monthNet">0 so‘m</div></div><div class="card mini"><div class="k">Olinadigan qarz</div><div class="v pos" id="homeOwed">0 so‘m</div></div></div>
+ <div class="quick">
+  <button type="button" onclick="openModal('income')"><i data-i="arrDL"></i>Kirim</button>
+  <button type="button" onclick="openModal('expense')"><i data-i="arrUR"></i>Chiqim</button>
+  <button type="button" onclick="openModal('debt')"><i data-i="users"></i>Qarz</button>
+  <button type="button" onclick="openModal('goal')"><i data-i="target"></i>Maqsad</button>
  </div>
+ <h2 class="st">Loyihalarim <button class="pill" type="button" onclick="openModal('project')"><i data-i="plus"></i>Ish boshlash</button></h2>
+ <div class="card list" id="projectList"></div>
+ <h2 class="st">So‘nggi amallar <button class="link" type="button" onclick="go('transactions')">Barchasi ›</button></h2>
+ <div class="card list" id="recentList"></div>
 </section>
+
 <section class="page" id="transactions">
- <div class="sectionhead"><div><h2 style="margin:0">Tranzaksiyalar</h2><div class="muted">Daromad va xarajatlaringiz tarixi</div></div><button class="btn" onclick="openModal('income')">＋ Yangi yozuv</button></div>
- <div class="toolbar"><input class="field search" id="searchTx" placeholder="⌕ Qidirish..."><select class="field" id="filterTx"><option value="all">Barchasi</option><option value="income">Daromad</option><option value="expense">Xarajat</option></select></div>
- <div class="card tablewrap"><table class="table desk-only"><thead><tr><th>Nomi</th><th>Kategoriya</th><th>Sana</th><th>Turi</th><th>Summa</th><th></th></tr></thead><tbody id="txTable"></tbody></table><div class="list mob-only" id="txCards"></div><div class="empty" id="txEmpty">Hozircha yozuvlar yo‘q. Birinchi tranzaksiyani qo‘shing.</div></div>
+ <label class="search"><i data-i="search"></i><input id="searchTx" type="search" placeholder="Operatsiyani qidirish" autocomplete="off"></label>
+ <div class="seg" id="txSeg"><button class="on" data-v="all">Barchasi</button><button data-v="income">Kirim</button><button data-v="expense">Chiqim</button></div>
+ <div id="txGroups"></div>
 </section>
+
 <section class="page" id="debts">
- <div class="sectionhead"><div><h2 style="margin:0">Qarzlar va maqsadlar</h2><div class="muted">Kimdan olganingiz va kimga berganingizni kuzating.</div></div><button class="btn" onclick="openModal('debt')">＋ Qarz qo‘shish</button></div>
- <div class="stats grid" style="grid-template-columns:repeat(2,1fr)"><div class="card"><div class="muted">Sizga qarzdorlar</div><div class="amount green" id="owedToYou">0 so'm</div></div><div class="card"><div class="muted">Siz qarzdorsiz</div><div class="amount" style="color:var(--red)" id="youOwe">0 so'm</div></div></div>
- <div class="card"><div class="sectionhead"><h3>Qarzlar ro‘yxati</h3><select class="field" id="debtFilter"><option value="all">Barchasi</option><option value="to">Menga qarz</option><option value="from">Men qarzman</option></select></div><div class="list" id="debtList"></div></div>
+ <div class="seg" id="debtTabs"><button class="on" data-v="debts">Qarzlar</button><button data-v="goals">Maqsadlar</button></div>
+ <div id="debtPane">
+  <div class="card sum"><div class="blk"><div class="lbl">Olinadigan pul</div><div class="big pos" id="owedToYou">0 so‘m</div></div><div class="blk"><div class="lbl">Beriladigan pul</div><div class="big neg" id="youOwe">0 so‘m</div></div></div>
+  <div class="seg mt" id="debtSeg" style="margin-top:14px"><button class="on" data-v="all">Barchasi</button><button data-v="to">Berdim</button><button data-v="from">Oldim</button></div>
+  <h2 class="st">Ochiq qarzlar</h2>
+  <div class="card list" id="debtList"></div>
+ </div>
+ <div id="goalPane" style="display:none">
+  <div class="card sum"><div class="blk"><div class="lbl">Yig‘ilgan</div><div class="big pos" id="goalSaved">0 so‘m</div></div><div class="blk"><div class="lbl">Maqsadlar jami</div><div class="big" id="goalTarget">0 so‘m</div></div></div>
+  <h2 class="st">Maqsadlarim</h2>
+  <div class="card list" id="goalList"></div>
+ </div>
 </section>
+
 <section class="page" id="reports">
- <div class="sectionhead"><div><h2 style="margin:0">Hisobotlar</h2><div class="muted">Moliyaviy holatingiz bo‘yicha qisqa tahlil.</div></div><button class="btn secondary" onclick="exportCSV()">⇩ CSV yuklash</button></div>
- <div class="stats grid"><div class="card"><div class="muted">Jami daromad</div><div class="amount green" id="rIncome">0</div></div><div class="card"><div class="muted">Jami xarajat</div><div class="amount" id="rExpense">0</div></div><div class="card"><div class="muted">Sof natija</div><div class="amount" id="rNet">0</div></div><div class="card"><div class="muted">Tranzaksiyalar</div><div class="amount" id="rCount">0</div></div></div>
- <div class="card"><h3>Hisobot xulosasi</h3><p class="muted" id="reportSummary">Ma’lumotlar qo‘shilgach, tahlil shu yerda ko‘rinadi.</p><div class="list" id="catList"></div></div>
+ <div class="bigtitle">Hisobot</div>
+ <div class="seg" id="repSeg"><button class="on" data-v="day">Bugun</button><button data-v="week">Bu hafta</button><button data-v="month">Bu oy</button></div>
+ <div class="dateline"><i data-i="calendar"></i><span id="repDate"></span></div>
+ <div class="card flow">
+  <div class="head"><div class="lbl">Sof pul oqimi</div><div class="big" id="repNet">0 so‘m</div></div>
+  <div class="chart" id="repChart"></div>
+  <div class="axis" id="repAxis"></div>
+  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="repIn">0 so‘m</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v" id="repOut">0 so‘m</div></div></div>
+ </div>
+ <h2 class="st">Xarajatlar tarkibi</h2>
+ <div class="card list" id="catList"></div>
+ <h2 class="st">Kirimlar tarkibi</h2>
+ <div class="card list" id="incList"></div>
 </section>
+
 <section class="page" id="project">
- <div class="sectionhead"><div style="min-width:0"><h2 style="margin:0" id="pjTitle">Loyiha</h2><div class="muted" id="pjMeta"></div></div><div class="pjactions"><button class="btn" onclick="openModal('income', {project: state.currentProject})">＋ Daromad</button><button class="btn secondary" onclick="openModal('expense', {project: state.currentProject})">＋ Xarajat</button></div></div>
- <div class="stats grid"><div class="card"><div class="muted">Daromad</div><div class="amount green" id="pjIncome">0</div></div><div class="card"><div class="muted">Xarajat</div><div class="amount" style="color:var(--red)" id="pjExpense">0</div></div><div class="card"><div class="muted">Foyda</div><div class="amount" id="pjNet">0</div></div><div class="card"><div class="muted">Yozuvlar</div><div class="amount" id="pjCount">0</div></div></div>
- <div class="card"><div class="sectionhead"><h3>Loyiha amallari</h3></div><div class="list" id="pjList"></div></div>
- <div class="card"><div class="sectionhead"><h3>Boshqarish</h3></div><div class="accountrow" style="margin-top:0"><button class="btn secondary" onclick="openModal('project', {edit: state.currentProject})">Tahrirlash</button><button class="btn secondary" id="pjToggle" onclick="toggleProject()">Tugatildi deb belgilash</button><button class="btn danger" onclick="deleteProject()">O‘chirish</button></div></div>
+ <div class="card flow">
+  <div class="head"><div class="lbl" id="pjMeta">Loyiha</div><div class="big" id="pjNet">0 so‘m</div></div>
+  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="pjIncome">0</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v" id="pjExpense">0</div></div></div>
+ </div>
+ <div class="quick" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" onclick="openModal('income', {project: state.currentProject})"><i data-i="arrDL"></i>Kirim qo‘shish</button><button type="button" onclick="openModal('expense', {project: state.currentProject})"><i data-i="arrUR"></i>Chiqim qo‘shish</button></div>
+ <h2 class="st">Loyiha amallari <span class="muted" style="font-size:15px;font-weight:600" id="pjCount"></span></h2>
+ <div class="card list" id="pjList"></div>
+ <h2 class="st">Boshqarish</h2>
+ <div class="card list">
+  <button class="opt" type="button" onclick="openModal('project', {edit: state.currentProject})"><i data-i="folder"></i><span class="l">Tahrirlash</span><span class="chev"><i data-i="chev"></i></span></button>
+  <button class="opt" type="button" onclick="toggleProject()"><i data-i="check"></i><span class="l" id="pjToggle">Tugatildi deb belgilash</span></button>
+  <button class="opt red" type="button" onclick="deleteProject()"><i data-i="trash"></i><span class="l">Loyihani o‘chirish</span></button>
+ </div>
 </section>
+
 <section class="page" id="news">
- <div class="sectionhead"><div><h2 style="margin:0">Yangiliklar va maslahatlar</h2><div class="muted">Moliyaviy savodxonlikni oshirish uchun qisqa maqolalar.</div></div><span class="status">FINORA • NEWS</span><button class="btn" id="addNewsBtn" style="display:none" onclick="openModal('news')">＋ Yangilik qo‘shish</button></div>
- <div class="grid newsgrid" id="newsGrid"></div>
- <p class="hint" style="margin-top:14px" id="newsHint"></p>
+ <div class="card list" id="newsList"></div>
+ <p class="foot" id="newsHint"></p>
 </section>
+
 <section class="page" id="settings">
- <div class="sectionhead"><div><h2 style="margin:0">Sozlamalar</h2><div class="muted">Hisob, ilova ko‘rinishi va profil.</div></div></div>
- <div class="profilebar" id="profileBar"><button class="pb-main" type="button" id="pbMain"><span class="pb-avatar" id="pbAvatar">M</span><span class="pb-text"><strong id="pbName">Mehmon</strong><small id="pbSub">Hisobga kiring</small></span><span class="pb-chev">›</span></button><button class="pb-bell" type="button" onclick="go('news')" aria-label="Yangiliklar">🔔<span class="pb-badge" id="pbBadge"></span></button></div>
- <div class="card" style="max-width:700px"><div class="sectionhead"><h3>Hisob</h3></div><div id="accountBox"></div></div>
- <div class="card" style="max-width:700px"><div class="sectionhead"><h3>Qo‘shimcha bo‘limlar</h3></div><div class="list"><div class="item"><div class="itemleft"><span class="itemicon">✦</span><div><strong>Yangiliklar va maslahatlar</strong><small>Moliyaviy savodxonlik maqolalari</small></div></div><button class="btn secondary" onclick="go('news')">Ochish</button></div><div class="item"><div class="itemleft"><span class="itemicon">☼</span><div><strong>Ko‘rinish</strong><small id="themeText">Qorong‘i rejim</small></div></div><button class="btn secondary" onclick="toggleTheme()">Almashtirish</button></div></div><h3>Profil</h3><div class="formgrid"><label>Foydalanuvchi nomi<input class="field" value="" id="profileName" maxlength="60"></label><label>Asosiy valyuta<select class="field" id="currencySel"><option value="UZS">UZS — O‘zbek so‘mi</option><option value="USD">USD — AQSH dollari</option></select></label><label>Interfeys tili<select class="field"><option>O‘zbekcha</option><option disabled>Русский (tez orada)</option><option disabled>English (tez orada)</option></select></label></div><div style="margin-top:16px"><button class="btn" onclick="saveProfile()">Saqlash</button></div></div>
- <div class="notice" style="margin-top:16px" id="secNotice"></div>
+ <div class="card"><button class="prof" type="button" id="profBtn"><span class="ava" id="pbAvatar">M</span><span style="min-width:0;flex:1"><span class="n" id="pbName" style="display:block">Mehmon</span><span class="r" id="pbSub" style="display:block">Hisobga kiring</span></span></button></div>
+ <div class="card plan mt"><div class="ic"><i data-i="crown"></i></div><div style="min-width:0"><div class="t"><span id="planTitle">Mehmon rejimi</span><span class="badge" id="planBadge">Faol</span></div><div class="s" id="planSub"></div><button class="a" type="button" id="planAct"></button></div></div>
+ <h2 class="st">Ko‘rinish</h2>
+ <div class="card list">
+  <button class="opt" type="button" onclick="toggleTheme()"><i data-i="moon"></i><span class="l">Tungi rejim</span><span class="sw" id="swTheme"></span></button>
+  <button class="opt" type="button" onclick="toggleHide()"><i data-i="eyeoff"></i><span class="l">Summalarni yashirish</span><span class="sw" id="swHide"></span></button>
+  <button class="opt" type="button" onclick="openModal('currency')"><i data-i="coins"></i><span class="l">Valyuta</span><span class="v"><span id="curText">So‘m</span><i data-i="chev"></i></span></button>
+  <button class="opt" type="button" onclick="toast('Hozircha ilova faqat o‘zbek tilida')"><i data-i="globe"></i><span class="l">Ilova tili</span><span class="v">O‘zbekcha<i data-i="chev"></i></span></button>
+ </div>
+ <h2 class="st">Hisob</h2>
+ <div class="card list" id="accountList"></div>
+ <p class="foot" id="secNotice"></p>
 </section>
+
 <section class="page" id="admin">
- <div class="sectionhead"><div><h2 style="margin:0">Super admin paneli</h2><div class="muted">Tizim nazorati. Huquqlar serverda tekshiriladi.</div></div><span class="status" style="color:var(--gold);background:#332a15;border-color:#5b4b26">♛ SUPER ADMIN</span></div>
- <div class="stats grid"><div class="card adminbox"><div class="stathead">Foydalanuvchilar <span class="staticon">♙</span></div><div class="amount" id="aUsers">0</div><div class="hint" id="aUsersHint">—</div></div><div class="card adminbox"><div class="stathead">Tranzaksiyalar <span class="staticon">⇄</span></div><div class="amount" id="adminTxCount">0</div><div class="hint">Barcha foydalanuvchilar</div></div><div class="card adminbox"><div class="stathead">Qarz yozuvlari <span class="staticon">▣</span></div><div class="amount" id="adminDebtCount">0</div><div class="hint">Jami qaydlar</div></div><div class="card adminbox"><div class="stathead">Tizim holati <span class="staticon">✓</span></div><div class="amount" style="font-size:22px;color:var(--green)" id="aStatus">Faol</div><div class="hint" id="aStatusHint">Server va baza ulangan</div></div></div>
- <div class="card adminusers"><div class="sectionhead"><h3>Foydalanuvchilar</h3><div class="toolbar" style="margin:0"><input class="field search" id="adminSearch" placeholder="⌕ Ism yoki login"></div></div><div class="tablewrap"><table class="table"><thead><tr><th>Foydalanuvchi</th><th>Tranz.</th><th>Qarz</th><th>Oxirgi kirish</th><th>Holat</th><th></th></tr></thead><tbody id="adminUsers"></tbody></table></div></div>
- <div class="card"><div class="sectionhead"><h3>Admin imkoniyatlari</h3><button class="ghost" onclick="adminLogout()">Admin rejimidan chiqish</button></div><div class="list"><div class="item"><div class="itemleft"><span class="itemicon">📰</span><div><strong>Yangiliklarni boshqarish</strong><small>Maqola qo‘shish va o‘chirish (<span id="aNewsCount">0</span> ta maqola)</small></div></div><button class="btn secondary" onclick="go('news')">Ochish</button></div><div class="item"><div class="itemleft"><span class="itemicon">🛡</span><div><strong>Xavfsizlik</strong><small>Admin kirishi serverda tekshiriladi, sessiya 12 soat amal qiladi</small></div></div><span class="tag">Faol</span></div></div></div>
+ <div class="statg">
+  <div class="card mini"><div class="k">Foydalanuvchilar</div><div class="v" id="aUsers">0</div><div class="muted" style="font-size:13px" id="aUsersHint">—</div></div>
+  <div class="card mini"><div class="k">Operatsiyalar</div><div class="v" id="adminTxCount">0</div></div>
+  <div class="card mini"><div class="k">Qarz yozuvlari</div><div class="v" id="adminDebtCount">0</div></div>
+  <div class="card mini"><div class="k">Tizim holati</div><div class="v pos" id="aStatus">Faol</div><div class="muted" style="font-size:13px" id="aStatusHint"></div></div>
+ </div>
+ <h2 class="st">Foydalanuvchilar</h2>
+ <label class="search"><i data-i="search"></i><input id="adminSearch" type="search" placeholder="Ism yoki login" autocomplete="off"></label>
+ <div class="card list" id="adminUsers"></div>
+ <h2 class="st">Boshqaruv</h2>
+ <div class="card list">
+  <button class="opt" type="button" onclick="go('news')"><i data-i="news"></i><span class="l">Yangiliklar (<span id="aNewsCount">0</span>)</span><span class="chev"><i data-i="chev"></i></span></button>
+  <button class="opt red" type="button" onclick="adminLogout()"><i data-i="logout"></i><span class="l">Admin rejimidan chiqish</span></button>
+ </div>
 </section>
-</div></main></div>
-<div class="modalback" id="modalBack"><form class="modal" id="modalForm" autocomplete="on"><h3 id="modalTitle">Yangi yozuv</h3><div class="formgrid" id="modalFields"></div><div class="err" id="modalErr"></div><div class="modalactions"><button class="ghost" type="button" onclick="closeModal()">Bekor qilish</button><button class="btn" type="submit" id="modalSave">Saqlash</button></div></form></div><div class="toast" id="toast"></div>
+
+</main>
+</div>
+<nav class="nav"><div class="in" id="nav">
+ <button class="on" data-page="home"><i data-i="home"></i><span>Asosiy</span></button>
+ <button data-page="transactions"><i data-i="swap"></i><span>Amallar</span></button>
+ <button data-page="debts"><i data-i="users"></i><span>Qarzlar</span></button>
+ <button data-page="reports"><i data-i="chart"></i><span>Hisobot</span></button>
+ <button data-page="settings"><i data-i="gear"></i><span>Sozlamalar</span></button>
+</div></nav>
+<div class="modalback" id="modalBack"><form class="modal" id="modalForm" autocomplete="on"><div class="grab"></div><h3 id="modalTitle">Yangi yozuv</h3><div class="formgrid" id="modalFields"></div><div class="err" id="modalErr"></div><div class="modalactions" id="modalActions"><button class="btn sec" type="button" onclick="closeModal()">Bekor qilish</button><button class="btn" type="submit" id="modalSave">Saqlash</button></div></form></div>
+<div class="toast" id="toast"></div>
 <script>
 "use strict";
-/* FINORA: asl interfeys saqlangan, ma'lumotlar server (Vercel + Postgres) orqali ishlaydi.
-   Hisobga kirmagan foydalanuvchi uchun "mehmon" rejimi: ma'lumotlar shu brauzerda saqlanadi. */
+/* FINORA 2.0: daromad-xarajat, qarzlar, maqsadlar, loyihalar va hisobot.
+   Hisobga kirgan foydalanuvchi ma'lumotlari serverda (Vercel + Postgres),
+   mehmon rejimida esa shu brauzerda saqlanadi. */
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
-// Asl kodda sana toISOString() bilan olinardi: Toshkentda tun 00:00–05:00 orasida kechagi sana chiqardi.
 const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const today = () => ymd(new Date());
+const parseYmd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
 const LS = {
   get(k, def){ try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch { return def; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -341,8 +385,9 @@ const state = {
   token: LS.get('finora_token', ''),
   user: LS.get('finora_user', null),
   adminToken: (() => { try { return sessionStorage.getItem('finora_admin') || ''; } catch { return ''; } })(),
-  tx: [], debts: [], news: [], projects: [], currentProject: null, page: 'home',
-  range: 'week',
+  tx: [], debts: [], goals: [], news: [], projects: [], currentProject: null, page: 'home',
+  txFilter: 'all', debtTab: 'debts', debtFilter: 'all', rep: 'day',
+  hide: LS.get('finora_hide', false),
   currency: LS.get('finora_currency', 'UZS'),
   usd: LS.get('finora_usd', 0),
   serverOk: null,
@@ -351,14 +396,80 @@ const state = {
 const cloud = () => !!(state.token && state.user);
 const isAdmin = () => !!state.adminToken;
 
-// Brauzerga qarab "7,605,000" yoki "7 605 000" chiqmasligi uchun o'zimiz formatlaymiz.
-const fmtNum = n => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-function money(n){
-  if (state.currency === 'USD' && state.usd > 0) {
-    return (n < 0 ? '−' : '') + '$' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(Math.abs(n) / state.usd);
-  }
-  return (n < 0 ? '−' : '') + fmtNum(Math.abs(n)) + ' so‘m';
+/* ---------- belgilar (ikonkalar) ---------- */
+const IC = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+  swap:'<path d="M4 8h15"/><path d="m15 4 4 4-4 4"/><path d="M20 16H5"/><path d="m9 12-4 4 4 4"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.6 4.8"/>',
+  chart:'<path d="M4 20v-4"/><path d="M8.5 20v-7"/><path d="M13 20V10"/><path d="M17.5 20V5"/><path d="M3 20h18"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  cart:'<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.6"/>',
+  box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
+  wrench:'<path d="M15 4.5a4.5 4.5 0 0 0-5.6 5.6L3.5 16a2.1 2.1 0 0 0 3 3l5.9-5.9A4.5 4.5 0 0 0 18 7.5l-2.8 2.8-2.5-.5-.5-2.5z"/>',
+  truck:'<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3.5v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  building:'<path d="M4 21V5l8-2v18"/><path d="M12 8h8v13"/><path d="M2.5 21h19"/><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 12h1M15.5 16h1"/>',
+  wallet:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v2.5"/><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M15.5 13.5h1.5"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.6 3.6M6.6 6.6C4.6 8 3.2 10 2.5 12c1 2.5 4.5 7 9.5 7 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  shield:'<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/>',
+  upload:'<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18"/><path d="M12 12v8"/><path d="m8.8 15 3.2-3.2 3.2 3.2"/>',
+  logout:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4"/><path d="M19 12H9"/>',
+  login:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m9 8 4 4-4 4"/><path d="M13 12H3"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  arrDL:'<path d="M17 7 7 17"/><path d="M16 17H7V8"/>',
+  arrUR:'<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+  download:'<path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19.5h16"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/>',
+  coins:'<circle cx="9" cy="9" r="5.5"/><path d="M14.5 9.6a5.5 5.5 0 1 1-4.9 8.8"/>',
+  car:'<path d="M5 16.5V9l2-4h10l2 4v7.5"/><path d="M4 16.5h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M5 10h14"/>',
+  food:'<path d="M6 3v8M4 3v5a2 2 0 0 0 4 0V3M6 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7h3"/>',
+  bolt:'<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+  megaphone:'<path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5"/>',
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8c-1.5-3-5-3.5-5-1s5 1 5 1zm0 0c1.5-3 5-3.5 5-1s-5 1-5 1z"/>',
+  heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  folder:'<path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/>',
+  news:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/>',
+  trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/>'
+};
+const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || IC.wallet}</svg>`;
+function paintIcons(root){ (root || document).querySelectorAll('i[data-i]').forEach(el => { el.outerHTML = I(el.dataset.i); }); }
+
+/* ---------- formatlash ---------- */
+const fmtNum = n => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+// [son, birlik]: ro'yxatlarda son va "so'm" alohida qatorda chiqadi.
+function moneyParts(n, sign){
+  const s = sign ? (n < 0 ? '−' : '+') : (n < 0 ? '−' : '');
+  if (state.hide) return [s + '••••••', state.currency === 'USD' && state.usd > 0 ? '' : 'so‘m'];
+  if (state.currency === 'USD' && state.usd > 0) return [s + '$' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(Math.abs(n) / state.usd), ''];
+  return [s + fmtNum(n), 'so‘m'];
 }
+function money(n, sign){ const [a, b] = moneyParts(n, sign); return b ? a + ' ' + b : a; }
+const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+const MONTHS_CAP = MONTHS.map(m => m[0].toUpperCase() + m.slice(1));
+function dayName(s){ const d = parseYmd(s); return d.getDate() + '-' + MONTHS[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ', ' + d.getFullYear() : ''); }
+function dayGroup(s){
+  const t = today(), y = new Date(); y.setDate(y.getDate() - 1);
+  if (s === t) return 'Bugun, ' + dayName(s);
+  if (s === ymd(y)) return 'Kecha, ' + dayName(s);
+  return dayName(s);
+}
+function initials(name){ const p = String(name || '').trim().split(/\s+/).filter(Boolean); return ((p[0] || 'M')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); }
+function txTime(x){
+  if (!x.created_at) return '';
+  const d = new Date(x.created_at); if (isNaN(d)) return '';
+  return ymd(d) === x.date ? pad(d.getHours()) + ':' + pad(d.getMinutes()) : '';
+}
+const METHOD = { karta: 'Karta', naqd: 'Naqd', otkazma: 'O‘tkazma' };
 
 let toastTimer;
 function toast(s){ const t = $('toast'); t.textContent = s; t.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = 'none', 2800); }
@@ -381,26 +492,28 @@ const DEFAULT_NEWS = [
   { category: 'JAMG‘ARMA • 3 daqiqa', title: 'Kichik qadamlar katta natija beradi', body: 'Maqsadni aniq belgilang. Oz-ozdan, lekin muntazam jamg‘arish odatini shakllantiring.', icon: '🌱' },
   { category: 'NAZORAT • 5 daqiqa', title: 'Xarajatlarni kuzatishning foydasi', body: 'Har bir xarajatni qayd etish pul qayerga ketayotganini tushunishga va ongli qaror qilishga yordam beradi.', icon: '🧾' }
 ];
+const saveLocal = () => { if (!cloud()) { LS.set('finora_tx', state.tx); LS.set('finora_debts', state.debts); LS.set('finora_projects', state.projects); LS.set('finora_goals', state.goals); } };
 
 const Data = {
   async load(){
     if (cloud()) {
       try {
-        const [me, t, d, pr] = await Promise.all([api('/api/auth?action=me'), api('/api/tx'), api('/api/debts'), api('/api/projects')]);
+        const [me, t, d, pr, g] = await Promise.all([api('/api/auth?action=me'), api('/api/tx'), api('/api/debts'), api('/api/projects'), api('/api/goals')]);
         state.user = me.user; LS.set('finora_user', me.user);
-        state.tx = t.items; state.debts = d.items; state.projects = pr.items;
-        LS.set('finora_cache', { tx: state.tx, debts: state.debts, projects: state.projects });
+        state.tx = t.items; state.debts = d.items; state.projects = pr.items; state.goals = g.items;
+        LS.set('finora_cache', { tx: state.tx, debts: state.debts, projects: state.projects, goals: state.goals });
         state.serverOk = true;
       } catch (e) {
         if (e.status === 401 || e.status === 403) { toast(e.message); logout(true); return Data.load(); }
-        const c = LS.get('finora_cache', { tx: [], debts: [], projects: [] });
-        state.tx = c.tx || []; state.debts = c.debts || []; state.projects = c.projects || [];
+        const c = LS.get('finora_cache', {});
+        state.tx = c.tx || []; state.debts = c.debts || []; state.projects = c.projects || []; state.goals = c.goals || [];
         toast(e.message + ' Saqlangan nusxa ko‘rsatilmoqda.');
       }
     } else {
       state.tx = LS.get('finora_tx', []);
       state.debts = LS.get('finora_debts', []);
       state.projects = LS.get('finora_projects', []);
+      state.goals = LS.get('finora_goals', []);
     }
     sortAll();
   },
@@ -410,48 +523,69 @@ const Data = {
   },
   async addTx(t){
     if (cloud()) { const r = await api('/api/tx', { body: t }); state.tx.unshift(r.item); }
-    else { t.id = Date.now(); state.tx.unshift(t); LS.set('finora_tx', state.tx); }
+    else { t.id = Date.now(); t.created_at = new Date().toISOString(); state.tx.unshift(t); saveLocal(); }
     sortAll();
   },
   async removeTx(id){
     if (cloud()) await api('/api/tx?id=' + encodeURIComponent(id), { method: 'DELETE' });
-    state.tx = state.tx.filter(x => x.id !== id);
-    if (!cloud()) LS.set('finora_tx', state.tx);
+    state.tx = state.tx.filter(x => x.id !== id); saveLocal();
   },
   async addDebt(d){
     if (cloud()) { const r = await api('/api/debts', { body: d }); state.debts.unshift(r.item); }
-    else { d.id = Date.now(); state.debts.unshift(d); LS.set('finora_debts', state.debts); }
+    else { d.id = Date.now(); state.debts.unshift(d); saveLocal(); }
+  },
+  async removeDebt(id){
+    if (cloud()) await api('/api/debts?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    state.debts = state.debts.filter(x => x.id !== id); saveLocal();
+  },
+  async addGoal(g){
+    if (cloud()) { const r = await api('/api/goals', { body: g }); state.goals.push(r.item); }
+    else { state.goals.push({ id: Date.now(), name: g.name, target: g.target, saved: g.saved || 0, deadline: g.deadline || '' }); saveLocal(); }
+  },
+  async depositGoal(id, amount){
+    if (cloud()) { const r = await api('/api/goals', { body: { action: 'deposit', id, amount } }); state.goals = state.goals.map(x => x.id === id ? r.item : x); }
+    else { state.goals = state.goals.map(x => x.id === id ? { ...x, saved: Math.max(0, x.saved + amount) } : x); saveLocal(); }
+  },
+  async removeGoal(id){
+    if (cloud()) await api('/api/goals?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    state.goals = state.goals.filter(x => x.id !== id); saveLocal();
   },
   async addProject(p){
     if (cloud()) { const r = await api('/api/projects', { body: p }); state.projects.push(r.item); return r.item; }
     const item = { id: Date.now(), name: p.name, note: p.note || '', start_date: p.start_date || today(), status: 'active' };
-    state.projects.push(item); LS.set('finora_projects', state.projects); return item;
+    state.projects.push(item); saveLocal(); return item;
   },
   async updateProject(p){
     if (cloud()) { const r = await api('/api/projects', { body: { action: 'update', ...p } }); state.projects = state.projects.map(x => x.id === p.id ? r.item : x); }
-    else { state.projects = state.projects.map(x => x.id === p.id ? { ...x, ...p } : x); LS.set('finora_projects', state.projects); }
+    else { state.projects = state.projects.map(x => x.id === p.id ? { ...x, ...p } : x); saveLocal(); }
   },
   async removeProject(id){
     if (cloud()) await api('/api/projects?id=' + encodeURIComponent(id), { method: 'DELETE' });
     state.projects = state.projects.filter(x => x.id !== id);
     state.tx.forEach(t => { if (t.project_id === id) t.project_id = null; });
-    if (!cloud()) { LS.set('finora_projects', state.projects); LS.set('finora_tx', state.tx); }
-  },
-  async removeDebt(id){
-    if (cloud()) await api('/api/debts?id=' + encodeURIComponent(id), { method: 'DELETE' });
-    state.debts = state.debts.filter(x => x.id !== id);
-    if (!cloud()) LS.set('finora_debts', state.debts);
+    saveLocal();
   }
 };
-function sortAll(){ state.tx.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : b.id - a.id)); }
+function sortAll(){
+  state.tx.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : String(b.created_at || '').localeCompare(String(a.created_at || '')) || b.id - a.id));
+}
 
 /* ---------- navigatsiya ---------- */
-const TITLES = { home: 'Bosh sahifa', transactions: 'Tranzaksiyalar', debts: 'Qarzlar', reports: 'Hisobot', news: 'Yangiliklar', settings: 'Sozlamalar', admin: 'Super admin', project: 'Loyiha' };
-/* Orqaga tugmasi (telefon va brauzer):
-   bosh sahifa -> bo'lim: tarixga yoziladi; bo'lim -> boshqa bo'lim: almashtiriladi;
-   shuning uchun istalgan bo'limdan "orqaga" bosilsa bosh sahifaga qaytadi,
-   bosh sahifada "orqaga" bosilsa ilovadan chiqadi. Ochiq oyna "orqaga" bilan yopiladi. */
+const TITLES = { home: 'FINORA', transactions: 'Operatsiyalar', debts: 'Qarzlar', reports: 'FINORA', news: 'Yangiliklar', settings: 'Sozlamalar', admin: 'Super admin', project: 'Loyiha' };
+const NAV_OF = { project: 'home', news: 'settings', admin: 'settings' };
+/* Orqaga tugmasi: bosh sahifadan bo'limga o'tish tarixga yoziladi, bo'limlar orasida almashtiriladi.
+   Shuning uchun istalgan bo'limda "orqaga" bosilsa bosh sahifaga qaytadi; ochiq oyna "orqaga" bilan yopiladi. */
 let closingModal = false, afterModalClose = null;
+function setHeaderButton(p){
+  const b = $('hdrBtn'); b.className = 'hbtn'; b.onclick = null;
+  const plus = (fn, label) => { b.innerHTML = I('plus'); b.classList.add('show'); b.onclick = fn; b.setAttribute('aria-label', label); };
+  if (p === 'home') plus(() => openModal('add'), 'Qo‘shish');
+  else if (p === 'transactions') plus(() => openModal('income'), 'Operatsiya qo‘shish');
+  else if (p === 'debts') plus(() => openModal(state.debtTab === 'goals' ? 'goal' : 'debt'), 'Qo‘shish');
+  else if (p === 'project') plus(() => openModal('income', { project: state.currentProject }), 'Amal qo‘shish');
+  else if (p === 'news' && isAdmin()) plus(() => openModal('news'), 'Yangilik qo‘shish');
+  else if (p === 'reports') { b.innerHTML = I('download') + '<span>CSV</span>'; b.classList.add('show', 'out'); b.onclick = exportCSV; b.setAttribute('aria-label', 'CSV yuklab olish'); }
+}
 function showPage(p){
   if (!TITLES[p]) p = 'home';
   if (p === 'admin' && !isAdmin()) p = 'home';
@@ -459,20 +593,23 @@ function showPage(p){
   state.page = p;
   document.body.className = document.body.className.replace(/\bp-\S+/g, '').trim() + ' p-' + p;
   document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x.id === p));
-  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x.dataset.page === (p === 'project' ? 'home' : p)));
+  const navp = NAV_OF[p] || p;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.page === navp));
   $('pageTitle').textContent = p === 'project' ? (projectById(state.currentProject) || {}).name || 'Loyiha' : TITLES[p];
+  setHeaderButton(p);
   if (p === 'admin') loadAdmin();
   if (p === 'news') renderNews();
   if (p === 'project') renderProject();
+  if (p === 'reports') renderReport();
   window.scrollTo(0, 0);
 }
 function go(p, opts = {}){
   if (p === 'admin' && !isAdmin()) { openModal('admin'); return; }
   if (opts.project != null) state.currentProject = opts.project;
   const cur = state.page;
-  if (p === cur && p !== 'project') { window.scrollTo(0, 0); return; }
+  if (p === cur && p !== 'project') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (p === 'home') {
-    if (history.state && history.state.depth === 1) { history.back(); return; } // popstate bosh sahifani ochadi
+    if (history.state && history.state.depth === 1) { history.back(); return; }
     history.replaceState({ page: 'home', depth: 0 }, '', location.pathname);
   } else {
     const st = { page: p, depth: 1, project: state.currentProject };
@@ -490,38 +627,73 @@ window.addEventListener('popstate', e => {
 });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-page]'); if (b) go(b.dataset.page); });
 
-/* ---------- mavzu ---------- */
+// Segment tugmalar
+function bindSeg(id, fn){
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    fn(b.dataset.v);
+  });
+}
+bindSeg('txSeg', v => { state.txFilter = v; renderTx(); });
+bindSeg('debtSeg', v => { state.debtFilter = v; renderDebts(); });
+bindSeg('debtTabs', v => { state.debtTab = v; renderDebts(); setHeaderButton('debts'); });
+bindSeg('repSeg', v => { state.rep = v; renderReport(); });
+$('searchTx').addEventListener('input', () => renderTx());
+
+/* ---------- mavzu va maxfiylik ---------- */
 function applyTheme(light){
   document.body.classList.toggle('light', light);
-  $('themeText').textContent = light ? 'Yorug‘ rejim' : 'Qorong‘i rejim';
-  $('themeBtn').textContent = light ? '☾' : '☼';
-  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = light ? '#eef3f1' : '#0d1113';
+  $('swTheme').classList.toggle('on', !light);
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = light ? '#f2f4f3' : '#0e1011';
 }
-function toggleTheme(){ const light = !document.body.classList.contains('light'); applyTheme(light); LS.set('finora_theme', light ? 'light' : 'dark'); toast(light ? 'Yorug‘ rejim yoqildi' : 'Qorong‘i rejim yoqildi'); }
-$('themeBtn').onclick = toggleTheme;
+function toggleTheme(){ const light = !document.body.classList.contains('light'); applyTheme(light); LS.set('finora_theme', light ? 'light' : 'dark'); }
+function toggleHide(){ state.hide = !state.hide; LS.set('finora_hide', state.hide); render(); }
 
-/* ---------- modal oynalar ---------- */
+/* ---------- oynalar ---------- */
 let kind = 'income';
 const CATS = {
-  income: ['Maosh', 'Biznes', 'Qo‘shimcha ish', 'Sovg‘a', 'Umumiy', 'Boshqa'],
-  expense: ['Oziq-ovqat', 'Transport', 'Uy-joy', 'Kommunal', 'Ta’lim', 'Sog‘liq', 'Kiyim', 'Ko‘ngilochar', 'Umumiy', 'Boshqa']
+  income: ['Mahsulot savdosi', 'Xizmat ko‘rsatish', 'Maosh', 'Biznes', 'Sovg‘a', 'Boshqa daromad'],
+  expense: ['Tovar xaridi', 'Yetkazib berish', 'Ijara', 'Ish haqi', 'Kommunal', 'Transport', 'Oziq-ovqat', 'Soliq', 'Reklama', 'Sog‘liq', 'Boshqa xarajat']
 };
+const CAT_ICON = {
+  'Mahsulot savdosi': 'cart', 'Xizmat ko‘rsatish': 'wrench', 'Maosh': 'coins', 'Biznes': 'briefcase', 'Qo‘shimcha ish': 'briefcase', 'Sovg‘a': 'gift',
+  'Tovar xaridi': 'box', 'Yetkazib berish': 'truck', 'Ijara': 'building', 'Uy-joy': 'building', 'Ish haqi': 'users', 'Kommunal': 'bolt',
+  'Transport': 'car', 'Oziq-ovqat': 'food', 'Soliq': 'receipt', 'Reklama': 'megaphone', 'Sog‘liq': 'heart', 'Kiyim': 'gift', 'Ko‘ngilochar': 'gift', 'Ta’lim': 'news'
+};
+const catIcon = (c, type) => CAT_ICON[c] || (type === 'income' ? 'arrDL' : type === 'expense' ? 'arrUR' : 'wallet');
 let modalOpts = {};
+const segHtml = (id, items, val) => `<div class="seg" id="${id}">${items.map(([v, l]) => `<button type="button" data-v="${v}"${v === val ? ' class="on"' : ''}>${l}</button>`).join('')}</div>`;
 function projectOptions(selected){
   const act = state.projects.filter(p => p.status !== 'done' || p.id === selected);
   return '<option value="">— Loyihasiz —</option>' + act.map(p => `<option value="${Number(p.id)}"${p.id === selected ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
 }
+function segVal(id){ const b = $(id) && $(id).querySelector('button.on'); return b ? b.dataset.v : ''; }
 function openModal(k, opts = {}){
   kind = k; modalOpts = opts; $('modalErr').textContent = ''; $('modalSave').disabled = false;
+  $('modalActions').style.display = 'flex';
   let title = '', fields = '', save = 'Saqlash';
-  if (k === 'income' || k === 'expense') {
-    title = k === 'income' ? 'Daromad qo‘shish' : 'Xarajat qo‘shish';
-    fields = `<label>Turi<select class="field" id="fType"><option value="income"${k === 'income' ? ' selected' : ''}>Daromad</option><option value="expense"${k === 'expense' ? ' selected' : ''}>Xarajat</option></select></label>
-      <label>Nomi<input class="field" id="fName" maxlength="80" placeholder="${k === 'income' ? 'Masalan, Ish haqi' : 'Masalan, Korzinka'}" required></label>
-      <label>Summa (so‘m)<input class="field" id="fAmount" inputmode="numeric" placeholder="500 000" required></label>
+  if (k === 'add') {
+    title = 'Nima qo‘shamiz?';
+    const it = (fn, ic, t, s) => `<button type="button" onclick="${fn}"><span class="ibox">${I(ic)}</span><span><b>${t}</b><small>${s}</small></span></button>`;
+    fields = `<div class="sheetlist">${it("openModal('income')", 'arrDL', 'Kirim', 'Savdo, xizmat, maosh')}${it("openModal('expense')", 'arrUR', 'Chiqim', 'Tovar xaridi, ijara, yetkazib berish')}${it("openModal('debt')", 'users', 'Qarz', 'Berdim yoki oldim')}${it("openModal('goal')", 'target', 'Maqsad', 'Jamg‘arma rejasi')}${it("openModal('project')", 'folder', 'Loyiha / ish', 'Do‘kon, buyurtma, sex')}</div>`;
+    $('modalActions').style.display = 'none';
+  } else if (k === 'income' || k === 'expense') {
+    title = 'Yangi operatsiya';
+    fields = `${segHtml('fType', [['income', 'Kirim'], ['expense', 'Chiqim']], k)}
+      <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
       <label>Kategoriya<select class="field" id="fCategory">${CATS[k].map(c => `<option>${c}</option>`).join('')}</select></label>
+      <label>Izoh / nomi (ixtiyoriy)<input class="field" id="fName" maxlength="80" placeholder="Masalan: Mahsulot savdosi"></label>
+      <label>To‘lov turi${segHtml('fMethod', [['karta', 'Karta'], ['naqd', 'Naqd'], ['otkazma', 'O‘tkazma']], 'naqd')}</label>
       <label>Sana<input class="field" id="fDate" type="date" value="${today()}" max="${today()}"></label>
       ${state.projects.length ? `<label>Loyiha<select class="field" id="fProject">${projectOptions(opts.project != null ? opts.project : null)}</select></label>` : ''}`;
+  } else if (k === 'tx') {
+    const x = state.tx.find(t => t.id === opts.id); if (!x) return;
+    const pj = x.project_id ? projectById(x.project_id) : null;
+    title = x.name;
+    const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+    fields = `<div class="detail">${kv('Summa', `<span class="${x.type === 'income' ? 'pos' : ''}">${esc(money(x.type === 'income' ? x.amount : -x.amount, true))}</span>`)}${kv('Turi', x.type === 'income' ? 'Kirim' : 'Chiqim')}${kv('Kategoriya', esc(x.category))}${x.method ? kv('To‘lov turi', METHOD[x.method] || esc(x.method)) : ''}${kv('Sana', esc(dayName(x.date)) + (txTime(x) ? ', ' + txTime(x) : ''))}${pj ? kv('Loyiha', esc(pj.name)) : ''}</div>`;
+    save = 'O‘chirish';
   } else if (k === 'project') {
     const ed = opts.edit != null ? projectById(opts.edit) : null;
     title = ed ? 'Loyihani tahrirlash' : 'Yangi ish boshlash'; save = ed ? 'Saqlash' : 'Boshlash';
@@ -530,26 +702,52 @@ function openModal(k, opts = {}){
       <label>Izoh (ixtiyoriy)<input class="field" id="fNote" maxlength="300" value="${ed ? esc(ed.note || '') : ''}" placeholder="Qisqa tavsif"></label>`;
   } else if (k === 'debt') {
     title = 'Qarz qo‘shish';
-    fields = `<label>Shaxs nomi<input class="field" id="fName" maxlength="80" placeholder="Ism yoki izoh" required></label>
-      <label>Summa (so‘m)<input class="field" id="fAmount" inputmode="numeric" placeholder="100 000" required></label>
-      <label>Qarz turi<select class="field" id="fDirection"><option value="to">U menga qarz</option><option value="from">Men qarzman</option></select></label>
-      <label>Qaytarish sanasi<input class="field" id="fDate" type="date"></label>`;
+    fields = `${segHtml('fDirection', [['to', 'Berdim'], ['from', 'Oldim']], 'to')}
+      <label>Kim (ism yoki firma)<input class="field" id="fName" maxlength="80" placeholder="Masalan: Aziz Karimov" required></label>
+      <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
+      <label>Qaytarish muddati<input class="field" id="fDate" type="date"></label>`;
+  } else if (k === 'debtView') {
+    const x = state.debts.find(d => d.id === opts.id); if (!x) return;
+    title = x.name;
+    const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+    fields = `<div class="detail">${kv('Summa', `<span class="${x.direction === 'to' ? 'pos' : 'neg'}">${esc(money(x.amount))}</span>`)}${kv('Turi', x.direction === 'to' ? 'Berdim — u menga qaytaradi' : 'Oldim — men qaytaraman')}${kv('Muddat', x.date ? esc(dayName(x.date)) + ' gacha' : 'Belgilanmagan')}</div>`;
+    save = 'Qarz yopildi';
+  } else if (k === 'goal') {
+    title = 'Yangi maqsad'; save = 'Qo‘shish';
+    fields = `<label>Maqsad nomi<input class="field" id="fName" maxlength="80" placeholder="Masalan: Yangi uskuna" required></label>
+      <label>Kerakli summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
+      <label>Hozir bor (ixtiyoriy)<input class="field" id="fSaved" inputmode="numeric" placeholder="0"></label>
+      <label>Muddat (ixtiyoriy)<input class="field" id="fDate" type="date"></label>`;
+  } else if (k === 'goalView') {
+    const g = state.goals.find(x => x.id === opts.id); if (!g) return;
+    title = g.name; save = 'Saqlash';
+    fields = `<div class="detail"><div class="kv"><span>Yig‘ilgan</span><span class="pos">${esc(money(g.saved))}</span></div><div class="kv"><span>Kerak</span><span>${esc(money(g.target))}</span></div>${g.deadline ? `<div class="kv"><span>Muddat</span><span>${esc(dayName(g.deadline))}</span></div>` : ''}</div>
+      ${segHtml('fGoalOp', [['add', 'Qo‘shish'], ['sub', 'Ayirish']], 'add')}
+      <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
+      <button type="button" class="btn red" onclick="deleteGoal(${Number(g.id)})">Maqsadni o‘chirish</button>`;
   } else if (k === 'login' || k === 'register') {
     const reg = k === 'register';
     title = reg ? 'Ro‘yxatdan o‘tish' : 'Hisobga kirish'; save = reg ? 'Hisob ochish' : 'Kirish';
     fields = `${reg ? `<label>Ismingiz<input class="field" id="fName" maxlength="60" autocomplete="name" required></label>` : ''}
       <label>Login<input class="field" id="fLogin" autocapitalize="none" autocomplete="username" placeholder="masalan: ali_2000" required></label>
       <label>Parol${reg ? ' (kamida 6 belgi)' : ''}<input class="field" id="fPass" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required></label>
-      <div class="muted" style="font-size:13px">${reg ? 'Hisobingiz bormi?' : 'Hisobingiz yo‘qmi?'} <a href="#" style="color:var(--green)" onclick="event.preventDefault();openModal('${reg ? 'login' : 'register'}')">${reg ? 'Kirish' : 'Ro‘yxatdan o‘tish'}</a></div>`;
+      <div class="muted" style="font-size:14px">${reg ? 'Hisobingiz bormi?' : 'Hisobingiz yo‘qmi?'} <a href="#" style="color:var(--pos);font-weight:700" onclick="event.preventDefault();openModal('${reg ? 'login' : 'register'}')">${reg ? 'Kirish' : 'Ro‘yxatdan o‘tish'}</a></div>`;
+  } else if (k === 'profile') {
+    title = 'Profil';
+    fields = `<label>Ismingiz<input class="field" id="fName" maxlength="60" value="${esc(cloud() ? state.user.name : LS.get('finora_name', ''))}" placeholder="Ism familiya"></label>
+      <label>Kim sifatida (ixtiyoriy)<input class="field" id="fRole" maxlength="40" value="${esc(LS.get('finora_role', ''))}" placeholder="Masalan: Biznes egasi, Kassir"></label>`;
+  } else if (k === 'currency') {
+    title = 'Valyuta';
+    fields = `${segHtml('fCur', [['UZS', 'So‘m'], ['USD', 'Dollar']], state.currency)}<div class="muted" style="font-size:14px">Dollar tanlansa, summalar Markaziy bank kursi bo‘yicha ko‘rsatiladi. Yozuvlar so‘mda saqlanadi.</div>`;
   } else if (k === 'admin') {
-    title = '♛ Super admin kirishi'; save = 'Kirish';
+    title = 'Super admin kirishi'; save = 'Kirish';
     fields = `<label>Admin login<input class="field" id="fLogin" autocapitalize="none" autocomplete="username" required></label>
       <label>Parol<input class="field" id="fPass" type="password" autocomplete="current-password" required></label>
-      <div class="muted" style="font-size:12px">Login va parol Vercel sozlamalarida (ADMIN_LOGIN, ADMIN_PASSWORD) saqlanadi va serverda tekshiriladi.</div>`;
+      <div class="muted" style="font-size:13px">Login va parol serverda tekshiriladi.</div>`;
   } else if (k === 'password') {
-    title = 'Parolni almashtirish';
+    title = 'Xavfsizlik: parolni almashtirish';
     fields = `<label>Eski parol<input class="field" id="fOld" type="password" autocomplete="current-password" required></label>
-      <label>Yangi parol<input class="field" id="fPass" type="password" autocomplete="new-password" required></label>`;
+      <label>Yangi parol (kamida 6 belgi)<input class="field" id="fPass" type="password" autocomplete="new-password" required></label>`;
   } else if (k === 'news') {
     title = 'Yangilik qo‘shish';
     fields = `<label>Sarlavha<input class="field" id="fName" maxlength="140" required></label>
@@ -558,13 +756,17 @@ function openModal(k, opts = {}){
       <label>Belgi (emoji)<input class="field" id="fIcon" maxlength="4" value="✦"></label>`;
   }
   $('modalTitle').textContent = title; $('modalSave').textContent = save; $('modalFields').innerHTML = fields;
+  $('modalSave').className = (k === 'tx' || k === 'debtView') ? 'btn red' : 'btn';
+  if (k === 'debtView') $('modalSave').className = 'btn';
   if (!$('modalBack').classList.contains('show')) history.pushState({ ...(history.state || {}), modal: true }, '', location.href);
   $('modalBack').classList.add('show');
-  const amt = $('fAmount');
-  if (amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, ''); amt.value = d ? fmtNum(+d) : ''; });
-  const ft = $('fType');
-  if (ft) ft.addEventListener('change', () => { kind = ft.value; $('fCategory').innerHTML = CATS[kind].map(c => `<option>${c}</option>`).join(''); $('modalTitle').textContent = kind === 'income' ? 'Daromad qo‘shish' : 'Xarajat qo‘shish'; });
-  setTimeout(() => { const f = $('modalFields').querySelector('input'); if (f) f.focus(); }, 60);
+  $('modalFields').querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (s.id === 'fType') { kind = b.dataset.v; $('fCategory').innerHTML = CATS[kind].map(c => `<option>${c}</option>`).join(''); }
+  }));
+  ['fAmount', 'fSaved'].forEach(id => { const amt = $(id); if (amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, '').slice(0, 15); amt.value = d ? fmtNum(+d) : ''; }); });
+  setTimeout(() => { const f = $('fAmount') || $('modalFields').querySelector('input:not([type=date])'); if (f && k !== 'tx' && k !== 'debtView') f.focus(); }, 80);
 }
 function closeModal(then){
   if (!$('modalBack').classList.contains('show')) { if (then) then(); return; }
@@ -579,17 +781,38 @@ $('modalForm').addEventListener('submit', e => { e.preventDefault(); saveModal()
 async function saveModal(){
   const err = m => { $('modalErr').textContent = m; };
   const v = id => ($(id) ? $(id).value.trim() : '');
+  const num = id => +v(id).replace(/\D/g, '');
   const btn = $('modalSave'); btn.disabled = true;
+  const fail = m => { err(m); btn.disabled = false; };
   try {
-    if (kind === 'income' || kind === 'expense' || kind === 'debt') {
-      const name = v('fName'), amount = +v('fAmount').replace(/\D/g, '');
-      if (!name || !amount || amount < 1) { err('Nomi va musbat summani kiriting.'); btn.disabled = false; return; }
-      if (kind === 'debt') await Data.addDebt({ name, amount, direction: v('fDirection'), date: v('fDate') });
-      else await Data.addTx({ name, amount, type: kind, category: v('fCategory'), date: v('fDate') || today(), project_id: v('fProject') ? Number(v('fProject')) : null });
-      closeModal(); render(); toast('Ma’lumot saqlandi');
+    if (kind === 'income' || kind === 'expense') {
+      const amount = num('fAmount'), category = v('fCategory');
+      if (!amount) return fail('Summani kiriting.');
+      await Data.addTx({ name: v('fName') || category, amount, type: kind, category, method: segVal('fMethod'), date: v('fDate') || today(), project_id: v('fProject') ? Number(v('fProject')) : null });
+      closeModal(); render(); toast('Operatsiya saqlandi');
+    } else if (kind === 'tx') {
+      if (!window.confirm('Bu operatsiya o‘chirilsinmi?')) { btn.disabled = false; return; }
+      await Data.removeTx(modalOpts.id); closeModal(); render(); toast('Operatsiya o‘chirildi');
+    } else if (kind === 'debt') {
+      const name = v('fName'), amount = num('fAmount');
+      if (!name || !amount) return fail('Ism va summani kiriting.');
+      await Data.addDebt({ name, amount, direction: segVal('fDirection') || 'to', date: v('fDate') });
+      closeModal(); render(); toast('Qarz saqlandi');
+    } else if (kind === 'debtView') {
+      await Data.removeDebt(modalOpts.id); closeModal(); render(); toast('Qarz yopildi');
+    } else if (kind === 'goal') {
+      const name = v('fName'), target = num('fAmount');
+      if (!name || !target) return fail('Nom va kerakli summani kiriting.');
+      await Data.addGoal({ name, target, saved: num('fSaved'), deadline: v('fDate') });
+      closeModal(); state.debtTab = 'goals'; render(); toast('Maqsad qo‘shildi');
+    } else if (kind === 'goalView') {
+      const amount = num('fAmount');
+      if (!amount) return fail('Summani kiriting.');
+      await Data.depositGoal(modalOpts.id, segVal('fGoalOp') === 'sub' ? -amount : amount);
+      closeModal(); render(); toast('Maqsad yangilandi');
     } else if (kind === 'project') {
       const name = v('fName');
-      if (!name) { err('Loyiha nomini kiriting.'); btn.disabled = false; return; }
+      if (!name) return fail('Loyiha nomini kiriting.');
       const data = { name, start_date: v('fDate') || today(), note: v('fNote') };
       if (modalOpts.edit != null) {
         const old = projectById(modalOpts.edit);
@@ -601,31 +824,41 @@ async function saveModal(){
       }
     } else if (kind === 'login' || kind === 'register') {
       const reg = kind === 'register';
-      const localTx = LS.get('finora_tx', []), localDebts = LS.get('finora_debts', []), localPj = LS.get('finora_projects', []);
+      const local = { tx: LS.get('finora_tx', []), debts: LS.get('finora_debts', []), pj: LS.get('finora_projects', []), goals: LS.get('finora_goals', []) };
       const r = await api('/api/auth', { body: { action: reg ? 'register' : 'login', login: v('fLogin'), password: $('fPass').value, name: v('fName') } });
       state.token = r.token; state.user = r.user; LS.set('finora_token', r.token); LS.set('finora_user', r.user);
       await new Promise(res => closeModal(res));
-      const n = localTx.length + localDebts.length + localPj.length;
+      const n = local.tx.length + local.debts.length + local.pj.length + local.goals.length;
       if (n && window.confirm('Bu qurilmada ' + n + ' ta yozuv bor. Ularni hisobingizga ko‘chiraymi?')) {
-        // Avval loyihalar ko'chiriladi, keyin tranzaksiyalar yangi loyiha raqamlari bilan bog'lanadi.
         let map = {};
-        if (localPj.length) map = (await api('/api/projects', { body: { action: 'import', items: localPj } })).map || {};
-        if (localTx.length) await api('/api/tx', { body: { action: 'import', items: localTx.slice().reverse().map(t => ({ ...t, category: t.category || 'Umumiy', project_id: t.project_id != null ? map[String(t.project_id)] || null : null })) } });
-        if (localDebts.length) await api('/api/debts', { body: { action: 'import', items: localDebts.slice().reverse() } });
-        LS.del('finora_tx'); LS.del('finora_debts'); LS.del('finora_projects');
+        if (local.pj.length) map = (await api('/api/projects', { body: { action: 'import', items: local.pj } })).map || {};
+        if (local.tx.length) await api('/api/tx', { body: { action: 'import', items: local.tx.slice().reverse().map(t => ({ ...t, category: t.category || 'Umumiy', project_id: t.project_id != null ? map[String(t.project_id)] || null : null })) } });
+        if (local.debts.length) await api('/api/debts', { body: { action: 'import', items: local.debts.slice().reverse() } });
+        if (local.goals.length) await api('/api/goals', { body: { action: 'import', items: local.goals } });
+        ['finora_tx', 'finora_debts', 'finora_projects', 'finora_goals'].forEach(LS.del);
         toast(n + ' ta yozuv hisobingizga ko‘chirildi');
       } else toast('Xush kelibsiz, ' + r.user.name + '!');
       await Data.load(); render();
+    } else if (kind === 'profile') {
+      const name = v('fName');
+      LS.set('finora_role', v('fRole'));
+      if (cloud()) { if (name && name !== state.user.name) { const r = await api('/api/auth', { body: { action: 'profile', name } }); state.user = r.user; LS.set('finora_user', r.user); } }
+      else LS.set('finora_name', name);
+      closeModal(); render(); toast('Profil saqlandi');
+    } else if (kind === 'currency') {
+      state.currency = segVal('fCur') || 'UZS'; LS.set('finora_currency', state.currency);
+      if (state.currency === 'USD' && !state.usd) await loadUsd();
+      closeModal(); render();
     } else if (kind === 'admin') {
       const r = await api('/api/admin', { body: { action: 'login', login: v('fLogin'), password: $('fPass').value } });
       state.adminToken = r.token; try { sessionStorage.setItem('finora_admin', r.token); } catch {}
-      renderIdentity(); toast('Super admin rejimi yoqildi'); closeModal(() => go('admin'));
+      render(); toast('Super admin rejimi yoqildi'); closeModal(() => go('admin'));
     } else if (kind === 'password') {
       await api('/api/auth', { body: { action: 'password', old: $('fOld').value, password: $('fPass').value } });
       closeModal(); toast('Parol almashtirildi');
     } else if (kind === 'news') {
       const title = v('fName'), body = v('fBody');
-      if (!title || !body) { err('Sarlavha va matnni kiriting.'); btn.disabled = false; return; }
+      if (!title || !body) return fail('Sarlavha va matnni kiriting.');
       await api('/api/news', { admin: true, body: { title, body, category: v('fCategory'), icon: v('fIcon') } });
       closeModal(); await Data.loadNews(); renderNews(); toast('Yangilik qo‘shildi');
     }
@@ -636,140 +869,184 @@ async function saveModal(){
     btn.disabled = false;
   }
 }
+async function deleteGoal(id){
+  if (!window.confirm('Bu maqsad o‘chirilsinmi?')) return;
+  try { await Data.removeGoal(id); closeModal(); render(); toast('Maqsad o‘chirildi'); } catch (e) { toast(e.message); }
+}
 
 /* ---------- hisob ---------- */
 function logout(silent){
   state.token = ''; state.user = null; LS.del('finora_token'); LS.del('finora_user'); LS.del('finora_cache');
   if (!silent) toast('Hisobdan chiqdingiz');
 }
-async function doLogout(){ logout(); await Data.load(); render(); }
+async function doLogout(){ if (!window.confirm('Hisobdan chiqasizmi?')) return; logout(); await Data.load(); render(); }
 function adminLogout(silent){
   state.adminToken = ''; try { sessionStorage.removeItem('finora_admin'); } catch {}
-  renderIdentity(); if (!silent) toast('Admin rejimidan chiqildi');
-  if (state.page === 'admin') go('home');
-  renderNews();
-}
-$('authBtn').onclick = () => { if (cloud()) go('settings'); else openModal('login'); };
-$('pbMain').onclick = () => { if (cloud()) openModal('password'); else openModal('login'); };
-$('roleBtn').onclick = () => { if (isAdmin()) adminLogout(); else openModal('admin'); };
-
-async function saveProfile(){
-  const name = $('profileName').value.trim();
-  state.currency = $('currencySel').value; LS.set('finora_currency', state.currency);
-  if (state.currency === 'USD' && !state.usd) await loadUsd();
-  try {
-    if (cloud() && name && name !== state.user.name) { const r = await api('/api/auth', { body: { action: 'profile', name } }); state.user = r.user; LS.set('finora_user', r.user); }
-    else if (!cloud()) LS.set('finora_name', name);
-    render(); toast('Profil saqlandi');
-  } catch (e) { toast(e.message); }
+  if (!silent) toast('Admin rejimidan chiqildi');
+  if (state.page === 'admin') go('settings');
+  render();
 }
 async function loadUsd(){
   try { const r = await api('/api/rates'); const u = r.rates.find(x => x.code === 'USD'); if (u) { state.usd = u.rate / (u.nominal || 1); LS.set('finora_usd', state.usd); } }
-  catch { if (!state.usd) { toast('Dollar kursini olib bo‘lmadi, summalar so‘mda ko‘rsatiladi'); } }
+  catch { if (!state.usd) toast('Dollar kursini olib bo‘lmadi, summalar so‘mda ko‘rsatiladi'); }
 }
 
 /* ---------- chizish ---------- */
+const amtHtml = (n, cls, sign) => { const [a, b] = moneyParts(n, sign); return `<span class="amt"><b class="${cls || ''}">${esc(a)}</b>${b ? `<small>${b}</small>` : ''}</span>`; };
+const emptyHtml = t => `<div class="empty">${t}</div>`;
+function txRow(x){
+  const time = txTime(x), pj = x.project_id ? projectById(x.project_id) : null;
+  const meta = [x.method ? METHOD[x.method] : x.category, time, pj ? pj.name : ''].filter(Boolean).map(esc).join(' · ');
+  return `<button class="row" type="button" onclick="openModal('tx',{id:${Number(x.id)}})"><span class="ibox">${I(catIcon(x.category, x.type))}</span><span class="main"><span class="t" style="display:block">${esc(x.name)}</span><span class="s" style="display:block">${meta}</span></span>${amtHtml(x.type === 'income' ? x.amount : -x.amount, x.type === 'income' ? 'pos' : '', true)}</button>`;
+}
+
 function renderIdentity(){
   const name = cloud() ? state.user.name : (LS.get('finora_name', '') || 'Mehmon');
-  $('avatar').textContent = (name.trim()[0] || 'M');
-  $('profileNameText').textContent = name;
-  $('roleText').textContent = isAdmin() ? 'Super admin' : cloud() ? '@' + state.user.login : 'Mehmon rejimi';
-  $('authLbl').textContent = cloud() ? state.user.login : 'Kirish';
-  $('roleLbl').textContent = isAdmin() ? 'Chiqish' : 'Admin';
-  $('authBtn').title = cloud() ? 'Hisob: @' + state.user.login : 'Hisobga kirish';
-  $('roleBtn').title = isAdmin() ? 'Admin rejimidan chiqish' : 'Super admin';
-  $('roleBtn').classList.toggle('on', isAdmin());
-  // Sozlamalardagi profil paneli
-  $('pbAvatar').textContent = (name.trim()[0] || 'M');
+  const role = LS.get('finora_role', '');
+  $('pbAvatar').textContent = initials(name);
   $('pbName').textContent = name;
-  $('pbSub').textContent = cloud() ? '@' + state.user.login + ' • parolni almashtirish' : 'Mehmon • hisobga kirish';
+  $('pbSub').textContent = isAdmin() ? 'Super admin' : role || (cloud() ? '@' + state.user.login : 'Mehmon • hisobga kiring');
+  $('profBtn').onclick = () => openModal(cloud() || LS.get('finora_name', '') ? 'profile' : 'login');
+  const d = new Date();
+  $('helloName').textContent = 'Assalomu alaykum' + (name && name !== 'Mehmon' ? ', ' + name.split(' ')[0] : '') + '! 👋';
+  $('helloDate').textContent = 'Bugun, ' + d.getDate() + '-' + MONTHS[d.getMonth()] + ', ' + d.getFullYear();
+  // Hisob holati kartasi
+  if (isAdmin()) { $('planTitle').textContent = 'Super admin'; $('planBadge').textContent = 'Faol'; $('planBadge').className = 'badge'; $('planSub').textContent = 'Tizim boshqaruvi yoqilgan'; $('planAct').innerHTML = 'Admin paneli' + I('chev'); $('planAct').onclick = () => go('admin'); }
+  else if (cloud()) { $('planTitle').textContent = 'Bulutli hisob'; $('planBadge').textContent = 'Faol'; $('planBadge').className = 'badge'; $('planSub').textContent = 'Ma’lumotlar serverda saqlanadi • @' + state.user.login; $('planAct').innerHTML = 'Profilni tahrirlash' + I('chev'); $('planAct').onclick = () => openModal('profile'); }
+  else { $('planTitle').textContent = 'Mehmon rejimi'; $('planBadge').textContent = 'Mahalliy'; $('planBadge').className = 'badge gray'; $('planSub').textContent = 'Ma’lumotlar faqat shu qurilmada saqlanadi'; $('planAct').innerHTML = 'Hisob ochish' + I('chev'); $('planAct').onclick = () => openModal('register'); }
+  $('swHide').classList.toggle('on', state.hide);
+  $('curText').textContent = state.currency === 'USD' ? 'Dollar' : 'So‘m';
+  const opt = (fn, ic, l, cls) => `<button class="opt${cls ? ' ' + cls : ''}" type="button" onclick="${fn}">${I(ic)}<span class="l">${l}</span>${cls ? '' : `<span class="chev">${I('chev')}</span>`}</button>`;
   const fresh = state.news.filter(n => n.created_at && (Date.now() - new Date(n.created_at).getTime()) < 7 * 864e5).length;
-  $('pbBadge').textContent = fresh; $('pbBadge').classList.toggle('on', fresh > 0);
-  $('adminNav').style.display = isAdmin() ? 'flex' : 'none';
-  $('addNewsBtn').style.display = isAdmin() ? 'inline-flex' : 'none';
-  $('welcomeTitle').textContent = cloud() ? 'Xush kelibsiz, ' + state.user.name + '! 👋' : 'Xush kelibsiz! 👋';
-  if (document.activeElement !== $('profileName')) $('profileName').value = cloud() ? state.user.name : LS.get('finora_name', '');
-  $('currencySel').value = state.currency;
-  $('accountBox').innerHTML = cloud()
-    ? `<div class="item"><div class="itemleft"><span class="itemicon">👤</span><div><strong>${esc(state.user.name)}</strong><small>@${esc(state.user.login)} • ma’lumotlar serverda saqlanadi</small></div></div></div>
-       <div class="accountrow"><button class="btn secondary" type="button" onclick="openModal('password')">Parolni almashtirish</button><button class="btn danger" type="button" onclick="doLogout()">Chiqish</button></div>`
-    : `<p class="muted" style="margin:0">Siz mehmon rejimidasiz: yozuvlar faqat shu qurilmada saqlanadi. Hisob ochsangiz, ma’lumotlaringiz serverda saqlanadi va boshqa qurilmadan ham ko‘rinadi.</p>
-       <div class="accountrow"><button class="btn" type="button" onclick="openModal('login')">Kirish</button><button class="btn secondary" type="button" onclick="openModal('register')">Ro‘yxatdan o‘tish</button></div>`;
+  $('accountList').innerHTML =
+    opt(cloud() ? "openModal('password')" : "toast('Xavfsizlik sozlamalari uchun hisobga kiring');openModal('login')", 'shield', 'Xavfsizlik') +
+    opt('exportCSV()', 'upload', 'Ma’lumotlarni yuklash') +
+    opt("go('news')", 'bell', 'Yangiliklar' + (fresh ? ` <span class="badge">${fresh}</span>` : '')) +
+    opt("go('admin')", 'crown', isAdmin() ? 'Admin paneli' : 'Super admin') +
+    (cloud() ? opt('doLogout()', 'logout', 'Chiqish', 'red') : opt("openModal('login')", 'login', 'Kirish / Ro‘yxatdan o‘tish'));
   $('secNotice').textContent = cloud()
-    ? 'Xavfsizlik: hisobingiz parol bilan himoyalangan, parollar serverda shifrlangan holda saqlanadi.'
-    : 'Mehmon rejimi: ma’lumotlar faqat shu brauzerda saqlanadi. Brauzer tozalansa, ular o‘chib ketadi. Saqlab qolish uchun hisob oching.';
-  $('sysStatus').textContent = state.serverOk === false ? '● Oflayn rejim' : '● Tizim faol';
+    ? 'Hisobingiz parol bilan himoyalangan. Parollar serverda shifrlangan holda saqlanadi.'
+    : 'Mehmon rejimi: ma’lumotlar faqat shu qurilmada. Saqlab qolish va boshqa qurilmada ko‘rish uchun hisob oching.';
 }
 
-function chartData(){
-  const out = [];
-  if (state.range === 'week') {
-    const D = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(); d.setDate(d.getDate() - i); const k = ymd(d);
-      let inc = 0, exp = 0; for (const x of state.tx) if (x.date === k) { if (x.type === 'income') inc += x.amount; else exp += x.amount; }
-      out.push({ label: i === 0 ? 'Bugun' : D[d.getDay()], inc, exp, title: k });
-    }
-  } else {
-    const M = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'];
-    const now = new Date();
-    for (let i = 5; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1); const k = ymd(d).slice(0, 7);
-      let inc = 0, exp = 0; for (const x of state.tx) if (x.date.slice(0, 7) === k) { if (x.type === 'income') inc += x.amount; else exp += x.amount; }
-      out.push({ label: M[d.getMonth()], inc, exp, title: k });
-    }
-  }
-  return out;
+function renderTx(){
+  const q = ($('searchTx').value || '').toLowerCase(), f = state.txFilter;
+  const list = state.tx.filter(x => (f === 'all' || x.type === f) && (!q || [x.name, x.category, METHOD[x.method] || ''].some(s => String(s).toLowerCase().includes(q))));
+  if (!list.length) { $('txGroups').innerHTML = `<div class="card">${emptyHtml(state.tx.length ? 'Qidiruv bo‘yicha hech narsa topilmadi.' : 'Hozircha operatsiyalar yo‘q. Yuqoridagi <b>＋</b> tugmasini bosing.')}</div>`; return; }
+  const groups = []; let cur = null;
+  for (const x of list) { if (!cur || cur.date !== x.date) { cur = { date: x.date, items: [] }; groups.push(cur); } cur.items.push(x); }
+  $('txGroups').innerHTML = groups.slice(0, 120).map(g => `<div class="group">${esc(dayGroup(g.date))}</div><div class="card list">${g.items.map(txRow).join('')}</div>`).join('');
 }
-function renderChart(){
-  // Asl kodda grafik o'zgarmas sonlardan chizilardi va "Hafta/Oy" tugmalari ishlamasdi.
-  const data = chartData(); const max = Math.max(1, ...data.map(d => Math.max(d.inc, d.exp)));
-  const empty = data.every(d => !d.inc && !d.exp);
-  $('chart').innerHTML = empty
-    ? '<div class="empty" style="flex:1;align-self:center">Bu davrda yozuvlar yo‘q</div>'
-    : data.map(d => `<div class="barwrap"><div style="display:flex;align-items:end;justify-content:center;gap:4px;height:100%;width:100%"><div class="bar" style="height:${d.inc ? Math.max(4, d.inc / max * 100) : 0}%" title="${d.title}: daromad ${money(d.inc)}"></div><div class="bar exp" style="height:${d.exp ? Math.max(4, d.exp / max * 100) : 0}%" title="${d.title}: xarajat ${money(d.exp)}"></div></div><small>${d.label}</small></div>`).join('');
-}
-$('rangeTabs').addEventListener('click', e => { const b = e.target.closest('button[data-range]'); if (!b) return; state.range = b.dataset.range; $('rangeTabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); renderChart(); });
 
-function render(){
-  const tx = state.tx, debts = state.debts;
-  const inc = tx.filter(x => x.type === 'income').reduce((a, x) => a + x.amount, 0);
-  const exp = tx.filter(x => x.type === 'expense').reduce((a, x) => a + x.amount, 0);
-  const net = inc - exp;
-  const mk = today().slice(0, 7);
-  const mNet = tx.filter(x => x.date.slice(0, 7) === mk).reduce((a, x) => a + (x.type === 'income' ? x.amount : -x.amount), 0);
-  $('incomeTotal').textContent = money(inc); $('expenseTotal').textContent = money(exp);
-  $('balanceTotal').textContent = money(net); $('profitTotal').textContent = money(mNet);
-  $('profitTotal').style.color = mNet < 0 ? 'var(--red)' : '';
-  $('rIncome').textContent = money(inc); $('rExpense').textContent = money(exp); $('rNet').textContent = money(net); $('rCount').textContent = tx.length;
-
-  const recent = tx.slice(0, 4);
-  $('recentList').innerHTML = recent.length ? recent.map(x => `<div class="item"><div class="itemleft"><span class="itemicon">${x.type === 'income' ? '↗' : '↘'}</span><div><strong>${esc(x.name)}</strong><small>${esc(x.category)} • ${esc(x.date)}</small></div></div><b class="${x.type === 'income' ? 'positive' : 'negative'}">${x.type === 'income' ? '+' : '−'}${money(x.amount)}</b></div>`).join('') : '<div class="empty">Hali ma’lumot yo‘q</div>';
-
-  const q = ($('searchTx').value || '').toLowerCase(), f = $('filterTx').value || 'all';
-  const filtered = tx.filter(x => (f === 'all' || x.type === f) && (String(x.name).toLowerCase().includes(q) || String(x.category).toLowerCase().includes(q)));
-  $('txCards').innerHTML = filtered.map(x => txRow(x, true)).join('');
-  $('txTable').innerHTML = filtered.map(x => `<tr><td><strong>${esc(x.name)}</strong>${x.project_id && projectById(x.project_id) ? `<br><small class="muted">▸ ${esc(projectById(x.project_id).name)}</small>` : ''}</td><td>${esc(x.category)}</td><td>${esc(x.date)}</td><td><span class="tag ${x.type === 'expense' ? 'red' : ''}">${x.type === 'income' ? 'Daromad' : 'Xarajat'}</span></td><td class="${x.type === 'income' ? 'positive' : 'negative'}">${money(x.amount)}</td><td><button class="ghost" onclick="removeTx(${Number(x.id)})" aria-label="O‘chirish">✕</button></td></tr>`).join('');
-  $('txEmpty').style.display = filtered.length ? 'none' : 'block';
-  $('txEmpty').textContent = tx.length ? 'Qidiruv bo‘yicha hech narsa topilmadi.' : 'Hozircha yozuvlar yo‘q. Birinchi tranzaksiyani qo‘shing.';
-
+function renderDebts(){
+  const debts = state.debts;
+  $('debtPane').style.display = state.debtTab === 'debts' ? '' : 'none';
+  $('goalPane').style.display = state.debtTab === 'goals' ? '' : 'none';
+  $('debtTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === state.debtTab));
   const to = debts.filter(x => x.direction === 'to').reduce((a, x) => a + x.amount, 0);
   const from = debts.filter(x => x.direction === 'from').reduce((a, x) => a + x.amount, 0);
-  $('owedToYou').textContent = money(to); $('youOwe').textContent = money(from);
-  const df = $('debtFilter').value || 'all', ds = debts.filter(x => df === 'all' || x.direction === df);
+  $('owedToYou').textContent = money(to); $('youOwe').textContent = money(from); $('homeOwed').textContent = money(to);
+  const ds = debts.filter(x => state.debtFilter === 'all' || x.direction === state.debtFilter)
+    .slice().sort((a, b) => (a.date || '9999') < (b.date || '9999') ? -1 : 1);
   const t = today();
-  $('debtList').innerHTML = ds.length ? ds.map(x => { const late = x.date && x.date < t; return `<div class="item"><div class="itemleft"><span class="itemicon">▣</span><div><strong>${esc(x.name)}</strong><small>${x.direction === 'to' ? 'Sizga qarz' : 'Siz qarzdorsiz'} • ${x.date ? esc(x.date) + (late ? ' • <span class="negative">muddati o‘tgan</span>' : '') : 'Sana belgilanmagan'}</small></div></div><div style="display:flex;align-items:center;gap:8px"><b class="${x.direction === 'to' ? 'positive' : 'negative'}">${money(x.amount)}</b><button class="ghost" onclick="removeDebt(${Number(x.id)})" aria-label="O‘chirish">✕</button></div></div>`; }).join('') : '<div class="empty">Qarzlar yo‘q. Yangi qarz qo‘shishingiz mumkin.</div>';
+  $('debtList').innerHTML = ds.length ? ds.map(x => {
+    const late = x.date && x.date < t;
+    const sub = x.date ? (late ? `<span class="neg">Muddati o‘tgan · ${esc(dayName(x.date))}</span>` : esc(dayName(x.date)) + ' gacha') : (x.direction === 'to' ? 'Berdim · muddatsiz' : 'Oldim · muddatsiz');
+    return `<button class="row" type="button" onclick="openModal('debtView',{id:${Number(x.id)}})"><span class="ava">${esc(initials(x.name))}</span><span class="main"><span class="t" style="display:block">${esc(x.name)}</span><span class="s" style="display:block">${sub}</span></span>${amtHtml(x.amount, x.direction === 'to' ? 'pos' : 'neg')}</button>`;
+  }).join('') : emptyHtml('Ochiq qarzlar yo‘q. <b>＋</b> tugmasi bilan qarz qo‘shing.');
+  // Maqsadlar
+  const g = state.goals;
+  $('goalSaved').textContent = money(g.reduce((a, x) => a + x.saved, 0));
+  $('goalTarget').textContent = money(g.reduce((a, x) => a + x.target, 0));
+  $('goalList').innerHTML = g.length ? g.map(x => {
+    const p = Math.min(100, Math.round(x.saved / x.target * 100));
+    return `<button class="goal" type="button" style="display:block;width:100%;text-align:left" onclick="openModal('goalView',{id:${Number(x.id)}})"><div class="top"><span class="t">${esc(x.name)}</span><span class="p">${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="s"><span>${esc(money(x.saved))} / ${esc(money(x.target))}</span><span>${x.deadline ? esc(dayName(x.deadline)) + ' gacha' : ''}</span></div></button>`;
+  }).join('') : emptyHtml('Hali maqsad yo‘q. Masalan: yangi uskuna, ta’til yoki zaxira jamg‘arma. <b>＋</b> tugmasini bosing.');
+}
 
-  // Hisobot: xulosa + eng ko'p xarajat qilingan kategoriyalar
-  const byCat = {}; tx.filter(x => x.type === 'expense').forEach(x => byCat[x.category] = (byCat[x.category] || 0) + x.amount);
-  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  const top = cats[0];
-  $('reportSummary').textContent = tx.length ? `Jami ${tx.length} ta tranzaksiya qayd etilgan. Daromad ${money(inc)}, xarajat ${money(exp)}. ${net >= 0 ? 'Balansingiz ijobiy.' : 'Xarajatlar daromaddan yuqori.'}${top ? ` Eng ko‘p xarajat: ${top[0]} (${Math.round(top[1] / exp * 100)}%).` : ''}` : 'Ma’lumotlar qo‘shilgach, tahlil shu yerda ko‘rinadi.';
-  $('catList').innerHTML = cats.map(([c, a]) => `<div class="item"><div class="itemleft"><span class="itemicon">↘</span><div><strong>${esc(c)}</strong><small>${Math.round(a / exp * 100)}% xarajatlar</small></div></div><b class="negative">${money(a)}</b></div>`).join('');
+/* Hisobot: tanlangan davr bo'yicha sof pul oqimi (yig'ma chiziq) va xarajatlar tarkibi */
+function period(){
+  const now = new Date(), t = today();
+  if (state.rep === 'day') return { from: t, to: t, label: now.getDate() + '-' + MONTHS[now.getMonth()] + ', ' + now.getFullYear() };
+  if (state.rep === 'week') {
+    const s = new Date(now); s.setHours(0, 0, 0, 0); s.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    const e = new Date(s); e.setDate(s.getDate() + 6);
+    const lbl = s.getMonth() === e.getMonth() ? `${s.getDate()}–${e.getDate()}-${MONTHS[e.getMonth()]}` : `${s.getDate()}-${MONTHS[s.getMonth()]} – ${e.getDate()}-${MONTHS[e.getMonth()]}`;
+    return { from: ymd(s), to: ymd(e), start: s, label: lbl + ', ' + e.getFullYear() };
+  }
+  const s = new Date(now.getFullYear(), now.getMonth(), 1), e = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  return { from: ymd(s), to: ymd(e), start: s, label: MONTHS_CAP[now.getMonth()] + ', ' + now.getFullYear() };
+}
+function seriesFor(per, txs){
+  const now = new Date();
+  let n, labels, idx;
+  if (state.rep === 'day') {
+    n = now.getHours() + 1;
+    idx = x => { const tm = x.created_at ? new Date(x.created_at) : null; return tm && ymd(tm) === x.date ? tm.getHours() : 12; };
+    labels = [0, 1, 2, 3].map(k => pad(Math.round(k * (n - 1) / 3)) + ':00');
+  } else if (state.rep === 'week') {
+    n = ((now.getDay() + 6) % 7) + 1;
+    const D = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+    idx = x => Math.round((parseYmd(x.date) - per.start) / 864e5);
+    labels = D.slice(0, Math.max(n, 2));
+  } else {
+    n = now.getDate();
+    idx = x => parseYmd(x.date).getDate() - 1;
+    labels = [0, 1, 2, 3].map(k => String(1 + Math.round(k * (n - 1) / 3)));
+  }
+  const b = new Array(Math.max(n, 1)).fill(0);
+  for (const x of txs) { const i = Math.min(b.length - 1, Math.max(0, idx(x))); b[i] += x.type === 'income' ? x.amount : -x.amount; }
+  const pts = [0]; let acc = 0; for (const v of b) { acc += v; pts.push(acc); }
+  return { pts, labels };
+}
+function chartSvg(pts){
+  const W = 340, H = 150, P = 8;
+  const min = Math.min(0, ...pts), max = Math.max(0, ...pts), span = (max - min) || 1;
+  const xy = pts.map((v, i) => [P + i * (W - 2 * P) / Math.max(1, pts.length - 1), P + (H - 2 * P) * (1 - (v - min) / span)]);
+  let d = 'M' + xy[0][0].toFixed(1) + ',' + xy[0][1].toFixed(1);
+  for (let i = 0; i < xy.length - 1; i++) {
+    const p0 = xy[i - 1] || xy[i], p1 = xy[i], p2 = xy[i + 1], p3 = xy[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  const last = xy[xy.length - 1], neg = pts[pts.length - 1] < 0, col = neg ? 'var(--neg)' : 'var(--pos)';
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Sof pul oqimi grafigi"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${neg ? '#f2a39a' : '#8ee6c4'}" stop-opacity=".35"/><stop offset="1" stop-color="${neg ? '#f2a39a' : '#8ee6c4'}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${last[0].toFixed(1)},${H} L${xy[0][0].toFixed(1)},${H} Z" fill="url(#gfill)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="${col}"/></svg>`;
+}
+function catRows(list, total, type){
+  return list.length ? list.map(([c, a]) => { const p = total ? Math.round(a / total * 100) : 0; return `<div class="row cat"><span class="ibox">${I(catIcon(c, type))}</span><span class="main" style="flex:1"><span class="top"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c)}</span><span>${esc(money(a))}</span></span><span class="bar" style="display:block"><i style="width:${Math.max(p, 2)}%"></i></span><span class="pct">${p}%</span></span></div>`; }).join('') : '';
+}
+function renderReport(){
+  const per = period();
+  const txs = state.tx.filter(x => x.date >= per.from && x.date <= per.to);
+  const inc = txs.filter(x => x.type === 'income').reduce((a, x) => a + x.amount, 0);
+  const exp = txs.filter(x => x.type === 'expense').reduce((a, x) => a + x.amount, 0);
+  $('repDate').textContent = per.label;
+  $('repNet').textContent = money(inc - exp); $('repNet').className = 'big ' + (inc - exp < 0 ? 'neg' : 'pos');
+  $('repIn').textContent = money(inc); $('repOut').textContent = money(exp);
+  const s = seriesFor(per, txs);
+  $('repChart').innerHTML = chartSvg(s.pts);
+  $('repAxis').innerHTML = s.labels.map(l => `<span>${esc(l)}</span>`).join('');
+  const group = type => { const m = {}; txs.filter(x => x.type === type).forEach(x => m[x.category] = (m[x.category] || 0) + x.amount); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  $('catList').innerHTML = catRows(group('expense'), exp, 'expense') || emptyHtml('Bu davrda chiqim yo‘q.');
+  $('incList').innerHTML = catRows(group('income'), inc, 'income') || emptyHtml('Bu davrda kirim yo‘q.');
+}
 
-  renderProjects();
+function render(){
+  const tx = state.tx;
+  const inc = tx.filter(x => x.type === 'income').reduce((a, x) => a + x.amount, 0);
+  const exp = tx.filter(x => x.type === 'expense').reduce((a, x) => a + x.amount, 0);
+  const mk = today().slice(0, 7);
+  const mNet = tx.filter(x => x.date.slice(0, 7) === mk).reduce((a, x) => a + (x.type === 'income' ? x.amount : -x.amount), 0);
+  $('balanceTotal').textContent = money(inc - exp); $('balanceTotal').className = 'big ' + (inc - exp < 0 ? 'neg' : 'pos');
+  $('incomeTotal').textContent = money(inc); $('expenseTotal').textContent = money(exp);
+  $('monthNet').textContent = money(mNet, true); $('monthNet').className = 'v ' + (mNet < 0 ? 'neg' : 'pos');
+  const recent = tx.slice(0, 5);
+  $('recentList').innerHTML = recent.length ? recent.map(txRow).join('') : emptyHtml('Hali operatsiya yo‘q. Yuqoridagi <b>＋</b> tugmasini bosing.');
+  renderTx(); renderDebts(); renderProjects(); renderIdentity();
+  if (state.page === 'reports') renderReport();
   if (state.page === 'project') renderProject();
-  renderChart(); renderIdentity();
+  if (state.page === 'news') renderNews();
+  setHeaderButton(state.page);
 }
 
 /* ---------- loyihalar ---------- */
@@ -779,28 +1056,23 @@ function projectStats(id){
   for (const t of state.tx) if (t.project_id === id) { n++; if (t.type === 'income') inc += t.amount; else exp += t.amount; }
   return { inc, exp, net: inc - exp, n };
 }
-function txRow(x, withDel){
-  const pj = x.project_id ? projectById(x.project_id) : null;
-  return `<div class="item"><div class="itemleft"><span class="itemicon">${x.type === 'income' ? '↗' : '↘'}</span><div style="min-width:0"><strong>${esc(x.name)}</strong><small>${esc(x.category)} • ${esc(x.date)}${pj ? ' • ' + esc(pj.name) : ''}</small></div></div><div style="display:flex;align-items:center;gap:6px;flex:0 0 auto"><b class="${x.type === 'income' ? 'positive' : 'negative'}">${x.type === 'income' ? '+' : '−'}${money(x.amount)}</b>${withDel ? `<button class="ghost" style="padding:6px 9px" onclick="removeTx(${Number(x.id)})" aria-label="O‘chirish">✕</button>` : ''}</div></div>`;
-}
 function renderProjects(){
   const list = state.projects.slice().sort((a, b) => (a.status === b.status ? 0 : a.status === 'done' ? 1 : -1));
   $('projectList').innerHTML = list.length ? list.map((p, i) => {
     const st = projectStats(p.id);
-    return `<div class="item pjitem${p.status === 'done' ? ' done' : ''}" role="button" tabindex="0" onclick="go('project', {project: ${Number(p.id)}})"><div class="itemleft"><span class="pjnum">${i + 1}</span><div><strong>${esc(p.name)}</strong><small>${p.status === 'done' ? 'Tugatilgan' : 'Boshlangan'}: ${esc(p.start_date)} • ${st.n} ta amal</small></div></div><b class="${st.net >= 0 ? 'positive' : 'negative'}">${st.net >= 0 ? '+' : '−'}${money(Math.abs(st.net))}</b></div>`;
-  }).join('') : '<div class="empty" style="padding:18px">Hali loyiha yo‘q. <b>“Ish boshlash”</b> tugmasini bosing, nomini yozing va daromad-xarajatlarini shu loyihaga yozib boring.</div>';
+    return `<button class="row${p.status === 'done' ? ' done' : ''}" type="button" onclick="go('project', {project: ${Number(p.id)}})"><span class="num">${i + 1}</span><span class="main"><span class="t" style="display:block">${esc(p.name)}</span><span class="s" style="display:block">${p.status === 'done' ? 'Tugatilgan' : 'Boshlangan'}: ${esc(dayName(p.start_date))} · ${st.n} ta amal</span></span>${amtHtml(st.net, st.net < 0 ? 'neg' : 'pos', true)}</button>`;
+  }).join('') : emptyHtml('Hali loyiha yo‘q. <b>Ish boshlash</b> tugmasini bosing: do‘kon, buyurtma yoki sexning kirim-chiqimini alohida hisoblang.');
 }
 function renderProject(){
   const p = projectById(state.currentProject); if (!p) return;
   const st = projectStats(p.id);
   $('pageTitle').textContent = p.name;
-  $('pjTitle').textContent = p.name;
-  $('pjMeta').textContent = (p.status === 'done' ? 'Tugatilgan' : 'Faol') + ' • boshlangan: ' + p.start_date + (p.note ? ' • ' + p.note : '');
+  $('pjMeta').textContent = (p.status === 'done' ? 'Tugatilgan' : 'Faol') + ' · boshlangan: ' + dayName(p.start_date);
   $('pjIncome').textContent = money(st.inc); $('pjExpense').textContent = money(st.exp);
-  $('pjNet').textContent = money(st.net); $('pjNet').style.color = st.net < 0 ? 'var(--red)' : 'var(--green)';
-  $('pjCount').textContent = st.n;
+  $('pjNet').textContent = money(st.net); $('pjNet').className = 'big ' + (st.net < 0 ? 'neg' : 'pos');
+  $('pjCount').textContent = st.n ? st.n + ' ta' : '';
   const rows = state.tx.filter(t => t.project_id === p.id);
-  $('pjList').innerHTML = rows.length ? rows.map(x => txRow(x, true)).join('') : '<div class="empty">Bu loyihada hali amal yo‘q. Yuqoridagi “Daromad” yoki “Xarajat” tugmasini bosing.</div>';
+  $('pjList').innerHTML = rows.length ? rows.map(txRow).join('') : emptyHtml('Bu loyihada hali amal yo‘q.');
   $('pjToggle').textContent = p.status === 'done' ? 'Qayta faollashtirish' : 'Tugatildi deb belgilash';
 }
 async function toggleProject(){
@@ -816,10 +1088,9 @@ async function deleteProject(){
 }
 
 function renderNews(){
-  const list = state.news.length ? state.news : [];
-  $('newsGrid').innerHTML = list.length ? list.map(n => `<article class="card news"><div class="newsvisual">${esc(n.icon || '✦')}</div><div class="newsbody"><small>${esc(n.category || 'YANGILIK')}</small><h4>${esc(n.title)}</h4><p>${esc(n.body)}</p>${isAdmin() && n.id ? `<button class="ghost" onclick="deleteNews(${Number(n.id)})">O‘chirish</button>` : ''}</div></article>`).join('') : '<div class="card empty">Hozircha yangiliklar yo‘q.</div>';
+  const list = state.news || [];
+  $('newsList').innerHTML = list.length ? list.map(n => `<div class="row newsrow" style="align-items:flex-start"><span class="ibox" style="font-size:20px">${esc(n.icon || '✦')}</span><span class="main"><span class="s" style="display:block;color:var(--pos);font-weight:700;font-size:12px">${esc(n.category || 'YANGILIK')}</span><span class="t" style="display:block;white-space:normal">${esc(n.title)}</span><span class="body" style="display:block">${esc(n.body)}</span>${isAdmin() && n.id ? `<button class="btn red sm" style="margin-top:10px" onclick="deleteNews(${Number(n.id)})">O‘chirish</button>` : ''}</span></div>`).join('') : emptyHtml('Hozircha yangiliklar yo‘q.');
   $('newsHint').textContent = state.serverOk === false ? 'Server bilan aloqa yo‘q: namunaviy maqolalar ko‘rsatilmoqda.' : '';
-  $('addNewsBtn').style.display = isAdmin() ? 'inline-flex' : 'none';
 }
 async function deleteNews(id){
   if (!window.confirm('Bu yangilik o‘chirilsinmi?')) return;
@@ -827,20 +1098,13 @@ async function deleteNews(id){
   catch (e) { if (e.status === 401) adminLogout(true); toast(e.message); }
 }
 
-async function removeTx(id){ if (!window.confirm('Bu tranzaksiya o‘chirilsinmi?')) return; try { await Data.removeTx(id); render(); toast('Tranzaksiya o‘chirildi'); } catch (e) { toast(e.message); } }
-async function removeDebt(id){ if (!window.confirm('Bu qarz yozuvi o‘chirilsinmi?')) return; try { await Data.removeDebt(id); render(); toast('Qarz o‘chirildi'); } catch (e) { toast(e.message); } }
-
-$('searchTx').addEventListener('input', render); $('filterTx').addEventListener('change', render); $('debtFilter').addEventListener('change', render);
-
 function exportCSV(){
-  if (!state.tx.length) { toast('Yuklash uchun tranzaksiyalar yo‘q'); return; }
-  const rows = [['Nomi', 'Kategoriya', 'Sana', 'Turi', 'Summa (so‘m)'], ...state.tx.map(x => [x.name, x.category, x.date, x.type === 'income' ? 'Daromad' : 'Xarajat', x.amount])];
+  if (!state.tx.length) { toast('Yuklash uchun operatsiyalar yo‘q'); return; }
+  const rows = [['Nomi', 'Kategoriya', 'Sana', 'Vaqt', 'Turi', 'To‘lov turi', 'Summa (so‘m)', 'Loyiha'], ...state.tx.map(x => [x.name, x.category, x.date, txTime(x), x.type === 'income' ? 'Kirim' : 'Chiqim', METHOD[x.method] || '', x.amount, (projectById(x.project_id) || {}).name || ''])];
   const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(';')).join('\n');
-  // Android ilovasi ichida fayl ilovaning o'zi orqali "Yuklanmalar" papkasiga saqlanadi.
   if (window.FinoraAndroid && typeof window.FinoraAndroid.saveFile === 'function') { window.FinoraAndroid.saveFile('finora-hisobot-' + today() + '.csv', 'text/csv', csv); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'finora-hisobot-' + today() + '.csv';
   document.body.appendChild(a); a.click(); a.remove();
-  // Asl kodda havola darhol bekor qilinardi va ba'zi brauzerlarda fayl yuklanmasdi.
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   toast('CSV hisobot tayyor');
 }
@@ -848,24 +1112,23 @@ function exportCSV(){
 /* ---------- super admin ---------- */
 async function loadAdmin(){
   if (!isAdmin()) return;
-  $('admin').classList.add('loading');
   try {
     const [s, u] = await Promise.all([api('/api/admin?action=stats', { admin: true }), api('/api/admin?action=users&q=' + encodeURIComponent(state.adminQ), { admin: true })]);
     state.adminData = s; state.adminUsers = u.items;
     $('aUsers').textContent = fmtNum(s.users.users);
-    $('aUsersHint').textContent = `Bugun faol: ${s.users.active_today} • yangi (7 kun): ${s.users.new_week}`;
+    $('aUsersHint').textContent = `Bugun faol: ${s.users.active_today} · 7 kunda yangi: ${s.users.new_week}`;
     $('adminTxCount').textContent = fmtNum(s.tx.count);
     $('adminDebtCount').textContent = fmtNum(s.debts || 0);
     $('aNewsCount').textContent = s.news || 0;
-    $('aStatus').textContent = 'Faol'; $('aStatus').style.color = 'var(--green)'; $('aStatusHint').textContent = 'Server va baza ulangan';
+    $('aStatus').textContent = 'Faol'; $('aStatus').className = 'v pos'; $('aStatusHint').textContent = 'Server va baza ulangan';
     renderAdminUsers();
   } catch (e) {
     if (e.status === 401) { adminLogout(true); toast('Admin sessiyasi tugadi. Qaytadan kiring.'); return; }
-    $('aStatus').textContent = 'Xato'; $('aStatus').style.color = 'var(--red)'; $('aStatusHint').textContent = e.message;
-  } finally { $('admin').classList.remove('loading'); }
+    $('aStatus').textContent = 'Xato'; $('aStatus').className = 'v neg'; $('aStatusHint').textContent = e.message;
+  }
 }
 function renderAdminUsers(){
-  $('adminUsers').innerHTML = state.adminUsers.length ? state.adminUsers.map(x => `<tr><td><strong>${esc(x.name)}</strong><br><small class="muted">@${esc(x.login)}</small></td><td>${x.tx_count}</td><td>${x.debt_count}</td><td>${esc(new Date(x.last_seen).toLocaleDateString('uz-UZ'))}</td><td><span class="tag ${x.blocked ? 'red' : ''}">${x.blocked ? 'Bloklangan' : 'Faol'}</span></td><td style="white-space:nowrap"><button class="ghost" onclick="adminBlock(${Number(x.id)},${x.blocked ? 'false' : 'true'})">${x.blocked ? 'Ochish' : 'Bloklash'}</button> <button class="ghost" onclick="adminDelete(${Number(x.id)})" style="color:var(--red)">O‘chirish</button></td></tr>`).join('') : '<tr><td colspan="6" class="empty">Foydalanuvchilar topilmadi</td></tr>';
+  $('adminUsers').innerHTML = state.adminUsers.length ? state.adminUsers.map(x => `<div class="row adminrow"><span class="ava">${esc(initials(x.name))}</span><span class="main"><span class="t" style="display:block">${esc(x.name)} ${x.blocked ? '<span class="tag red">Bloklangan</span>' : ''}</span><span class="s" style="display:block">@${esc(x.login)} · ${x.tx_count} amal · ${x.debt_count} qarz · ${esc(new Date(x.last_seen).toLocaleDateString('uz-UZ'))}</span></span><span class="acts"><button class="btn sec sm" onclick="adminBlock(${Number(x.id)},${x.blocked ? 'false' : 'true'})">${x.blocked ? 'Ochish' : 'Bloklash'}</button><button class="btn red sm" onclick="adminDelete(${Number(x.id)})">O‘chirish</button></span></div>`).join('') : emptyHtml('Foydalanuvchilar topilmadi');
 }
 let adminSearchTimer;
 $('adminSearch').addEventListener('input', e => { clearTimeout(adminSearchTimer); adminSearchTimer = setTimeout(() => { state.adminQ = e.target.value.trim(); loadAdmin(); }, 350); });
@@ -881,33 +1144,19 @@ async function adminDelete(id){
 }
 
 /* ---------- ishga tushirish ---------- */
+paintIcons();
 applyTheme(LS.get('finora_theme', 'dark') === 'light');
 render();
 (async function start(){
   await Promise.all([Data.load(), Data.loadNews()]);
   if (state.currency === 'USD') await loadUsd();
-  render(); renderNews();
+  render();
   const start = (location.hash || '').slice(1);
   history.replaceState({ page: 'home', depth: 0 }, '', location.pathname);
   showPage('home');
   if (start === 'admin') go('admin');
   else if (start && TITLES[start] && start !== 'project') go(start);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
-})();
-
-// Kompyuterda kartalarning yengil 3D egilishi (asl koddan); sensorli ekranlarda o'chiq.
-(function(){
-  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  document.addEventListener('pointermove', function(e){
-    const card = e.target.closest('.card');
-    document.querySelectorAll('.card.is-tilting').forEach(c => { if (c !== card) { c.classList.remove('is-tilting'); c.style.transform = ''; } });
-    if (!card || card.closest('.modal')) return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    card.classList.add('is-tilting');
-    card.style.transform = `perspective(900px) translateY(-3px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg)`;
-  });
-  document.addEventListener('pointerout', function(e){ const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) { c.classList.remove('is-tilting'); c.style.transform = ''; } });
 })();
 </script>
 </body>
