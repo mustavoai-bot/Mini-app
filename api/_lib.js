@@ -62,6 +62,18 @@ async function initSchema(sql) {
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`;
   await sql`ALTER TABLE transactions ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES projects(id) ON DELETE SET NULL`;
+  // To'lov turi: karta, naqd yoki o'tkazma (bo'sh bo'lishi ham mumkin).
+  await sql`ALTER TABLE transactions ADD COLUMN IF NOT EXISTS method TEXT NOT NULL DEFAULT ''`;
+  // Maqsadlar: jamg'arma rejalari (masalan, yangi uskuna, ta'til).
+  await sql`CREATE TABLE IF NOT EXISTS goals (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    target BIGINT NOT NULL CHECK (target > 0),
+    saved BIGINT NOT NULL DEFAULT 0 CHECK (saved >= 0),
+    deadline DATE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
   // Yangiliklar jadvali birinchi marta yaratilganda 3 ta boshlang'ich maqola qo'shiladi.
   const [{ exists }] = await sql`SELECT to_regclass('public.news') IS NOT NULL AS exists`;
   if (!exists) {
