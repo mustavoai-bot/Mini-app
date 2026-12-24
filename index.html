@@ -13,14 +13,14 @@
 :root{
   --bg:#0e1011;--card:#17191b;--card2:#202326;--line:#2a2e31;--line2:#33383b;
   --text:#f3f5f5;--muted:#9aa1a6;--soft:#c9ced1;
-  --accent:#8ee6c4;--on-accent:#0d201a;--pos:#8ee6c4;--neg:#f2a39a;--gold:#e8c46b;
+  --accent:#8ee6c4;--on-accent:#0d201a;--pos:#8ee6c4;--neg:#f2a39a;--on-neg:#2b0f0c;--blue:#8ab8ff;--on-blue:#0b1a33;--gold:#e8c46b;
   --avatar:#3a3e42;--shadow:none;--sheet:#1a1d1f;
   --r:20px;--r-sm:14px;--nav-h:72px;--maxw:640px;
 }
 body.light{
   --bg:#f2f4f3;--card:#ffffff;--card2:#eef2f0;--line:#e2e7e5;--line2:#d6dcd9;
   --text:#121516;--muted:#69727a;--soft:#3a4246;
-  --accent:#7fdfba;--on-accent:#0d201a;--pos:#118a5f;--neg:#d4473d;--gold:#a87c12;
+  --accent:#7fdfba;--on-accent:#0d201a;--pos:#118a5f;--neg:#d4473d;--on-neg:#ffffff;--blue:#2f6fdb;--on-blue:#ffffff;--gold:#a87c12;
   --avatar:#dfe6e3;--shadow:0 1px 2px #0000000d;--sheet:#ffffff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -50,7 +50,7 @@ svg.i{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 h2.st{font-size:23px;font-weight:800;letter-spacing:-.3px;margin:24px 6px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 h2.st .link{font-size:15px;font-weight:700;color:var(--pos)}
 .muted{color:var(--muted)}
-.pos{color:var(--pos)}.neg{color:var(--neg)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.blue{color:var(--blue)}
 
 /* Kartalar */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
@@ -190,7 +190,7 @@ button.row:active,.row.tap:active{background:var(--card2)}
 /* Oynalar (pastdan chiqadi) */
 .modalback{display:none;position:fixed;inset:0;background:#000a;z-index:50;align-items:flex-end;justify-content:center}
 .modalback.show{display:flex}
-.modal{width:100%;max-width:var(--maxw);max-height:92vh;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:sheetIn .26s ease both}
+.modal{width:100%;max-width:var(--maxw);max-height:92vh;max-height:92dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:sheetIn .26s ease both}
 @keyframes sheetIn{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 .modal .grab{width:42px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 12px}
 .modal h3{margin:0 0 14px;font-size:22px;font-weight:800}
@@ -201,7 +201,8 @@ textarea.field{height:110px;padding:12px 14px;resize:vertical}
 .field:focus{border-color:var(--pos)}
 .field.big{font-size:26px;font-weight:800;height:62px}
 .formgrid .seg{margin:0}
-.modalactions{display:flex;gap:10px;margin-top:18px}
+.mscroll{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -18px;padding:0 18px 4px;overscroll-behavior:contain}
+.modalactions{display:flex;gap:10px;margin-top:12px;flex:0 0 auto}
 .modalactions .btn{flex:1;height:52px;font-size:16px}
 .err{color:var(--neg);font-size:14px;min-height:18px;margin-top:10px}
 .sheetlist{display:grid;gap:8px}
@@ -236,6 +237,19 @@ textarea.field{height:110px;padding:12px 14px;resize:vertical}
 .adminrow{flex-wrap:wrap}
 .adminrow .acts{display:flex;gap:6px;flex-basis:100%;padding-left:66px}
 @media(max-width:360px){.adminrow .acts{padding-left:55px}}
+
+/* Skrol chizig'i ko'rinmaydi (sahifa baribir aylanadi) */
+html,body,.mscroll{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{width:0;height:0;display:none}
+/* Chiqim — qizil, maqsad — ko'k */
+.seg.exp button.on{background:var(--neg);color:var(--on-neg)}
+.btn.exp{background:var(--neg);color:var(--on-neg)}
+.btn.goal,.seg.goal button.on,#debtTabs button[data-v=goals].on{background:var(--blue);color:var(--on-blue)}
+.bar.exp>i{background:var(--neg)}
+.bar.bl>i{background:var(--blue)}
+.goal .p{color:var(--blue)}
+.quick button.q-exp svg.i{color:var(--neg)}
+.quick button.q-goal svg.i{color:var(--blue)}
 </style>
 </head>
 <body class="p-home">
@@ -247,14 +261,14 @@ textarea.field{height:110px;padding:12px 14px;resize:vertical}
  <div class="hello"><div class="h" id="helloName">Assalomu alaykum! 👋</div><div class="d" id="helloDate"></div></div>
  <div class="card flow">
   <div class="head"><div class="lbl">Umumiy balans</div><div class="big" id="balanceTotal">0 so‘m</div></div>
-  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="incomeTotal">0 so‘m</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v" id="expenseTotal">0 so‘m</div></div></div>
+  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="incomeTotal">0 so‘m</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v neg" id="expenseTotal">0 so‘m</div></div></div>
  </div>
  <div class="duo"><div class="card mini"><div class="k">Shu oy natijasi</div><div class="v" id="monthNet">0 so‘m</div></div><div class="card mini"><div class="k">Olinadigan qarz</div><div class="v pos" id="homeOwed">0 so‘m</div></div></div>
  <div class="quick">
   <button type="button" onclick="openModal('income')"><i data-i="arrDL"></i>Kirim</button>
-  <button type="button" onclick="openModal('expense')"><i data-i="arrUR"></i>Chiqim</button>
+  <button type="button" class="q-exp" onclick="openModal('expense')"><i data-i="arrUR"></i>Chiqim</button>
   <button type="button" onclick="openModal('debt')"><i data-i="users"></i>Qarz</button>
-  <button type="button" onclick="openModal('goal')"><i data-i="target"></i>Maqsad</button>
+  <button type="button" class="q-goal" onclick="openModal('goal')"><i data-i="target"></i>Maqsad</button>
  </div>
  <h2 class="st">Loyihalarim <button class="pill" type="button" onclick="openModal('project')"><i data-i="plus"></i>Ish boshlash</button></h2>
  <div class="card list" id="projectList"></div>
@@ -277,7 +291,7 @@ textarea.field{height:110px;padding:12px 14px;resize:vertical}
   <div class="card list" id="debtList"></div>
  </div>
  <div id="goalPane" style="display:none">
-  <div class="card sum"><div class="blk"><div class="lbl">Yig‘ilgan</div><div class="big pos" id="goalSaved">0 so‘m</div></div><div class="blk"><div class="lbl">Maqsadlar jami</div><div class="big" id="goalTarget">0 so‘m</div></div></div>
+  <div class="card sum"><div class="blk"><div class="lbl">Yig‘ilgan</div><div class="big blue" id="goalSaved">0 so‘m</div></div><div class="blk"><div class="lbl">Maqsadlar jami</div><div class="big" id="goalTarget">0 so‘m</div></div></div>
   <h2 class="st">Maqsadlarim</h2>
   <div class="card list" id="goalList"></div>
  </div>
@@ -291,7 +305,7 @@ textarea.field{height:110px;padding:12px 14px;resize:vertical}
   <div class="head"><div class="lbl">Sof pul oqimi</div><div class="big" id="repNet">0 so‘m</div></div>
   <div class="chart" id="repChart"></div>
   <div class="axis" id="repAxis"></div>
-  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="repIn">0 so‘m</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v" id="repOut">0 so‘m</div></div></div>
+  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="repIn">0 so‘m</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v neg" id="repOut">0 so‘m</div></div></div>
  </div>
  <h2 class="st">Xarajatlar tarkibi</h2>
  <div class="card list" id="catList"></div>
@@ -302,9 +316,9 @@ textarea.field{height:110px;padding:12px 14px;resize:vertical}
 <section class="page" id="project">
  <div class="card flow">
   <div class="head"><div class="lbl" id="pjMeta">Loyiha</div><div class="big" id="pjNet">0 so‘m</div></div>
-  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="pjIncome">0</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v" id="pjExpense">0</div></div></div>
+  <div class="split"><div><div class="k"><i data-i="arrDL"></i>Kirim</div><div class="v" id="pjIncome">0</div></div><div><div class="k"><i data-i="arrUR"></i>Chiqim</div><div class="v neg" id="pjExpense">0</div></div></div>
  </div>
- <div class="quick" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" onclick="openModal('income', {project: state.currentProject})"><i data-i="arrDL"></i>Kirim qo‘shish</button><button type="button" onclick="openModal('expense', {project: state.currentProject})"><i data-i="arrUR"></i>Chiqim qo‘shish</button></div>
+ <div class="quick" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" onclick="openModal('income', {project: state.currentProject})"><i data-i="arrDL"></i>Kirim qo‘shish</button><button type="button" class="q-exp" onclick="openModal('expense', {project: state.currentProject})"><i data-i="arrUR"></i>Chiqim qo‘shish</button></div>
  <h2 class="st">Loyiha amallari <span class="muted" style="font-size:15px;font-weight:600" id="pjCount"></span></h2>
  <div class="card list" id="pjList"></div>
  <h2 class="st">Boshqarish</h2>
@@ -361,7 +375,7 @@ textarea.field{height:110px;padding:12px 14px;resize:vertical}
  <button data-page="reports"><i data-i="chart"></i><span>Hisobot</span></button>
  <button data-page="settings"><i data-i="gear"></i><span>Sozlamalar</span></button>
 </div></nav>
-<div class="modalback" id="modalBack"><form class="modal" id="modalForm" autocomplete="on"><div class="grab"></div><h3 id="modalTitle">Yangi yozuv</h3><div class="formgrid" id="modalFields"></div><div class="err" id="modalErr"></div><div class="modalactions" id="modalActions"><button class="btn sec" type="button" onclick="closeModal()">Bekor qilish</button><button class="btn" type="submit" id="modalSave">Saqlash</button></div></form></div>
+<div class="modalback" id="modalBack"><form class="modal" id="modalForm" autocomplete="on"><div class="grab"></div><div class="mscroll"><h3 id="modalTitle">Yangi yozuv</h3><div class="formgrid" id="modalFields"></div><div class="err" id="modalErr"></div></div><div class="modalactions" id="modalActions"><button class="btn sec" type="button" onclick="closeModal()">Bekor qilish</button><button class="btn" type="submit" id="modalSave">Saqlash</button></div></form></div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -692,7 +706,7 @@ function openModal(k, opts = {}){
     const pj = x.project_id ? projectById(x.project_id) : null;
     title = x.name;
     const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
-    fields = `<div class="detail">${kv('Summa', `<span class="${x.type === 'income' ? 'pos' : ''}">${esc(money(x.type === 'income' ? x.amount : -x.amount, true))}</span>`)}${kv('Turi', x.type === 'income' ? 'Kirim' : 'Chiqim')}${kv('Kategoriya', esc(x.category))}${x.method ? kv('To‘lov turi', METHOD[x.method] || esc(x.method)) : ''}${kv('Sana', esc(dayName(x.date)) + (txTime(x) ? ', ' + txTime(x) : ''))}${pj ? kv('Loyiha', esc(pj.name)) : ''}</div>`;
+    fields = `<div class="detail">${kv('Summa', `<span class="${x.type === 'income' ? 'pos' : 'neg'}">${esc(money(x.type === 'income' ? x.amount : -x.amount, true))}</span>`)}${kv('Turi', x.type === 'income' ? 'Kirim' : 'Chiqim')}${kv('Kategoriya', esc(x.category))}${x.method ? kv('To‘lov turi', METHOD[x.method] || esc(x.method)) : ''}${kv('Sana', esc(dayName(x.date)) + (txTime(x) ? ', ' + txTime(x) : ''))}${pj ? kv('Loyiha', esc(pj.name)) : ''}</div>`;
     save = 'O‘chirish';
   } else if (k === 'project') {
     const ed = opts.edit != null ? projectById(opts.edit) : null;
@@ -721,7 +735,7 @@ function openModal(k, opts = {}){
   } else if (k === 'goalView') {
     const g = state.goals.find(x => x.id === opts.id); if (!g) return;
     title = g.name; save = 'Saqlash';
-    fields = `<div class="detail"><div class="kv"><span>Yig‘ilgan</span><span class="pos">${esc(money(g.saved))}</span></div><div class="kv"><span>Kerak</span><span>${esc(money(g.target))}</span></div>${g.deadline ? `<div class="kv"><span>Muddat</span><span>${esc(dayName(g.deadline))}</span></div>` : ''}</div>
+    fields = `<div class="detail"><div class="kv"><span>Yig‘ilgan</span><span class="blue">${esc(money(g.saved))}</span></div><div class="kv"><span>Kerak</span><span>${esc(money(g.target))}</span></div>${g.deadline ? `<div class="kv"><span>Muddat</span><span>${esc(dayName(g.deadline))}</span></div>` : ''}</div>
       ${segHtml('fGoalOp', [['add', 'Qo‘shish'], ['sub', 'Ayirish']], 'add')}
       <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
       <button type="button" class="btn red" onclick="deleteGoal(${Number(g.id)})">Maqsadni o‘chirish</button>`;
@@ -756,14 +770,15 @@ function openModal(k, opts = {}){
       <label>Belgi (emoji)<input class="field" id="fIcon" maxlength="4" value="✦"></label>`;
   }
   $('modalTitle').textContent = title; $('modalSave').textContent = save; $('modalFields').innerHTML = fields;
-  $('modalSave').className = (k === 'tx' || k === 'debtView') ? 'btn red' : 'btn';
-  if (k === 'debtView') $('modalSave').className = 'btn';
+  $('modalSave').className = k === 'tx' ? 'btn red' : k === 'expense' ? 'btn exp' : (k === 'goal' || k === 'goalView') ? 'btn goal' : 'btn';
+  if ($('fType')) $('fType').classList.toggle('exp', k === 'expense');
+  if ($('fGoalOp')) $('fGoalOp').classList.add('goal');
   if (!$('modalBack').classList.contains('show')) history.pushState({ ...(history.state || {}), modal: true }, '', location.href);
   $('modalBack').classList.add('show');
   $('modalFields').querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
     const b = e.target.closest('button[data-v]'); if (!b) return;
     s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    if (s.id === 'fType') { kind = b.dataset.v; $('fCategory').innerHTML = CATS[kind].map(c => `<option>${c}</option>`).join(''); }
+    if (s.id === 'fType') { kind = b.dataset.v; $('fCategory').innerHTML = CATS[kind].map(c => `<option>${c}</option>`).join(''); s.classList.toggle('exp', kind === 'expense'); $('modalSave').className = kind === 'expense' ? 'btn exp' : 'btn'; }
   }));
   ['fAmount', 'fSaved'].forEach(id => { const amt = $(id); if (amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, '').slice(0, 15); amt.value = d ? fmtNum(+d) : ''; }); });
   setTimeout(() => { const f = $('fAmount') || $('modalFields').querySelector('input:not([type=date])'); if (f && k !== 'tx' && k !== 'debtView') f.focus(); }, 80);
@@ -897,7 +912,7 @@ const emptyHtml = t => `<div class="empty">${t}</div>`;
 function txRow(x){
   const time = txTime(x), pj = x.project_id ? projectById(x.project_id) : null;
   const meta = [x.method ? METHOD[x.method] : x.category, time, pj ? pj.name : ''].filter(Boolean).map(esc).join(' · ');
-  return `<button class="row" type="button" onclick="openModal('tx',{id:${Number(x.id)}})"><span class="ibox">${I(catIcon(x.category, x.type))}</span><span class="main"><span class="t" style="display:block">${esc(x.name)}</span><span class="s" style="display:block">${meta}</span></span>${amtHtml(x.type === 'income' ? x.amount : -x.amount, x.type === 'income' ? 'pos' : '', true)}</button>`;
+  return `<button class="row" type="button" onclick="openModal('tx',{id:${Number(x.id)}})"><span class="ibox">${I(catIcon(x.category, x.type))}</span><span class="main"><span class="t" style="display:block">${esc(x.name)}</span><span class="s" style="display:block">${meta}</span></span>${amtHtml(x.type === 'income' ? x.amount : -x.amount, x.type === 'income' ? 'pos' : 'neg', true)}</button>`;
 }
 
 function renderIdentity(){
@@ -960,7 +975,7 @@ function renderDebts(){
   $('goalTarget').textContent = money(g.reduce((a, x) => a + x.target, 0));
   $('goalList').innerHTML = g.length ? g.map(x => {
     const p = Math.min(100, Math.round(x.saved / x.target * 100));
-    return `<button class="goal" type="button" style="display:block;width:100%;text-align:left" onclick="openModal('goalView',{id:${Number(x.id)}})"><div class="top"><span class="t">${esc(x.name)}</span><span class="p">${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="s"><span>${esc(money(x.saved))} / ${esc(money(x.target))}</span><span>${x.deadline ? esc(dayName(x.deadline)) + ' gacha' : ''}</span></div></button>`;
+    return `<button class="goal" type="button" style="display:block;width:100%;text-align:left" onclick="openModal('goalView',{id:${Number(x.id)}})"><div class="top"><span class="t">${esc(x.name)}</span><span class="p">${p}%</span></div><div class="bar bl"><i style="width:${p}%"></i></div><div class="s"><span>${esc(money(x.saved))} / ${esc(money(x.target))}</span><span>${x.deadline ? esc(dayName(x.deadline)) + ' gacha' : ''}</span></div></button>`;
   }).join('') : emptyHtml('Hali maqsad yo‘q. Masalan: yangi uskuna, ta’til yoki zaxira jamg‘arma. <b>＋</b> tugmasini bosing.');
 }
 
@@ -1013,7 +1028,7 @@ function chartSvg(pts){
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Sof pul oqimi grafigi"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${neg ? '#f2a39a' : '#8ee6c4'}" stop-opacity=".35"/><stop offset="1" stop-color="${neg ? '#f2a39a' : '#8ee6c4'}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${last[0].toFixed(1)},${H} L${xy[0][0].toFixed(1)},${H} Z" fill="url(#gfill)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="${col}"/></svg>`;
 }
 function catRows(list, total, type){
-  return list.length ? list.map(([c, a]) => { const p = total ? Math.round(a / total * 100) : 0; return `<div class="row cat"><span class="ibox">${I(catIcon(c, type))}</span><span class="main" style="flex:1"><span class="top"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c)}</span><span>${esc(money(a))}</span></span><span class="bar" style="display:block"><i style="width:${Math.max(p, 2)}%"></i></span><span class="pct">${p}%</span></span></div>`; }).join('') : '';
+  return list.length ? list.map(([c, a]) => { const p = total ? Math.round(a / total * 100) : 0; return `<div class="row cat"><span class="ibox">${I(catIcon(c, type))}</span><span class="main" style="flex:1"><span class="top"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c)}</span><span>${esc(money(a))}</span></span><span class="bar${type === 'expense' ? ' exp' : ''}" style="display:block"><i style="width:${Math.max(p, 2)}%"></i></span><span class="pct">${p}%</span></span></div>`; }).join('') : '';
 }
 function renderReport(){
   const per = period();
