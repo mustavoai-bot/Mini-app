@@ -375,7 +375,7 @@ html,body,.mscroll{scrollbar-width:none;-ms-overflow-style:none}
  <button data-page="reports"><i data-i="chart"></i><span>Hisobot</span></button>
  <button data-page="settings"><i data-i="gear"></i><span>Sozlamalar</span></button>
 </div></nav>
-<div class="modalback" id="modalBack"><form class="modal" id="modalForm" autocomplete="on"><div class="grab"></div><div class="mscroll"><h3 id="modalTitle">Yangi yozuv</h3><div class="formgrid" id="modalFields"></div><div class="err" id="modalErr"></div></div><div class="modalactions" id="modalActions"><button class="btn sec" type="button" onclick="closeModal()">Bekor qilish</button><button class="btn" type="submit" id="modalSave">Saqlash</button></div></form></div>
+<div class="modalback" id="modalBack"><form class="modal" id="modalForm" autocomplete="on"><div class="grab"></div><div class="mscroll"><h3 id="modalTitle">Yangi yozuv</h3><div class="formgrid" id="modalFields"></div><div class="err" id="modalErr"></div></div><div class="modalactions" id="modalActions"><button class="btn sec" type="button" id="modalCancel">Bekor qilish</button><button class="btn" type="submit" id="modalSave">Saqlash</button></div></form></div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -540,6 +540,19 @@ const Data = {
     else { t.id = Date.now(); t.created_at = new Date().toISOString(); state.tx.unshift(t); saveLocal(); }
     sortAll();
   },
+  async updateTx(id, t){
+    if (cloud()) { const r = await api('/api/tx', { body: { action: 'update', id, ...t } }); state.tx = state.tx.map(x => x.id === id ? r.item : x); }
+    else { state.tx = state.tx.map(x => x.id === id ? { ...x, ...t, id, created_at: x.created_at } : x); saveLocal(); }
+    sortAll();
+  },
+  async updateDebt(id, d){
+    if (cloud()) { const r = await api('/api/debts', { body: { action: 'update', id, ...d } }); state.debts = state.debts.map(x => x.id === id ? r.item : x); }
+    else { state.debts = state.debts.map(x => x.id === id ? { ...x, ...d, id } : x); saveLocal(); }
+  },
+  async updateGoal(id, g){
+    if (cloud()) { const r = await api('/api/goals', { body: { action: 'update', id, ...g } }); state.goals = state.goals.map(x => x.id === id ? r.item : x); }
+    else { state.goals = state.goals.map(x => x.id === id ? { ...x, name: g.name, target: g.target, deadline: g.deadline || '' } : x); saveLocal(); }
+  },
   async removeTx(id){
     if (cloud()) await api('/api/tx?id=' + encodeURIComponent(id), { method: 'DELETE' });
     state.tx = state.tx.filter(x => x.id !== id); saveLocal();
@@ -686,26 +699,30 @@ function segVal(id){ const b = $(id) && $(id).querySelector('button.on'); return
 function openModal(k, opts = {}){
   kind = k; modalOpts = opts; $('modalErr').textContent = ''; $('modalSave').disabled = false;
   $('modalActions').style.display = 'flex';
-  let title = '', fields = '', save = 'Saqlash';
+  let title = '', fields = '', save = 'Saqlash', cancel = null;
   if (k === 'add') {
     title = 'Nima qo‘shamiz?';
     const it = (fn, ic, t, s) => `<button type="button" onclick="${fn}"><span class="ibox">${I(ic)}</span><span><b>${t}</b><small>${s}</small></span></button>`;
     fields = `<div class="sheetlist">${it("openModal('income')", 'arrDL', 'Kirim', 'Savdo, xizmat, maosh')}${it("openModal('expense')", 'arrUR', 'Chiqim', 'Tovar xaridi, ijara, yetkazib berish')}${it("openModal('debt')", 'users', 'Qarz', 'Berdim yoki oldim')}${it("openModal('goal')", 'target', 'Maqsad', 'Jamg‘arma rejasi')}${it("openModal('project')", 'folder', 'Loyiha / ish', 'Do‘kon, buyurtma, sex')}</div>`;
     $('modalActions').style.display = 'none';
   } else if (k === 'income' || k === 'expense') {
-    title = 'Yangi operatsiya';
+    const ed = opts.edit != null ? state.tx.find(t => t.id === opts.edit) : null;
+    if (ed) kind = k = ed.type;
+    const cats = CATS[k].includes(ed && ed.category) || !ed ? CATS[k] : [ed.category, ...CATS[k]];
+    title = ed ? 'Operatsiyani tahrirlash' : 'Yangi operatsiya';
     fields = `${segHtml('fType', [['income', 'Kirim'], ['expense', 'Chiqim']], k)}
-      <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
-      <label>Kategoriya<select class="field" id="fCategory">${CATS[k].map(c => `<option>${c}</option>`).join('')}</select></label>
-      <label>Izoh / nomi (ixtiyoriy)<input class="field" id="fName" maxlength="80" placeholder="Masalan: Mahsulot savdosi"></label>
-      <label>To‘lov turi${segHtml('fMethod', [['karta', 'Karta'], ['naqd', 'Naqd'], ['otkazma', 'O‘tkazma']], 'naqd')}</label>
-      <label>Sana<input class="field" id="fDate" type="date" value="${today()}" max="${today()}"></label>
-      ${state.projects.length ? `<label>Loyiha<select class="field" id="fProject">${projectOptions(opts.project != null ? opts.project : null)}</select></label>` : ''}`;
+      <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" value="${ed ? fmtNum(ed.amount) : ''}" required></label>
+      <label>Kategoriya<select class="field" id="fCategory">${cats.map(c => `<option${ed && c === ed.category ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+      <label>Izoh / nomi (ixtiyoriy)<input class="field" id="fName" maxlength="80" placeholder="Masalan: Mahsulot savdosi" value="${ed && ed.name !== ed.category ? esc(ed.name) : ''}"></label>
+      <label>To‘lov turi${segHtml('fMethod', [['karta', 'Karta'], ['naqd', 'Naqd'], ['otkazma', 'O‘tkazma']], ed ? ed.method : 'naqd')}</label>
+      <label>Sana<input class="field" id="fDate" type="date" value="${ed ? esc(ed.date) : today()}" max="${today()}"></label>
+      ${state.projects.length || (ed && ed.project_id) ? `<label>Loyiha<select class="field" id="fProject">${projectOptions(ed ? ed.project_id : opts.project != null ? opts.project : null)}</select></label>` : ''}`;
   } else if (k === 'tx') {
     const x = state.tx.find(t => t.id === opts.id); if (!x) return;
     const pj = x.project_id ? projectById(x.project_id) : null;
     title = x.name;
     const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+    cancel = ['Tahrirlash', () => openModal(x.type, { edit: x.id })];
     fields = `<div class="detail">${kv('Summa', `<span class="${x.type === 'income' ? 'pos' : 'neg'}">${esc(money(x.type === 'income' ? x.amount : -x.amount, true))}</span>`)}${kv('Turi', x.type === 'income' ? 'Kirim' : 'Chiqim')}${kv('Kategoriya', esc(x.category))}${x.method ? kv('To‘lov turi', METHOD[x.method] || esc(x.method)) : ''}${kv('Sana', esc(dayName(x.date)) + (txTime(x) ? ', ' + txTime(x) : ''))}${pj ? kv('Loyiha', esc(pj.name)) : ''}</div>`;
     save = 'O‘chirish';
   } else if (k === 'project') {
@@ -715,26 +732,30 @@ function openModal(k, opts = {}){
       <label>Boshlangan sana<input class="field" id="fDate" type="date" value="${ed ? esc(ed.start_date) : today()}"></label>
       <label>Izoh (ixtiyoriy)<input class="field" id="fNote" maxlength="300" value="${ed ? esc(ed.note || '') : ''}" placeholder="Qisqa tavsif"></label>`;
   } else if (k === 'debt') {
-    title = 'Qarz qo‘shish';
-    fields = `${segHtml('fDirection', [['to', 'Berdim'], ['from', 'Oldim']], 'to')}
-      <label>Kim (ism yoki firma)<input class="field" id="fName" maxlength="80" placeholder="Masalan: Aziz Karimov" required></label>
-      <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
-      <label>Qaytarish muddati<input class="field" id="fDate" type="date"></label>`;
+    const ed = opts.edit != null ? state.debts.find(d => d.id === opts.edit) : null;
+    title = ed ? 'Qarzni tahrirlash' : 'Qarz qo‘shish';
+    fields = `${segHtml('fDirection', [['to', 'Berdim'], ['from', 'Oldim']], ed ? ed.direction : 'to')}
+      <label>Kim (ism yoki firma)<input class="field" id="fName" maxlength="80" placeholder="Masalan: Aziz Karimov" value="${ed ? esc(ed.name) : ''}" required></label>
+      <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" value="${ed ? fmtNum(ed.amount) : ''}" required></label>
+      <label>Qaytarish muddati<input class="field" id="fDate" type="date" value="${ed && ed.date ? esc(ed.date) : ''}"></label>`;
   } else if (k === 'debtView') {
     const x = state.debts.find(d => d.id === opts.id); if (!x) return;
     title = x.name;
     const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+    cancel = ['Tahrirlash', () => openModal('debt', { edit: x.id })];
     fields = `<div class="detail">${kv('Summa', `<span class="${x.direction === 'to' ? 'pos' : 'neg'}">${esc(money(x.amount))}</span>`)}${kv('Turi', x.direction === 'to' ? 'Berdim — u menga qaytaradi' : 'Oldim — men qaytaraman')}${kv('Muddat', x.date ? esc(dayName(x.date)) + ' gacha' : 'Belgilanmagan')}</div>`;
     save = 'Qarz yopildi';
   } else if (k === 'goal') {
-    title = 'Yangi maqsad'; save = 'Qo‘shish';
-    fields = `<label>Maqsad nomi<input class="field" id="fName" maxlength="80" placeholder="Masalan: Yangi uskuna" required></label>
-      <label>Kerakli summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
-      <label>Hozir bor (ixtiyoriy)<input class="field" id="fSaved" inputmode="numeric" placeholder="0"></label>
-      <label>Muddat (ixtiyoriy)<input class="field" id="fDate" type="date"></label>`;
+    const ed = opts.edit != null ? state.goals.find(g => g.id === opts.edit) : null;
+    title = ed ? 'Maqsadni tahrirlash' : 'Yangi maqsad'; save = ed ? 'Saqlash' : 'Qo‘shish';
+    fields = `<label>Maqsad nomi<input class="field" id="fName" maxlength="80" placeholder="Masalan: Yangi uskuna" value="${ed ? esc(ed.name) : ''}" required></label>
+      <label>Kerakli summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" value="${ed ? fmtNum(ed.target) : ''}" required></label>
+      ${ed ? '' : `<label>Hozir bor (ixtiyoriy)<input class="field" id="fSaved" inputmode="numeric" placeholder="0"></label>`}
+      <label>Muddat (ixtiyoriy)<input class="field" id="fDate" type="date" value="${ed && ed.deadline ? esc(ed.deadline) : ''}"></label>`;
   } else if (k === 'goalView') {
     const g = state.goals.find(x => x.id === opts.id); if (!g) return;
     title = g.name; save = 'Saqlash';
+    cancel = ['Tahrirlash', () => openModal('goal', { edit: g.id })];
     fields = `<div class="detail"><div class="kv"><span>Yig‘ilgan</span><span class="blue">${esc(money(g.saved))}</span></div><div class="kv"><span>Kerak</span><span>${esc(money(g.target))}</span></div>${g.deadline ? `<div class="kv"><span>Muddat</span><span>${esc(dayName(g.deadline))}</span></div>` : ''}</div>
       ${segHtml('fGoalOp', [['add', 'Qo‘shish'], ['sub', 'Ayirish']], 'add')}
       <label>Summa (so‘m)<input class="field big" id="fAmount" inputmode="numeric" placeholder="0" required></label>
@@ -770,6 +791,9 @@ function openModal(k, opts = {}){
       <label>Belgi (emoji)<input class="field" id="fIcon" maxlength="4" value="✦"></label>`;
   }
   $('modalTitle').textContent = title; $('modalSave').textContent = save; $('modalFields').innerHTML = fields;
+  $('modalCancel').textContent = cancel ? cancel[0] : 'Bekor qilish';
+  $('modalCancel').onclick = cancel ? cancel[1] : () => closeModal();
+  $('modalFields').scrollTop = 0; $('modalForm').querySelector('.mscroll').scrollTop = 0;
   $('modalSave').className = k === 'tx' ? 'btn red' : k === 'expense' ? 'btn exp' : (k === 'goal' || k === 'goalView') ? 'btn goal' : 'btn';
   if ($('fType')) $('fType').classList.toggle('exp', k === 'expense');
   if ($('fGoalOp')) $('fGoalOp').classList.add('goal');
@@ -781,7 +805,7 @@ function openModal(k, opts = {}){
     if (s.id === 'fType') { kind = b.dataset.v; $('fCategory').innerHTML = CATS[kind].map(c => `<option>${c}</option>`).join(''); s.classList.toggle('exp', kind === 'expense'); $('modalSave').className = kind === 'expense' ? 'btn exp' : 'btn'; }
   }));
   ['fAmount', 'fSaved'].forEach(id => { const amt = $(id); if (amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, '').slice(0, 15); amt.value = d ? fmtNum(+d) : ''; }); });
-  setTimeout(() => { const f = $('fAmount') || $('modalFields').querySelector('input:not([type=date])'); if (f && k !== 'tx' && k !== 'debtView') f.focus(); }, 80);
+  setTimeout(() => { const f = $('fAmount') || $('modalFields').querySelector('input:not([type=date])'); if (f && k !== 'tx' && k !== 'debtView' && k !== 'goalView' && opts.edit == null) f.focus(); }, 80);
 }
 function closeModal(then){
   if (!$('modalBack').classList.contains('show')) { if (then) then(); return; }
@@ -803,23 +827,25 @@ async function saveModal(){
     if (kind === 'income' || kind === 'expense') {
       const amount = num('fAmount'), category = v('fCategory');
       if (!amount) return fail('Summani kiriting.');
-      await Data.addTx({ name: v('fName') || category, amount, type: kind, category, method: segVal('fMethod'), date: v('fDate') || today(), project_id: v('fProject') ? Number(v('fProject')) : null });
-      closeModal(); render(); toast('Operatsiya saqlandi');
+      const t = { name: v('fName') || category, amount, type: kind, category, method: segVal('fMethod'), date: v('fDate') || today(), project_id: v('fProject') ? Number(v('fProject')) : null };
+      if (modalOpts.edit != null) { await Data.updateTx(modalOpts.edit, t); closeModal(); render(); toast('O‘zgarishlar saqlandi'); }
+      else { await Data.addTx(t); closeModal(); render(); toast('Operatsiya saqlandi'); }
     } else if (kind === 'tx') {
       if (!window.confirm('Bu operatsiya o‘chirilsinmi?')) { btn.disabled = false; return; }
       await Data.removeTx(modalOpts.id); closeModal(); render(); toast('Operatsiya o‘chirildi');
     } else if (kind === 'debt') {
       const name = v('fName'), amount = num('fAmount');
       if (!name || !amount) return fail('Ism va summani kiriting.');
-      await Data.addDebt({ name, amount, direction: segVal('fDirection') || 'to', date: v('fDate') });
-      closeModal(); render(); toast('Qarz saqlandi');
+      const d = { name, amount, direction: segVal('fDirection') || 'to', date: v('fDate') };
+      if (modalOpts.edit != null) { await Data.updateDebt(modalOpts.edit, d); closeModal(); render(); toast('O‘zgarishlar saqlandi'); }
+      else { await Data.addDebt(d); closeModal(); render(); toast('Qarz saqlandi'); }
     } else if (kind === 'debtView') {
       await Data.removeDebt(modalOpts.id); closeModal(); render(); toast('Qarz yopildi');
     } else if (kind === 'goal') {
       const name = v('fName'), target = num('fAmount');
       if (!name || !target) return fail('Nom va kerakli summani kiriting.');
-      await Data.addGoal({ name, target, saved: num('fSaved'), deadline: v('fDate') });
-      closeModal(); state.debtTab = 'goals'; render(); toast('Maqsad qo‘shildi');
+      if (modalOpts.edit != null) { await Data.updateGoal(modalOpts.edit, { name, target, deadline: v('fDate') }); closeModal(); render(); toast('O‘zgarishlar saqlandi'); }
+      else { await Data.addGoal({ name, target, saved: num('fSaved'), deadline: v('fDate') }); closeModal(); state.debtTab = 'goals'; render(); toast('Maqsad qo‘shildi'); }
     } else if (kind === 'goalView') {
       const amount = num('fAmount');
       if (!amount) return fail('Summani kiriting.');
