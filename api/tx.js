@@ -61,6 +61,17 @@ module.exports = L.handler(async (req) => {
       }
       return { imported: items.length };
     }
+    // Operatsiyani tahrirlash (vaqti saqlanib qoladi)
+    if (b.action === 'update') {
+      const t = clean(b);
+      if (!t.name) t.name = t.category;
+      const pid = await ownProject(sql, u.id, t.project_id);
+      const rows = await sql`UPDATE transactions SET type = ${t.type}, amount = ${t.amount}, name = ${t.name}, category = ${t.category},
+          date = ${t.date}, note = ${t.note}, project_id = ${pid}, method = ${t.method}
+        WHERE id = ${Number(b.id)} AND user_id = ${u.id} RETURNING *`;
+      if (!rows.length) throw L.httpError(404, 'Operatsiya topilmadi.');
+      return { item: out(rows[0]) };
+    }
     const t = clean(b);
     if (!t.name) throw L.httpError(400, 'Nomini kiriting.');
     const pid = await ownProject(sql, u.id, t.project_id);

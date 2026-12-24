@@ -37,6 +37,14 @@ module.exports = L.handler(async (req) => {
       }
       return { imported: items.length };
     }
+    // Qarzni tahrirlash
+    if (b.action === 'update') {
+      const d = clean(b);
+      const rows = await sql`UPDATE debts SET name = ${d.name}, amount = ${d.amount}, direction = ${d.direction}, date = ${d.date}
+        WHERE id = ${Number(b.id)} AND user_id = ${u.id} RETURNING *`;
+      if (!rows.length) throw L.httpError(404, 'Qarz topilmadi.');
+      return { item: out(rows[0]) };
+    }
     const d = clean(b);
     const rows = await sql`INSERT INTO debts (user_id, name, amount, direction, date)
                            VALUES (${u.id}, ${d.name}, ${d.amount}, ${d.direction}, ${d.date}) RETURNING *`;

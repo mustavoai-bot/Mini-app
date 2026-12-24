@@ -51,6 +51,14 @@ module.exports = L.handler(async (req) => {
       return { item: out(rows[0]) };
     }
 
+    // Maqsadni tahrirlash: nomi, kerakli summa va muddat (yig'ilgan summa o'zgarmaydi)
+    if (b.action === 'update') {
+      const g = clean(b);
+      const rows = await sql`UPDATE goals SET name = ${g.name}, target = ${g.target}, deadline = ${g.deadline}
+        WHERE id = ${Number(b.id)} AND user_id = ${u.id} RETURNING *`;
+      if (!rows.length) throw L.httpError(404, 'Maqsad topilmadi.');
+      return { item: out(rows[0]) };
+    }
     const g = clean(b);
     const rows = await sql`INSERT INTO goals (user_id, name, target, saved, deadline)
       VALUES (${u.id}, ${g.name}, ${g.target}, ${g.saved}, ${g.deadline}) RETURNING *`;
