@@ -90,6 +90,9 @@ public class MainActivity extends Activity {
 
         setContentView(root);
 
+        // Sahifa yonidagi skrol chizig'i ko'rinmasin (aylantirish ishlayveradi).
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
